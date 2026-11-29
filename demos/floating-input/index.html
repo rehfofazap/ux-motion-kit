@@ -10,82 +10,79 @@
          font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
 
   form { width: min(280px, 82vw); display: grid; gap: 14px; }
-  .campo { position: relative; }
-  .campo input {
+  .field { position: relative; }
+  .field input {
     width: 100%; box-sizing: border-box; padding: 22px 14px 8px; font: inherit; color: #e8ecf3;
     background: #161a22; border: 1px solid #262c38; border-radius: 10px; outline: none;
   }
-  /* PT: o label fica por cima do input, no lugar do placeholder.
-     EN: the label sits on top of the input, where the placeholder would be. */
-  .campo label {
+  /* o label fica por cima do input, no lugar do placeholder */
+  .field label {
     position: absolute; left: 14px; top: 15px; color: #6b7487; pointer-events: none;
     transform-origin: left; transition: transform .2s cubic-bezier(.2, .8, .2, 1), color .2s;
   }
-  /* PT: o truque: placeholder=" " deixa usar :placeholder-shown pra saber se está vazio, sem JS.
-     EN: the trick: placeholder=" " lets :placeholder-shown tell if it's empty, no JS. */
-  .campo input:focus + label,
-  .campo input:not(:placeholder-shown) + label { transform: translateY(-9px) scale(.78); color: #9aa3b5; }
-  .campo input:focus + label { color: #a48bff; }
+  /* o truque: placeholder=" " deixa usar :placeholder-shown pra saber se está vazio, sem JS */
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label { transform: translateY(-9px) scale(.78); color: #9aa3b5; }
+  .field input:focus + label { color: #a48bff; }
 
-  /* linha que cresce do meio / underline growing from the center */
-  .campo .linha { position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px;
-                  background: #7c5cff; transform: scaleX(0); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-  .campo input:focus ~ .linha { transform: scaleX(1); }
+  /* linha que cresce do meio */
+  .field .underline { position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px;
+                      background: #7c5cff; transform: scaleX(0); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .field input:focus ~ .underline { transform: scaleX(1); }
 
-  .campo.erro input { border-color: #e5484d; }
-  .campo.erro label, .campo.erro input:focus + label { color: #f87171; }
-  .campo.erro .linha { background: #e5484d; }
-  .campo.erro { animation: chacoalhar .35s; }
-  @keyframes chacoalhar { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-  .erro-msg { display: block; min-height: 1.2em; margin-top: 4px; font-size: 12px; color: #f87171; }
-  .campo.ok input { border-color: #1f6f43; }
-  .campo .check { position: absolute; right: 12px; top: 16px; color: #4ade80; opacity: 0; transform: scale(.5); transition: .2s; }
-  .campo.ok .check { opacity: 1; transform: none; }
+  .field.invalid input { border-color: #e5484d; }
+  .field.invalid label, .field.invalid input:focus + label { color: #f87171; }
+  .field.invalid .underline { background: #e5484d; }
+  .field.invalid { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .error-text { display: block; min-height: 1.2em; margin-top: 4px; font-size: 12px; color: #f87171; }
+  .field.valid input { border-color: #1f6f43; }
+  .field .check { position: absolute; right: 12px; top: 16px; color: #4ade80; opacity: 0; transform: scale(.5); transition: .2s; }
+  .field.valid .check { opacity: 1; transform: none; }
 
-  @media (prefers-reduced-motion: reduce) { .campo label, .campo .linha { transition: none; } .campo.erro { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .field label, .field .underline { transition: none; } .field.invalid { animation: none; } }
 </style>
 </head>
 <body>
   <form novalidate>
-    <div class="campo">
-      <input id="nome" type="text" placeholder=" " autocomplete="name">
-      <label for="nome"></label>
-      <span class="linha"></span>
+    <div class="field">
+      <input id="name" type="text" placeholder=" " autocomplete="name">
+      <label for="name"></label>
+      <span class="underline"></span>
     </div>
-    <div class="campo">
-      <input id="email" type="email" placeholder=" " autocomplete="email" aria-describedby="email-erro">
+    <div class="field">
+      <input id="email" type="email" placeholder=" " autocomplete="email" aria-describedby="email-error">
       <label for="email"></label>
-      <span class="linha"></span>
+      <span class="underline"></span>
       <span class="check" aria-hidden="true">✓</span>
-      <span class="erro-msg" id="email-erro" aria-live="polite"></span>
+      <span class="error-text" id="email-error" aria-live="polite"></span>
     </div>
   </form>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  document.querySelector("label[for=nome]").textContent = T("Nome", "Name");
+  document.querySelector("label[for=name]").textContent = T("Nome", "Name");
   document.querySelector("label[for=email]").textContent = "E-mail";
 
   const email = document.querySelector("#email");
-  const campo = email.closest(".campo");
-  const erro = document.querySelector("#email-erro");
+  const field = email.closest(".field");
+  const error = document.querySelector("#email-error");
 
-  // PT: valida só quando sai do campo (não fica brigando enquanto a pessoa digita).
-  // EN: only validate on blur (don't nag while the person is typing).
+  // valida só quando sai do campo, pra não ficar brigando enquanto a pessoa digita
   email.addEventListener("blur", () => {
-    campo.classList.remove("erro", "ok"); void campo.offsetWidth;
-    if (!email.value) { erro.textContent = ""; email.removeAttribute("aria-invalid"); return; }
+    field.classList.remove("invalid", "valid"); void field.offsetWidth;
+    if (!email.value) { error.textContent = ""; email.removeAttribute("aria-invalid"); return; }
     if (email.checkValidity()) {
-      campo.classList.add("ok"); erro.textContent = ""; email.removeAttribute("aria-invalid");
+      field.classList.add("valid"); error.textContent = ""; email.removeAttribute("aria-invalid");
     } else {
-      campo.classList.add("erro"); email.setAttribute("aria-invalid", "true");
-      erro.textContent = T("Esse e-mail não parece certo", "That email doesn't look right");
+      field.classList.add("invalid"); email.setAttribute("aria-invalid", "true");
+      error.textContent = T("Esse e-mail não parece certo", "That email doesn't look right");
     }
   });
-  // corrigiu? tira o erro na hora / fixed it? clear the error right away
+  // corrigiu? tira o erro na hora
   email.addEventListener("input", () => {
-    if (campo.classList.contains("erro") && email.checkValidity()) { campo.classList.remove("erro"); erro.textContent = ""; email.removeAttribute("aria-invalid"); }
+    if (field.classList.contains("invalid") && email.checkValidity()) { field.classList.remove("invalid"); error.textContent = ""; email.removeAttribute("aria-invalid"); }
   });
 </script>
 </body>

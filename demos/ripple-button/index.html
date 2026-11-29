@@ -9,59 +9,58 @@
   body { display: grid; place-items: center; align-content: center; gap: 14px; background: #0a0c10; color: #e8ecf3;
          font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-  .onda {
+  .ripple-btn {
     position: relative; overflow: hidden; isolation: isolate;
     padding: 14px 30px; border: 0; border-radius: 12px; cursor: pointer;
     background: #7c5cff; color: #fff; font: inherit; font-size: 16px; font-weight: 600;
     box-shadow: 0 6px 18px #7c5cff44; transition: box-shadow .2s, transform .15s;
   }
-  .onda.vazado { background: transparent; color: #c9d1e0; border: 1px solid #3a4252; box-shadow: none; }
-  .onda:hover { box-shadow: 0 8px 24px #7c5cff66; }
-  .onda:active { transform: scale(.98); }
-  .onda:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+  .ripple-btn.outline { background: transparent; color: #c9d1e0; border: 1px solid #3a4252; box-shadow: none; }
+  .ripple-btn:hover { box-shadow: 0 8px 24px #7c5cff66; }
+  .ripple-btn:active { transform: scale(.98); }
+  .ripple-btn:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
 
-  /* PT: o círculo nasce no ponto do clique com tamanho 0 e cresce até cobrir o botão.
-     EN: the circle is born at the click point at size 0 and grows to cover the button. */
-  .gota {
+  /* o círculo nasce no ponto do clique com tamanho 0 e cresce até cobrir o botão */
+  .ripple {
     position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
     background: currentColor; opacity: .35; transform: scale(0);
-    animation: gota .6s ease-out forwards;
+    animation: ripple .6s ease-out forwards;
   }
-  @keyframes gota { to { transform: scale(1); opacity: 0; } }
+  @keyframes ripple { to { transform: scale(1); opacity: 0; } }
 
-  @media (prefers-reduced-motion: reduce) { .gota { animation-duration: .01s; } }
+  @media (prefers-reduced-motion: reduce) { .ripple { animation-duration: .01s; } }
 </style>
 </head>
 <body>
-  <button class="onda" type="button"></button>
-  <button class="onda vazado" type="button"></button>
+  <button class="ripple-btn" type="button"></button>
+  <button class="ripple-btn outline" type="button"></button>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  const [b1, b2] = document.querySelectorAll(".onda");
-  b1.textContent = T("Continuar", "Continue");
-  b2.textContent = T("Cancelar", "Cancel");
+  const [primary, secondary] = document.querySelectorAll(".ripple-btn");
+  primary.textContent = T("Continuar", "Continue");
+  secondary.textContent = T("Cancelar", "Cancel");
 
-  function gota(bt, x, y) {
-    const r = bt.getBoundingClientRect();
-    // PT: o raio tem que alcançar o canto mais longe do ponto. / EN: the radius must reach the farthest corner.
-    const raio = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
-    const g = document.createElement("span");
-    g.className = "gota";
-    Object.assign(g.style, { width: raio * 2 + "px", height: raio * 2 + "px", left: x - raio + "px", top: y - raio + "px" });
-    g.addEventListener("animationend", () => g.remove());
-    bt.append(g);
+  function spawnRipple(button, x, y) {
+    const r = button.getBoundingClientRect();
+    // o raio tem que alcançar o canto mais longe do ponto
+    const radius = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+    const el = document.createElement("span");
+    el.className = "ripple";
+    Object.assign(el.style, { width: radius * 2 + "px", height: radius * 2 + "px", left: x - radius + "px", top: y - radius + "px" });
+    el.addEventListener("animationend", () => el.remove());
+    button.append(el);
   }
 
-  document.querySelectorAll(".onda").forEach((bt) => {
-    bt.addEventListener("pointerdown", (e) => {
-      const r = bt.getBoundingClientRect();
-      gota(bt, e.clientX - r.left, e.clientY - r.top);
+  document.querySelectorAll(".ripple-btn").forEach((button) => {
+    button.addEventListener("pointerdown", (e) => {
+      const r = button.getBoundingClientRect();
+      spawnRipple(button, e.clientX - r.left, e.clientY - r.top);
     });
-    // PT: pelo teclado, a onda sai do centro. / EN: from the keyboard, the ripple starts at the center.
-    bt.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && !e.repeat) gota(bt, bt.offsetWidth / 2, bt.offsetHeight / 2);
+    // pelo teclado, a onda sai do centro
+    button.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && !e.repeat) spawnRipple(button, button.offsetWidth / 2, button.offsetHeight / 2);
     });
   });
 </script>

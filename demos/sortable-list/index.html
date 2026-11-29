@@ -15,113 +15,112 @@
     background: #161a22; border: 1px solid #262c38; border-radius: 10px; user-select: none;
   }
   li:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
-  .alca { color: #6b7487; cursor: grab; touch-action: none; font-size: 16px; line-height: 1; padding: 2px; }
-  /* PT: o item arrastado fica por cima e "levantado". / EN: the dragged item sits on top, "lifted". */
-  li.arrastando { z-index: 2; background: #1f2430; border-color: #7c5cff; box-shadow: 0 10px 24px #0008; scale: 1.03; }
-  li.arrastando .alca { cursor: grabbing; }
-  li.pegou { border-color: #22d3ee; }
-  .dica { color: #6b7487; font-size: 12px; margin: 0; }
-  .bolinha { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .handle { color: #6b7487; cursor: grab; touch-action: none; font-size: 16px; line-height: 1; padding: 2px; }
+  /* o item arrastado fica por cima e "levantado" */
+  li.dragging { z-index: 2; background: #1f2430; border-color: #7c5cff; box-shadow: 0 10px 24px #0008; scale: 1.03; }
+  li.dragging .handle { cursor: grabbing; }
+  li.grabbed { border-color: #22d3ee; }
+  .hint { color: #6b7487; font-size: 12px; margin: 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
 <body>
   <ul></ul>
-  <p class="dica"></p>
-  <p aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+  <p class="hint"></p>
+  <p class="sr" aria-live="assertive"></p>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  const ITENS = EN
+  const ITEMS = EN
     ? [["Design review", "#7c5cff"], ["Fix login bug", "#f87171"], ["Write docs", "#22d3ee"], ["Deploy", "#4ade80"]]
     : [["Revisar design", "#7c5cff"], ["Corrigir bug do login", "#f87171"], ["Escrever docs", "#22d3ee"], ["Deploy", "#4ade80"]];
-  const lista = document.querySelector("ul");
-  const falar = document.querySelector("[aria-live]");
-  document.querySelector(".dica").textContent = T("Arrasta pela ⠿ · teclado: Espaço + setas", "Drag by ⠿ · keyboard: Space + arrows");
-  lista.setAttribute("aria-label", T("Tarefas", "Tasks"));
+  const list = document.querySelector("ul");
+  const announcer = document.querySelector("[aria-live]");
+  document.querySelector(".hint").textContent = T("Arrasta pela ⠿ · teclado: Espaço + setas", "Drag by ⠿ · keyboard: Space + arrows");
+  list.setAttribute("aria-label", T("Tarefas", "Tasks"));
 
-  for (const [nome, cor] of ITENS)
-    lista.insertAdjacentHTML("beforeend",
-      `<li tabindex="0"><span class="alca" aria-hidden="true">⠿</span><span class="bolinha" style="background:${cor}"></span><span class="nome">${nome}</span></li>`);
+  for (const [name, color] of ITEMS)
+    list.insertAdjacentHTML("beforeend",
+      `<li tabindex="0"><span class="handle" aria-hidden="true">⠿</span><span class="dot" style="background:${color}"></span><span class="name">${name}</span></li>`);
 
-  // PT: FLIP. Guarda onde os itens estavam, mexe no DOM e anima da posição antiga pra nova.
-  // EN: FLIP. Record where items were, change the DOM, then animate from the old to the new position.
-  function flip(mudar, ignorar) {
-    const itens = [...lista.children];
-    const antes = new Map(itens.map((li) => [li, li.getBoundingClientRect().top]));
-    mudar();
-    for (const li of itens) {
-      if (li === ignorar) continue;
-      const delta = antes.get(li) - li.getBoundingClientRect().top;
+  // FLIP: guarda onde os itens estavam, mexe no DOM e anima da posição antiga pra nova
+  function flip(change, skip) {
+    const items = [...list.children];
+    const before = new Map(items.map((li) => [li, li.getBoundingClientRect().top]));
+    change();
+    for (const li of items) {
+      if (li === skip) continue;
+      const delta = before.get(li) - li.getBoundingClientRect().top;
       if (!delta) continue;
       li.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }],
                  { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200, easing: "ease-out" });
     }
   }
-  const nome = (li) => li.querySelector(".nome").textContent;
-  const posicao = (li) => [...lista.children].indexOf(li) + 1;
+  const nameOf = (li) => li.querySelector(".name").textContent;
+  const positionOf = (li) => [...list.children].indexOf(li) + 1;
 
-  // ---- arrastar com mouse/toque / drag with mouse/touch ----
-  let arrastado = null, y0 = 0;
-  lista.addEventListener("pointerdown", (e) => {
-    if (!e.target.classList.contains("alca")) return;
-    arrastado = e.target.closest("li");
-    y0 = e.clientY;
-    arrastado.classList.add("arrastando");
-    arrastado.setPointerCapture(e.pointerId);
+  // ---- arrastar com mouse ou toque ----
+  let dragged = null, startY = 0;
+  list.addEventListener("pointerdown", (e) => {
+    if (!e.target.classList.contains("handle")) return;
+    dragged = e.target.closest("li");
+    startY = e.clientY;
+    dragged.classList.add("dragging");
+    dragged.setPointerCapture(e.pointerId);
   });
-  lista.addEventListener("pointermove", (e) => {
-    if (!arrastado) return;
-    let dy = e.clientY - y0;
-    const meio = arrastado.offsetTop + arrastado.offsetHeight / 2 + dy;
-    const prox = arrastado.nextElementSibling, ant = arrastado.previousElementSibling;
-    // PT: passou do meio do vizinho? Troca de lugar e corrige o y0 pra ele não pular.
-    // EN: crossed the neighbor's middle? Swap and fix y0 so it doesn't jump.
-    if (prox && meio > prox.offsetTop + prox.offsetHeight / 2) {
-      const topo = arrastado.offsetTop;
-      flip(() => lista.insertBefore(prox, arrastado), arrastado);
-      y0 += arrastado.offsetTop - topo; dy = e.clientY - y0;
-    } else if (ant && meio < ant.offsetTop + ant.offsetHeight / 2) {
-      const topo = arrastado.offsetTop;
-      flip(() => lista.insertBefore(arrastado, ant), arrastado);
-      y0 += arrastado.offsetTop - topo; dy = e.clientY - y0;
+  list.addEventListener("pointermove", (e) => {
+    if (!dragged) return;
+    let dy = e.clientY - startY;
+    const middle = dragged.offsetTop + dragged.offsetHeight / 2 + dy;
+    const next = dragged.nextElementSibling, prev = dragged.previousElementSibling;
+    // passou do meio do vizinho? troca de lugar e corrige o startY pra ele não pular
+    if (next && middle > next.offsetTop + next.offsetHeight / 2) {
+      const top = dragged.offsetTop;
+      flip(() => list.insertBefore(next, dragged), dragged);
+      startY += dragged.offsetTop - top; dy = e.clientY - startY;
+    } else if (prev && middle < prev.offsetTop + prev.offsetHeight / 2) {
+      const top = dragged.offsetTop;
+      flip(() => list.insertBefore(dragged, prev), dragged);
+      startY += dragged.offsetTop - top; dy = e.clientY - startY;
     }
-    arrastado.style.transform = `translateY(${dy}px)`;
+    dragged.style.transform = `translateY(${dy}px)`;
   });
-  lista.addEventListener("pointerup", () => {
-    if (!arrastado) return;
-    const li = arrastado; arrastado = null;
+  list.addEventListener("pointerup", () => {
+    if (!dragged) return;
+    const li = dragged; dragged = null;
     li.animate([{ transform: li.style.transform }, { transform: "none" }], { duration: 150, easing: "ease-out" });
     li.style.transform = "";
-    li.classList.remove("arrastando");
-    falar.textContent = `${nome(li)}: ${T("posição", "position")} ${posicao(li)}`;
+    li.classList.remove("dragging");
+    announcer.textContent = `${nameOf(li)}: ${T("posição", "position")} ${positionOf(li)}`;
   });
 
-  // ---- teclado: Espaço pega/solta, setas movem / keyboard: Space grabs/drops, arrows move ----
-  lista.addEventListener("keydown", (e) => {
+  // ---- teclado: Espaço pega e solta, setas movem ----
+  let moving = false;
+  list.addEventListener("keydown", (e) => {
     const li = e.target.closest("li");
     if (!li) return;
     if (e.key === " ") {
       e.preventDefault();
-      li.classList.toggle("pegou");
-      falar.textContent = li.classList.contains("pegou")
-        ? `${nome(li)} ${T("pego. Use as setas.", "grabbed. Use the arrows.")}`
-        : `${nome(li)} ${T("solto na posição", "dropped at position")} ${posicao(li)}`;
+      li.classList.toggle("grabbed");
+      announcer.textContent = li.classList.contains("grabbed")
+        ? `${nameOf(li)} ${T("pego. Use as setas.", "grabbed. Use the arrows.")}`
+        : `${nameOf(li)} ${T("solto na posição", "dropped at position")} ${positionOf(li)}`;
       return;
     }
     if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
     e.preventDefault();
-    const alvo = e.key === "ArrowUp" ? li.previousElementSibling : li.nextElementSibling;
-    if (!li.classList.contains("pegou")) { alvo?.focus(); return; } // sem pegar, só navega / not grabbed: just navigate
-    if (!alvo) return;
-    movendo = true; // mover no DOM tira o foco; não queremos soltar o item por isso / moving in the DOM blurs; don't drop because of it
-    flip(() => (e.key === "ArrowUp" ? lista.insertBefore(li, alvo) : lista.insertBefore(alvo, li)));
+    const target = e.key === "ArrowUp" ? li.previousElementSibling : li.nextElementSibling;
+    if (!li.classList.contains("grabbed")) { target?.focus(); return; } // sem pegar, só navega
+    if (!target) return;
+    moving = true; // mover no DOM tira o foco; não queremos soltar o item por causa disso
+    flip(() => (e.key === "ArrowUp" ? list.insertBefore(li, target) : list.insertBefore(target, li)));
     li.focus();
-    movendo = false;
-    falar.textContent = `${T("Posição", "Position")} ${posicao(li)}`;
+    moving = false;
+    announcer.textContent = `${T("Posição", "Position")} ${positionOf(li)}`;
   });
-  let movendo = false;
-  lista.addEventListener("focusout", (e) => { if (!movendo) e.target.classList?.remove("pegou"); });
+  list.addEventListener("focusout", (e) => { if (!moving) e.target.classList?.remove("grabbed"); });
 </script>
 </body>
 </html>

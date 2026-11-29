@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template · UX Motion Kit</title>
+<!--
+  MODELO PRA UM COMPONENTE NOVO
+  1. Copie esta pasta pra demos/<seu-id> (ex.: demos/like-button).
+  2. Troque o conteúdo do <style>, do <body> e do <script>.
+  3. Coloque o componente no demos.js com o mesmo id.
+
+  Regras:
+  - um arquivo só, sem dependências, funciona aberto direto no navegador
+  - código (classes, variáveis, funções) em inglês, comentários em português
+  - textos da tela em PT e EN com T()
+  - respeita prefers-reduced-motion e funciona no teclado
+-->
+<style>
+  /* 1. palco padrão: fundo escuro e conteúdo no centro (mantenha igual aos outros) */
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* 2. o seu componente */
+  .example {
+    padding: 14px 24px; border: 0; border-radius: 12px; background: #7c5cff; color: #fff;
+    font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform .2s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .example:active { transform: scale(.94); }
+  .example:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+
+  /* 3. sempre: menos movimento pra quem pediu */
+  @media (prefers-reduced-motion: reduce) { .example { transition: none; } }
+</style>
+</head>
+<body>
+  <button class="example" type="button"></button>
+
+<script>
+  // 4. idioma: a galeria manda ?lang=pt ou ?lang=en
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+
+  // 5. a lógica do componente
+  const button = document.querySelector(".example");
+  let clicks = 0;
+  const render = () => (button.textContent = T(`Cliques: ${clicks}`, `Clicks: ${clicks}`));
+  button.addEventListener("click", () => { clicks++; render(); });
+  render();
+</script>
+</body>
+</html>

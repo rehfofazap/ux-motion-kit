@@ -9,49 +9,47 @@
   body { display: grid; place-items: center; align-content: center; gap: 12px; background: #0a0c10; color: #e8ecf3;
          font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-  /* PT: esqueleto e conteúdo ocupam a mesma célula do grid, então o card fica do tamanho do maior.
-     EN: skeleton and content share one grid cell, so the card takes the size of the bigger one. */
+  /* esqueleto e conteúdo ocupam a mesma célula do grid, então o card fica do tamanho do maior */
   .card { display: grid; width: min(280px, 82vw); padding: 14px; box-sizing: border-box;
           background: #161a22; border: 1px solid #262c38; border-radius: 14px; }
-  .esqueleto, .real { grid-area: 1 / 1; }
-  .topo { display: flex; align-items: center; gap: 12px; }
+  .skeleton, .content { grid-area: 1 / 1; }
+  .header { display: flex; align-items: center; gap: 12px; }
   .avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; }
-  .linhas { flex: 1; display: grid; gap: 7px; }
-  .texto { margin-top: 12px; display: grid; gap: 7px; }
+  .lines { flex: 1; display: grid; gap: 7px; }
+  .body { margin-top: 12px; display: grid; gap: 7px; }
 
-  /* PT: o "osso" do skeleton. O brilho é um gradiente largo que anda da esquerda pra direita.
-     EN: the skeleton "bone". The shimmer is a wide gradient that slides left to right. */
-  .osso {
+  /* cada "osso" do skeleton. O brilho é um gradiente largo que anda da esquerda pra direita */
+  .bone {
     border-radius: 6px; height: 11px;
     background: linear-gradient(90deg, #232935 0%, #2f3746 40%, #232935 80%) 0 0 / 300% 100%;
-    animation: brilho 1.4s ease-in-out infinite;
+    animation: shimmer 1.4s ease-in-out infinite;
   }
-  .osso.avatar { border-radius: 50%; height: 44px; }
-  @keyframes brilho { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+  .bone.avatar { border-radius: 50%; height: 44px; }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
 
-  /* PT: o conteúdo real entra por cima com fade. / EN: real content fades in on top. */
-  .real { opacity: 0; transition: opacity .4s; pointer-events: none; }
-  .card[aria-busy="false"] .real { opacity: 1; pointer-events: auto; }
-  .card[aria-busy="false"] .esqueleto { opacity: 0; transition: opacity .3s; }
-  .real img, .real .foto { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #ff5f8f, #7c5cff); }
-  .real b { display: block; } .real small { color: #9aa3b5; }
-  .real p { margin: 12px 0 0; color: #c9d1e0; line-height: 1.45; }
+  /* o conteúdo real entra por cima com fade */
+  .content { opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .card[aria-busy="false"] .content { opacity: 1; pointer-events: auto; }
+  .card[aria-busy="false"] .skeleton { opacity: 0; transition: opacity .3s; }
+  .content .photo { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #ff5f8f, #7c5cff); }
+  .content b { display: block; } .content small { color: #9aa3b5; }
+  .content p { margin: 12px 0 0; color: #c9d1e0; line-height: 1.45; }
 
   button { border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
            padding: 7px 12px; border-radius: 8px; cursor: pointer; }
   button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
 
-  @media (prefers-reduced-motion: reduce) { .osso { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .bone { animation: none; } }
 </style>
 </head>
 <body>
   <article class="card" aria-busy="true">
-    <div class="esqueleto" aria-hidden="true">
-      <div class="topo"><div class="osso avatar"></div><div class="linhas"><div class="osso" style="width:60%"></div><div class="osso" style="width:35%"></div></div></div>
-      <div class="texto"><div class="osso"></div><div class="osso"></div><div class="osso" style="width:70%"></div></div>
+    <div class="skeleton" aria-hidden="true">
+      <div class="header"><div class="bone avatar"></div><div class="lines"><div class="bone" style="width:60%"></div><div class="bone" style="width:35%"></div></div></div>
+      <div class="body"><div class="bone"></div><div class="bone"></div><div class="bone" style="width:70%"></div></div>
     </div>
-    <div class="real">
-      <div class="topo"><div class="foto" aria-hidden="true"></div><div><b>Luna Prado</b><small></small></div></div>
+    <div class="content">
+      <div class="header"><div class="photo" aria-hidden="true"></div><div><b>Luna Prado</b><small></small></div></div>
       <p></p>
     </div>
   </article>
@@ -62,17 +60,17 @@
   const T = (pt, en) => (EN ? en : pt);
   const card = document.querySelector(".card");
   card.querySelector("small").textContent = T("há 2 minutos", "2 minutes ago");
-  card.querySelector(".real p").textContent = T("Terminei o protótipo novo. A animação do menu ficou bem mais suave!", "Finished the new prototype. The menu animation feels way smoother!");
-  const bt = document.querySelector("button");
-  bt.textContent = T("Carregar de novo", "Reload");
+  card.querySelector(".content p").textContent = T("Terminei o protótipo novo. A animação do menu ficou bem mais suave!", "Finished the new prototype. The menu animation feels way smoother!");
+  const button = document.querySelector("button");
+  button.textContent = T("Carregar de novo", "Reload");
 
-  // PT: aria-busy diz pro leitor de tela que ainda está carregando. / EN: aria-busy tells screen readers it's still loading.
-  function carregar() {
+  // aria-busy avisa o leitor de tela que ainda está carregando
+  function load() {
     card.setAttribute("aria-busy", "true");
-    setTimeout(() => card.setAttribute("aria-busy", "false"), 1800); // finge uma requisição / fake request
+    setTimeout(() => card.setAttribute("aria-busy", "false"), 1800); // finge uma requisição
   }
-  bt.addEventListener("click", carregar);
-  carregar();
+  button.addEventListener("click", load);
+  load();
 </script>
 </body>
 </html>

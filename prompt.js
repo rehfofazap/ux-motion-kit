@@ -1,21 +1,20 @@
 // prompt.js: monta o prompt de integração de cada componente (usado na galeria e no PROMPTS.md)
-// builds the integration prompt for each component (used by the gallery and PROMPTS.md)
 window.REPO = "https://github.com/rehfofazap/ux-motion-kit";
 window.RAW = "https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/";
 
-window.promptIntegrar = (d, lang) => {
-  const url = window.RAW + d.id + "/index.html";
-  if (lang === "en") return `Add the "${d.titulo}" component to my project.
+window.buildPrompt = (demo, lang) => {
+  const url = window.RAW + demo.id + "/index.html";
+  if (lang === "en") return `Add the "${demo.title}" component to my project.
 
 Code: ${url}
 
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.`;
 
-  return `Adiciona o componente "${d.titulo}" no meu projeto.
+  return `Adiciona o componente "${demo.title}" no meu projeto.
 
 Código: ${url}
 

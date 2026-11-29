@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/icone.svg" width="96" alt="UX Motion Kit" />
+<img src="docs/icon.svg" width="96" alt="UX Motion Kit" />
 
 # UX Motion Kit
 
@@ -25,7 +25,7 @@ Switch, loader, swipe, rating e mais, cada um num arquivo HTML só. Vem com a sk
 
 <br><br>
 
-<img src="docs/galeria.png" width="860" alt="Galeria do UX Motion Kit" />
+<img src="docs/gallery.png" width="860" alt="Galeria do UX Motion Kit" />
 
 </div>
 
@@ -210,10 +210,10 @@ Troca `cursor` por `windsurf`, `copilot`, `codex`, `gemini`, `kiro`... A lista c
 | Pasta / arquivo | O que tem |
 |:--|:--|
 | `demos/` | Um componente por pasta, cada um num `index.html` que funciona sozinho |
-| `demos/_modelo/` | Ponto de partida pra criar um componente novo |
+| `demos/_template/` | Ponto de partida pra criar um componente novo |
 | `demos.js` | A lista de componentes, com as explicações em PT e EN |
 | `prompt.js` | Monta o prompt de cada componente |
-| `galeria.js` / `galeria.css` | A página da galeria |
+| `gallery.js` / `gallery.css` | A página da galeria |
 | `skills/ui-ux-pro-max/` | A skill de design pra IA |
 | `tools/` | Servidor local, teste e gerador do PROMPTS.md |
 
@@ -221,7 +221,7 @@ Troca `cursor` por `windsurf`, `copilot`, `codex`, `gemini`, `kiro`... A lista c
 <summary>&nbsp;<b>Adicionar um componente</b></summary>
 <br>
 
-1. Copia a pasta `demos/_modelo` com o nome do componente (ex.: `demos/like-button`)
+1. Copia a pasta `demos/_template` com o nome do componente (ex.: `demos/like-button`)
 2. Faz o componente lá dentro. O modelo já explica cada parte
 3. Coloca ele na lista do `demos.js`
 4. Roda os comandos:
@@ -256,9 +256,9 @@ Pode. Tudo aqui é MIT. Só mantém o aviso de licença se copiar arquivos intei
 </details>
 
 <details>
-<summary><b>Por que tem português no código?</b></summary>
+<summary><b>O código está em que idioma?</b></summary>
 <br>
-Os comentários estão em PT e EN. Os textos que aparecem na tela trocam com o <code>?lang=en</code>. No prompt, a IA já tira essa parte e deixa no idioma que você quiser.
+O código (classes, variáveis, funções) está em inglês e os comentários em português. Os textos que aparecem na tela trocam com o <code>?lang=en</code>. No prompt, a IA já tira essa parte e deixa no idioma que você quiser.
 </details>
 
 <br>
@@ -266,7 +266,7 @@ Os comentários estão em PT e EN. Os textos que aparecem na tela trocam com o <
 ## 🤝 Contribuindo
 
 Tem uma ideia de componente ou achou um bug? Abre uma [issue](https://github.com/rehfofazap/ux-motion-kit/issues/new/choose).<br>
-Quer mandar um componente? Faz um fork, cria a pasta a partir do `_modelo` e manda um PR. Veja o [CONTRIBUTING](CONTRIBUTING.md).
+Quer mandar um componente? Faz um fork, cria a pasta a partir do `_template` e manda um PR. Veja o [CONTRIBUTING](CONTRIBUTING.md).
 
 <br>
 

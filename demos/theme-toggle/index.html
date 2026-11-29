@@ -7,48 +7,47 @@
 <style>
   html, body { height: 100%; margin: 0; }
   body {
-    --fundo: #0a0c10; --texto: #e8ecf3; --botao: #1d222c;
+    --bg: #0a0c10; --text: #e8ecf3; --button: #1d222c;
     display: grid; place-items: center; align-content: center; gap: 14px;
-    background: var(--fundo); color: var(--texto);
+    background: var(--bg); color: var(--text);
     font: 15px system-ui, -apple-system, "Segoe UI", sans-serif;
     transition: background .5s, color .5s;
   }
-  body.claro { --fundo: #f4f1ea; --texto: #1d1a16; --botao: #fff; }
+  body.light { --bg: #f4f1ea; --text: #1d1a16; --button: #fff; }
 
-  .tema {
+  .theme {
     width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
-    display: grid; place-items: center; background: var(--botao); color: var(--texto);
+    display: grid; place-items: center; background: var(--button); color: var(--text);
     box-shadow: 0 6px 20px #0004; transition: background .5s, transform .2s;
   }
-  .tema:active { transform: scale(.92); }
-  .tema:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
-  .tema svg { width: 30px; height: 30px; overflow: visible; }
+  .theme:active { transform: scale(.92); }
+  .theme:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+  .theme svg { width: 30px; height: 30px; overflow: visible; }
 
-  /* PT: é sempre o mesmo SVG. No escuro, um círculo da cor do botão ("mordida") cobre parte do sol e vira lua.
-     EN: it's always the same SVG. In dark mode a button-colored circle (the "bite") covers part of the sun and makes a moon. */
-  .tema svg * { transform-box: fill-box; transform-origin: center; }
-  .mordida { fill: var(--botao); transform: translate(6px, -6px); transition: transform .5s cubic-bezier(.6, 0, .2, 1), fill .5s; }
-  .miolo { transform: scale(1.6); transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
-  .raios { transform-box: view-box !important; transform: rotate(-45deg) scale(0); opacity: 0;
-           transition: transform .5s cubic-bezier(.6, 0, .2, 1), opacity .3s; }
+  /* é sempre o mesmo SVG. No escuro, um círculo da cor do botão (a "mordida") cobre parte do sol e vira lua */
+  .theme svg * { transform-box: fill-box; transform-origin: center; }
+  .bite { fill: var(--button); transform: translate(6px, -6px); transition: transform .5s cubic-bezier(.6, 0, .2, 1), fill .5s; }
+  .core { transform: scale(1.6); transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
+  .rays { transform-box: view-box !important; transform: rotate(-45deg) scale(0); opacity: 0;
+          transition: transform .5s cubic-bezier(.6, 0, .2, 1), opacity .3s; }
 
-  body.claro .mordida { transform: translate(16px, -16px) scale(.2); }   /* sai de cima / moves away */
-  body.claro .miolo { transform: scale(1); }
-  body.claro .raios { transform: none; opacity: 1; }
+  body.light .bite { transform: translate(16px, -16px) scale(.2); }   /* sai de cima */
+  body.light .core { transform: scale(1); }
+  body.light .rays { transform: none; opacity: 1; }
 
-  .rotulo { font-weight: 600; }
+  .label { font-weight: 600; }
 
   @media (prefers-reduced-motion: reduce) {
-    body, .tema, .mordida, .miolo, .raios { transition: none; }
+    body, .theme, .bite, .core, .rays { transition: none; }
   }
 </style>
 </head>
 <body>
-  <button class="tema" type="button" aria-pressed="false">
+  <button class="theme" type="button" aria-pressed="false">
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle class="miolo" cx="12" cy="12" r="5" fill="currentColor"/>
-      <circle class="mordida" cx="12" cy="12" r="6"/>
-      <g class="raios" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle class="core" cx="12" cy="12" r="5" fill="currentColor"/>
+      <circle class="bite" cx="12" cy="12" r="6"/>
+      <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/>
         <line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/>
         <line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/>
@@ -56,23 +55,23 @@
       </g>
     </svg>
   </button>
-  <span class="rotulo" aria-live="polite"></span>
+  <span class="label" aria-live="polite"></span>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
 
-  const bt = document.querySelector(".tema");
-  const rotulo = document.querySelector(".rotulo");
-  bt.setAttribute("aria-label", T("Tema claro", "Light theme"));
+  const button = document.querySelector(".theme");
+  const label = document.querySelector(".label");
+  button.setAttribute("aria-label", T("Tema claro", "Light theme"));
 
-  function mostrar() {
-    const claro = document.body.classList.contains("claro");
-    bt.setAttribute("aria-pressed", String(claro));
-    rotulo.textContent = claro ? T("Tema claro", "Light theme") : T("Tema escuro", "Dark theme");
+  function render() {
+    const light = document.body.classList.contains("light");
+    button.setAttribute("aria-pressed", String(light));
+    label.textContent = light ? T("Tema claro", "Light theme") : T("Tema escuro", "Dark theme");
   }
-  bt.addEventListener("click", () => { document.body.classList.toggle("claro"); mostrar(); });
-  mostrar();
+  button.addEventListener("click", () => { document.body.classList.toggle("light"); render(); });
+  render();
 </script>
 </body>
 </html>

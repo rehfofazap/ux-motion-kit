@@ -4,69 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UX Motion Kit</title>
-<!--
-  PT: Página principal da galeria. Lê o catálogo em demos.js e mostra cada demo
-      num card com prévia ao vivo (iframe). Nada aqui precisa de build.
-  EN: Gallery home page. Reads the catalog from demos.js and shows each demo
-      in a card with a live preview (iframe). Nothing here needs a build step.
--->
-<link rel="icon" href="docs/icone.svg">
-<link rel="stylesheet" href="galeria.css">
+<!-- Página da galeria. Lê a lista em demos.js e mostra cada componente num card com prévia ao vivo (iframe). Não precisa de build. -->
+<link rel="icon" href="docs/icon.svg">
+<link rel="stylesheet" href="gallery.css">
 </head>
 <body>
-<header class="topo">
-  <div class="marca">
-    <img class="logo" src="docs/icone.svg" alt="" width="40" height="40">
+<header class="header">
+  <div class="brand">
+    <img class="logo" src="docs/icon.svg" alt="" width="40" height="40">
     <div>
       <h1>UX Motion Kit</h1>
-      <p data-t="subtitulo"></p>
+      <p data-t="subtitle"></p>
     </div>
   </div>
-  <div class="idioma" role="group" aria-label="Idioma / Language">
+  <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="pt">PT</button>
     <button type="button" data-lang="en">EN</button>
   </div>
 </header>
 
 <main>
-  <div class="barra">
-    <label class="busca">
-      <span class="sr" data-t="buscar"></span>
-      <input id="busca" type="search" autocomplete="off">
+  <div class="toolbar">
+    <label class="search">
+      <span class="sr" data-t="search"></span>
+      <input id="search" type="search" autocomplete="off">
     </label>
-    <div id="filtros" class="filtros" role="group"></div>
+    <div id="filters" class="filters" role="group"></div>
   </div>
 
-  <p id="contagem" class="contagem" aria-live="polite"></p>
-  <ul id="grade" class="grade"></ul>
+  <p id="count" class="count" aria-live="polite"></p>
+  <ul id="grid" class="grid"></ul>
 </main>
 
-<dialog id="detalhe" class="detalhe">
-  <form method="dialog" class="fechar"><button aria-label="Fechar / Close">×</button></form>
-  <div class="detalhe-prev"><iframe id="d-frame" title=""></iframe></div>
-  <div class="detalhe-txt">
+<dialog id="detail" class="detail">
+  <form method="dialog" class="close"><button aria-label="Fechar / Close">×</button></form>
+  <div class="detail-preview"><iframe id="d-frame" title=""></iframe></div>
+  <div class="detail-body">
     <p id="d-cat" class="cat"></p>
-    <h2 id="d-titulo"></h2>
-    <p id="d-resumo"></p>
-    <h3 data-t="como"></h3>
-    <ol id="d-como"></ol>
-    <h3 data-t="tecnicas"></h3>
+    <h2 id="d-title"></h2>
+    <p id="d-summary"></p>
+    <h3 data-t="how"></h3>
+    <ol id="d-steps"></ol>
+    <h3 data-t="techniques"></h3>
     <p id="d-tags" class="tags"></p>
-    <div class="acoes">
-      <button type="button" id="d-prompt" class="bt bt-pri" data-t="copiarPrompt"></button>
-      <a id="d-abrir" class="bt" target="_blank" rel="noopener" data-t="abrir"></a>
-      <button type="button" id="d-codigo" class="bt" data-t="verCodigo"></button>
+    <div class="actions">
+      <button type="button" id="d-prompt" class="btn btn-primary" data-t="copyPrompt"></button>
+      <a id="d-open" class="btn" target="_blank" rel="noopener" data-t="open"></a>
+      <button type="button" id="d-code" class="btn" data-t="viewCode"></button>
     </div>
-    <pre id="d-fonte" class="fonte" hidden><code></code></pre>
+    <pre id="d-source" class="source" hidden><code></code></pre>
   </div>
 </dialog>
 
-<footer class="rodape">
-  <p data-t="rodape"></p>
+<footer class="footer">
+  <p data-t="footer"></p>
 </footer>
 
 <script src="demos.js"></script>
 <script src="prompt.js"></script>
-<script src="galeria.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>

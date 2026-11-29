@@ -65,7 +65,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/liqu
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -108,7 +108,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/hold
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -151,7 +151,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/segm
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -194,7 +194,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/them
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -237,7 +237,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/magn
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -280,7 +280,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/tilt
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -323,7 +323,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/spot
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -366,7 +366,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/text
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -409,7 +409,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/swip
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -452,7 +452,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/swip
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -495,7 +495,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/sort
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -538,7 +538,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/copy
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -581,7 +581,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/hear
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -624,7 +624,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/toas
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -667,7 +667,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/ripp
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -710,7 +710,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/star
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -753,7 +753,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/otp-
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -796,7 +796,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/floa
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -839,7 +839,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/wave
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -882,7 +882,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/skel
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 
@@ -925,7 +925,7 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/prog
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
 5. Tell me which files you created or changed.
 ```
 

@@ -1,14 +1,13 @@
-// tools/gerar-prompts.mjs: gera o PROMPTS.md a partir do demos.js (npm run prompts)
-// generates PROMPTS.md from demos.js (npm run prompts)
+// tools/build-prompts.mjs: gera o PROMPTS.md a partir do demos.js (npm run prompts)
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import vm from "node:vm";
 
-const RAIZ = resolve(import.meta.dirname, "..");
+const ROOT = resolve(import.meta.dirname, "..");
 const ctx = { window: {} };
-vm.runInNewContext(readFileSync(join(RAIZ, "demos.js"), "utf8"), ctx);
-vm.runInNewContext(readFileSync(join(RAIZ, "prompt.js"), "utf8"), ctx);
-const { DEMOS, promptIntegrar, RAW } = ctx.window;
+vm.runInNewContext(readFileSync(join(ROOT, "demos.js"), "utf8"), ctx);
+vm.runInNewContext(readFileSync(join(ROOT, "prompt.js"), "utf8"), ctx);
+const { DEMOS, buildPrompt, RAW } = ctx.window;
 
 let md = `<div align="center">
 
@@ -45,17 +44,17 @@ IDs: ${DEMOS.map((d) => "`" + d.id + "`").join(" · ")}
 
 for (const d of DEMOS) {
   md += `
-## ${d.titulo}
+## ${d.title}
 
-${d.pt.resumo}<br>
-<sub>${d.en.resumo}</sub>
+${d.pt.summary}<br>
+<sub>${d.en.summary}</sub>
 
 <details>
 <summary>&nbsp;<b>🇧🇷 Português</b></summary>
 <br>
 
 \`\`\`text
-${promptIntegrar(d, "pt")}
+${buildPrompt(d, "pt")}
 \`\`\`
 
 </details>
@@ -65,7 +64,7 @@ ${promptIntegrar(d, "pt")}
 <br>
 
 \`\`\`text
-${promptIntegrar(d, "en")}
+${buildPrompt(d, "en")}
 \`\`\`
 
 </details>
@@ -74,5 +73,5 @@ ${promptIntegrar(d, "en")}
 `;
 }
 
-writeFileSync(join(RAIZ, "PROMPTS.md"), md);
+writeFileSync(join(ROOT, "PROMPTS.md"), md);
 console.log(`PROMPTS.md: ${DEMOS.length} componentes`);

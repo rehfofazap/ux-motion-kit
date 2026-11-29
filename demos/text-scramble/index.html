@@ -10,65 +10,65 @@
          font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 0 12px; }
 
   h1 { margin: 0; font: 700 clamp(22px, 6vw, 40px)/1.2 ui-monospace, Consolas, monospace; letter-spacing: .02em; min-height: 1.2em; }
-  /* PT: letra ainda embaralhada fica apagada. / EN: still-scrambled letters are dimmed. */
-  .lixo { color: #7c5cff; opacity: .7; }
+  /* letra ainda embaralhada fica apagada */
+  .glitch { color: #7c5cff; opacity: .7; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   button { border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
            padding: 8px 14px; border-radius: 10px; cursor: pointer; }
   button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
 </style>
 </head>
 <body>
-  <h1><span class="sr-texto"></span><span class="visivel" aria-hidden="true"></span></h1>
+  <h1><span class="sr"></span><span class="visible" aria-hidden="true"></span></h1>
   <button type="button"></button>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  const FRASES = EN ? ["Design that moves", "Ship it faster", "Pixels with purpose"] : ["Design que se mexe", "Lança mais rápido", "Pixel com propósito"];
+  const PHRASES = EN ? ["Design that moves", "Ship it faster", "Pixels with purpose"] : ["Design que se mexe", "Lança mais rápido", "Pixel com propósito"];
   const CHARS = "!<>-_\\/[]{}=+*^?#ABCDEFXYZ0123456789";
-  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const sr = document.querySelector(".sr-texto");
-  const vis = document.querySelector(".visivel");
-  const bt = document.querySelector("button");
-  bt.textContent = T("Próxima frase", "Next phrase");
-  // leitor de tela lê só a frase final, nunca o embaralhado / screen readers only read the final phrase
-  Object.assign(sr.style, { position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" });
+  // o leitor de tela lê só a frase final (no .sr), nunca o embaralhado
+  const srText = document.querySelector(".sr");
+  const visible = document.querySelector(".visible");
+  const button = document.querySelector("button");
+  button.textContent = T("Próxima frase", "Next phrase");
 
-  let quadro = 0;
-  function embaralhar(de, para) {
-    sr.textContent = para;
-    if (reduzir) { vis.textContent = para; return; }
-    cancelAnimationFrame(quadro);
-    // PT: cada letra ganha um quadro de início e de fim aleatórios. Entre eles, mostra símbolo sorteado.
-    // EN: each letter gets a random start and end frame. In between it shows a random symbol.
-    const n = Math.max(de.length, para.length);
-    const fila = Array.from({ length: n }, (_, i) => {
-      const ini = Math.floor(Math.random() * 20);
-      return { de: de[i] || "", para: para[i] || "", ini, fim: ini + 10 + Math.floor(Math.random() * 25) };
+  const escape = (c) => c.replace("<", "&lt;").replace(">", "&gt;");
+  let frame = 0;
+  function scramble(from, to) {
+    srText.textContent = to;
+    if (reduceMotion) { visible.textContent = to; return; }
+    cancelAnimationFrame(frame);
+    // cada letra sorteia um quadro de início e de fim; entre eles, mostra um símbolo aleatório
+    const length = Math.max(from.length, to.length);
+    const queue = Array.from({ length }, (_, i) => {
+      const start = Math.floor(Math.random() * 20);
+      return { from: from[i] || "", to: to[i] || "", start, end: start + 10 + Math.floor(Math.random() * 25) };
     });
-    let f = 0;
-    const passo = () => {
-      let html = "", prontas = 0;
-      for (const q of fila) {
-        if (f >= q.fim) { prontas++; html += q.para; }
-        else if (f >= q.ini) {
-          if (!q.c || Math.random() < 0.3) q.c = CHARS[Math.floor(Math.random() * CHARS.length)];
-          html += `<span class="lixo">${q.c.replace("<", "&lt;").replace(">", "&gt;")}</span>`;
-        } else html += q.de;
+    let tick = 0;
+    const step = () => {
+      let html = "", done = 0;
+      for (const q of queue) {
+        if (tick >= q.end) { done++; html += q.to; }
+        else if (tick >= q.start) {
+          if (!q.char || Math.random() < 0.3) q.char = CHARS[Math.floor(Math.random() * CHARS.length)];
+          html += `<span class="glitch">${escape(q.char)}</span>`;
+        } else html += q.from;
       }
-      vis.innerHTML = html;
-      f++;
-      if (prontas < fila.length) quadro = requestAnimationFrame(passo);
+      visible.innerHTML = html;
+      tick++;
+      if (done < queue.length) frame = requestAnimationFrame(step);
     };
-    passo();
+    step();
   }
 
-  let i = 0;
-  vis.textContent = FRASES[0]; sr.textContent = FRASES[0];
-  const proxima = () => { const de = FRASES[i]; i = (i + 1) % FRASES.length; embaralhar(de, FRASES[i]); };
-  bt.addEventListener("click", proxima);
-  setInterval(proxima, 3500);
+  let index = 0;
+  visible.textContent = PHRASES[0]; srText.textContent = PHRASES[0];
+  const next = () => { const from = PHRASES[index]; index = (index + 1) % PHRASES.length; scramble(from, PHRASES[index]); };
+  button.addEventListener("click", next);
+  setInterval(next, 3500);
 </script>
 </body>
 </html>

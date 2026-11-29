@@ -9,96 +9,95 @@
   body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
          font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-  .trilha {
-    --x: 0px;                   /* posição da alça, o JS muda / handle position, set by JS */
+  .track {
+    --x: 0px;                   /* posição do handle, o JS muda */
     position: relative; width: min(320px, 86vw); height: 60px; border-radius: 999px;
     background: #161a22; border: 1px solid #262c38; overflow: hidden;
   }
-  /* PT: o rastro colorido atrás da alça. / EN: the colored trail behind the handle. */
-  .trilha::before {
+  /* o rastro colorido atrás do handle */
+  .track::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
     background: linear-gradient(90deg, #7c5cff55, #22d3ee55);
     width: calc(var(--x) + 56px);
   }
-  .texto {
+  .label {
     position: absolute; inset: 0; display: grid; place-items: center; padding-left: 40px;
     color: #9aa3b5; font-weight: 600; pointer-events: none;
-    opacity: var(--op, 1);
+    opacity: var(--opacity, 1);
   }
-  .alca {
+  .handle {
     position: absolute; top: 4px; left: 4px; width: 52px; height: 52px; border-radius: 50%;
     border: 0; background: #7c5cff; color: #fff; font-size: 22px; cursor: grab;
     display: grid; place-items: center; touch-action: none;
     transform: translateX(var(--x));
   }
-  .alca:active { cursor: grabbing; }
-  .alca:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
+  .handle:active { cursor: grabbing; }
+  .handle:focus-visible { outline: 3px solid #22d3ee; outline-offset: 2px; }
 
-  /* PT: só quando solta: volta com "mola" (o 1.56 passa do ponto e volta).
-     EN: only on release: springs back (1.56 overshoots and settles). */
-  .trilha.voltando .alca { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
-  .trilha.voltando::before { transition: width .5s cubic-bezier(.34, 1.56, .64, 1); }
-  .trilha.voltando .texto { transition: opacity .3s; }
+  /* só quando solta: volta com "mola" (o 1.56 passa do ponto e volta) */
+  .track.returning .handle { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .track.returning::before { transition: width .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .track.returning .label { transition: opacity .3s; }
 
-  .trilha.ok { border-color: #1f6f43; }
-  .trilha.ok .alca { background: #1f9d55; }
-  .trilha.ok .texto { opacity: 1; color: #8ff0b8; }
+  .track.done { border-color: #1f6f43; }
+  .track.done .handle { background: #1f9d55; }
+  .track.done .label { opacity: 1; color: #8ff0b8; }
 </style>
 </head>
 <body>
-  <div class="trilha">
-    <span class="texto"></span>
-    <button class="alca" type="button" aria-describedby="ajuda">→</button>
+  <div class="track">
+    <span class="label"></span>
+    <button class="handle" type="button" aria-describedby="help">→</button>
   </div>
-  <p id="ajuda" hidden></p>
+  <p id="help" hidden></p>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
 
-  const trilha = document.querySelector(".trilha");
-  const alca = document.querySelector(".alca");
-  const texto = document.querySelector(".texto");
-  document.querySelector("#ajuda").textContent = T("Arraste até o fim ou aperte Enter", "Drag to the end or press Enter");
-  alca.setAttribute("aria-label", T("Deslize para pagar", "Swipe to pay"));
-  texto.textContent = T("Deslize para pagar", "Swipe to pay");
+  const track = document.querySelector(".track");
+  const handle = document.querySelector(".handle");
+  const label = document.querySelector(".label");
+  document.querySelector("#help").textContent = T("Arraste até o fim ou aperte Enter", "Drag to the end or press Enter");
+  handle.setAttribute("aria-label", T("Deslize para pagar", "Swipe to pay"));
+  label.textContent = T("Deslize para pagar", "Swipe to pay");
 
-  let inicioX = 0, x = 0, arrastando = false;
-  const max = () => trilha.clientWidth - alca.offsetWidth - 8; // fim da trilha / end of track
+  let startX = 0, x = 0, dragging = false;
+  const max = () => track.clientWidth - handle.offsetWidth - 8; // fim do track
 
-  function por(v) {
-    x = Math.max(0, Math.min(max(), v));                     // limita / clamp
-    trilha.style.setProperty("--x", x + "px");
-    trilha.style.setProperty("--op", String(1 - x / max())); // texto some / label fades
+  function setX(value) {
+    x = Math.max(0, Math.min(max(), value));                       // prende entre 0 e o fim
+    track.style.setProperty("--x", x + "px");
+    track.style.setProperty("--opacity", String(1 - x / max()));   // o texto some
   }
 
-  alca.addEventListener("pointerdown", (e) => {
-    if (trilha.classList.contains("ok")) return;
-    arrastando = true;
-    inicioX = e.clientX - x;
-    trilha.classList.remove("voltando");
-    alca.setPointerCapture(e.pointerId); // segue o dedo mesmo fora / keeps tracking outside
+  handle.addEventListener("pointerdown", (e) => {
+    if (track.classList.contains("done")) return;
+    dragging = true;
+    startX = e.clientX - x;
+    track.classList.remove("returning");
+    handle.setPointerCapture(e.pointerId); // continua seguindo mesmo fora do track
   });
-  alca.addEventListener("pointermove", (e) => { if (arrastando) por(e.clientX - inicioX); });
-  alca.addEventListener("pointerup", () => {
-    if (!arrastando) return;
-    arrastando = false;
-    if (x >= max() * 0.9) confirmar();
-    else { trilha.classList.add("voltando"); por(0); }
+  handle.addEventListener("pointermove", (e) => { if (dragging) setX(e.clientX - startX); });
+  handle.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    if (x >= max() * 0.9) confirm();
+    else { track.classList.add("returning"); setX(0); }
   });
-  alca.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); confirmar(); } });
+  handle.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); confirm(); } });
 
-  function confirmar() {
-    trilha.classList.add("voltando", "ok");
-    por(max());
-    alca.textContent = "✓";
-    texto.textContent = T("Pago!", "Paid!");
+  function confirm() {
+    track.classList.add("returning", "done");
+    setX(max());
+    handle.textContent = "✓";
+    label.textContent = T("Pago!", "Paid!");
     navigator.vibrate?.(25);
-    setTimeout(() => {   // reinicia o demo / reset the demo
-      trilha.classList.remove("ok");
-      alca.textContent = "→";
-      texto.textContent = T("Deslize para pagar", "Swipe to pay");
-      por(0);
+    setTimeout(() => {   // reinicia o demo
+      track.classList.remove("done");
+      handle.textContent = "→";
+      label.textContent = T("Deslize para pagar", "Swipe to pay");
+      setX(0);
     }, 2000);
   }
 </script>

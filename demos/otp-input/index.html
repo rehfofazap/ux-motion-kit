@@ -11,95 +11,94 @@
 
   fieldset { border: 0; margin: 0; padding: 0; }
   legend { color: #9aa3b5; text-align: center; width: 100%; margin-bottom: 10px; }
-  .caixas { display: flex; gap: 8px; }
-  .caixas input {
+  .boxes { display: flex; gap: 8px; }
+  .boxes input {
     width: 40px; height: 50px; box-sizing: border-box; text-align: center;
     font: 700 22px ui-monospace, Consolas, monospace; color: #e8ecf3; caret-color: #7c5cff;
     background: #161a22; border: 1px solid #262c38; border-radius: 10px; outline: none;
     transition: border-color .15s, transform .15s, background .3s;
   }
-  .caixas input:focus { border-color: #7c5cff; box-shadow: 0 0 0 3px #7c5cff33; }
-  /* PT: o dígito "cai" na caixa quando é digitado. / EN: the digit "drops" in when typed. */
-  .caixas input.caiu { animation: cair .2s ease-out; }
-  @keyframes cair { from { transform: translateY(-4px) scale(1.08); } }
+  .boxes input:focus { border-color: #7c5cff; box-shadow: 0 0 0 3px #7c5cff33; }
+  /* o dígito "cai" na caixa quando é digitado */
+  .boxes input.dropped { animation: drop .2s ease-out; }
+  @keyframes drop { from { transform: translateY(-4px) scale(1.08); } }
 
-  /* certo: onda verde passando caixa por caixa / right: a green wave across the boxes */
-  .caixas.ok input { border-color: #1f9d55; background: #10291c; animation: ok .4s ease-out backwards; animation-delay: calc(var(--i) * 50ms); }
-  @keyframes ok { 50% { transform: translateY(-6px); } }
-  /* errado: chacoalha / wrong: shake */
-  .caixas.erro { animation: chacoalhar .4s; }
-  .caixas.erro input { border-color: #e5484d; }
-  @keyframes chacoalhar { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  /* certo: uma onda verde passando caixa por caixa */
+  .boxes.success input { border-color: #1f9d55; background: #10291c; animation: success .4s ease-out backwards; animation-delay: calc(var(--i) * 50ms); }
+  @keyframes success { 50% { transform: translateY(-6px); } }
+  /* errado: chacoalha */
+  .boxes.error { animation: shake .4s; }
+  .boxes.error input { border-color: #e5484d; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
-  .msg { min-height: 1.4em; margin: 0; text-align: center; color: #9aa3b5; }
-  .msg.ok { color: #4ade80; } .msg.erro { color: #f87171; }
+  .message { min-height: 1.4em; margin: 0; text-align: center; color: #9aa3b5; }
+  .message.success { color: #4ade80; } .message.error { color: #f87171; }
 
-  @media (prefers-reduced-motion: reduce) { .caixas, .caixas input { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .boxes, .boxes input { animation: none !important; } }
 </style>
 </head>
 <body>
   <fieldset>
     <legend></legend>
-    <div class="caixas"></div>
+    <div class="boxes"></div>
   </fieldset>
-  <p class="msg" aria-live="polite"></p>
+  <p class="message" aria-live="polite"></p>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  const N = 6, CERTO = "123456";
-  const caixas = document.querySelector(".caixas");
-  const msg = document.querySelector(".msg");
+  const LENGTH = 6, VALID_CODE = "123456";
+  const boxes = document.querySelector(".boxes");
+  const message = document.querySelector(".message");
   document.querySelector("legend").textContent = T("Código de verificação", "Verification code");
-  const dica = () => { msg.className = "msg"; msg.textContent = T("Dica: 123456", "Hint: 123456"); };
-  dica();
+  const showHint = () => { message.className = "message"; message.textContent = T("Dica: 123456", "Hint: 123456"); };
+  showHint();
 
-  const ins = Array.from({ length: N }, (_, i) => {
+  const inputs = Array.from({ length: LENGTH }, (_, i) => {
     const el = document.createElement("input");
     Object.assign(el, { type: "text", inputMode: "numeric", maxLength: 1, autocomplete: i ? "off" : "one-time-code" });
-    el.setAttribute("aria-label", `${T("Dígito", "Digit")} ${i + 1} ${T("de", "of")} ${N}`);
+    el.setAttribute("aria-label", `${T("Dígito", "Digit")} ${i + 1} ${T("de", "of")} ${LENGTH}`);
     el.style.setProperty("--i", i);
-    caixas.append(el);
+    boxes.append(el);
     return el;
   });
-  const codigo = () => ins.map((el) => el.value).join("");
+  const code = () => inputs.map((el) => el.value).join("");
 
-  // PT: espalha uma sequência de dígitos a partir da caixa i (serve pra digitar e pra colar).
-  // EN: spread a string of digits starting at box i (used for typing and pasting).
-  function preencher(i, texto) {
-    const digitos = texto.replace(/\D/g, "").slice(0, N - i).split("");
-    digitos.forEach((d, k) => {
-      const el = ins[i + k];
+  // espalha uma sequência de dígitos a partir da caixa i (serve pra digitar e pra colar)
+  function fill(i, text) {
+    const digits = text.replace(/\D/g, "").slice(0, LENGTH - i).split("");
+    digits.forEach((d, k) => {
+      const el = inputs[i + k];
       el.value = d;
-      el.classList.remove("caiu"); void el.offsetWidth; el.classList.add("caiu");
+      el.classList.remove("dropped"); void el.offsetWidth; el.classList.add("dropped");
     });
-    ins[Math.min(i + digitos.length, N - 1)].focus();
-    if (codigo().length === N) conferir();
+    inputs[Math.min(i + digits.length, LENGTH - 1)].focus();
+    if (code().length === LENGTH) verify();
   }
 
-  function conferir() {
-    caixas.classList.remove("ok", "erro"); void caixas.offsetWidth;
-    if (codigo() === CERTO) {
-      caixas.classList.add("ok"); msg.className = "msg ok"; msg.textContent = T("Verificado!", "Verified!");
-      ins.forEach((el) => el.blur());
+  function verify() {
+    boxes.classList.remove("success", "error"); void boxes.offsetWidth;
+    if (code() === VALID_CODE) {
+      boxes.classList.add("success"); message.className = "message success"; message.textContent = T("Verificado!", "Verified!");
+      inputs.forEach((el) => el.blur());
     } else {
-      caixas.classList.add("erro"); msg.className = "msg erro"; msg.textContent = T("Código errado, tenta de novo", "Wrong code, try again");
-      setTimeout(() => { ins.forEach((el) => (el.value = "")); caixas.classList.remove("erro"); ins[0].focus(); }, 600);
+      boxes.classList.add("error"); message.className = "message error"; message.textContent = T("Código errado, tenta de novo", "Wrong code, try again");
+      setTimeout(() => { inputs.forEach((el) => (el.value = "")); boxes.classList.remove("error"); inputs[0].focus(); }, 600);
     }
   }
 
-  ins.forEach((el, i) => {
+  inputs.forEach((el, i) => {
     el.addEventListener("input", () => {
       const v = el.value; el.value = "";
-      if (caixas.classList.contains("ok")) { caixas.classList.remove("ok"); dica(); }
-      preencher(i, v);
+      if (boxes.classList.contains("success")) { boxes.classList.remove("success"); showHint(); }
+      fill(i, v);
     });
-    el.addEventListener("paste", (e) => { e.preventDefault(); preencher(i, e.clipboardData.getData("text")); });
+    el.addEventListener("paste", (e) => { e.preventDefault(); fill(i, e.clipboardData.getData("text")); });
     el.addEventListener("keydown", (e) => {
-      // apagar numa caixa vazia volta pra anterior / backspace on an empty box goes back
-      if (e.key === "Backspace" && !el.value && i > 0) { ins[i - 1].value = ""; ins[i - 1].focus(); e.preventDefault(); }
-      if (e.key === "ArrowLeft" && i > 0) ins[i - 1].focus();
-      if (e.key === "ArrowRight" && i < N - 1) ins[i + 1].focus();
+      // apagar numa caixa vazia volta pra anterior
+      if (e.key === "Backspace" && !el.value && i > 0) { inputs[i - 1].value = ""; inputs[i - 1].focus(); e.preventDefault(); }
+      if (e.key === "ArrowLeft" && i > 0) inputs[i - 1].focus();
+      if (e.key === "ArrowRight" && i < LENGTH - 1) inputs[i + 1].focus();
     });
     el.addEventListener("focus", () => el.select());
   });

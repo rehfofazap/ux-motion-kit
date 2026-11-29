@@ -8,9 +8,9 @@ abre uma [issue](https://github.com/rehfofazap/ux-motion-kit/issues/new/choose) 
 
 ## mandar um componente
 
-1. copia `demos/_modelo` pra `demos/<id>`, com o id em inglês e com hífen (ex.: `like-button`)
+1. copia `demos/_template` pra `demos/<id>`, com o id em inglês e com hífen (ex.: `like-button`)
 2. faz o componente lá dentro, num arquivo só, sem biblioteca de fora
-3. coloca ele no `demos.js` com o resumo e o "como funciona" em PT e EN
+3. coloca ele no `demos.js` com o `summary` e os `steps` em PT e EN
 4. roda:
 
 ```bash
@@ -25,6 +25,7 @@ antes de mandar o pull request:
 - funciona no teclado e tem `:focus-visible`
 - respeita `prefers-reduced-motion`
 - os textos da tela usam `T("pt", "en")`
+- código (classes, variáveis, funções) em inglês e comentários em português
 - explica no PR o que é o componente, com um gif ou print
 
 ## combinado

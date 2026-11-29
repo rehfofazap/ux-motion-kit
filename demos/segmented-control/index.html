@@ -9,79 +9,79 @@
   body { display: grid; place-items: center; align-content: center; gap: 18px; background: #0a0c10; color: #e8ecf3;
          font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-  .seg {
+  .segmented {
     position: relative; display: flex; padding: 4px; gap: 2px;
     background: #161a22; border: 1px solid #262c38; border-radius: 14px;
   }
-  /* PT: a pílula que desliza. O JS só muda --x e --w. / EN: the sliding pill. JS only sets --x and --w. */
-  .pilula {
+  /* a pílula que desliza. O JS só muda --x e --w */
+  .pill {
     position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); border-radius: 10px;
     background: #7c5cff; box-shadow: 0 4px 14px #7c5cff55;
     transform: translateX(var(--x, 0));
     transition: transform .35s cubic-bezier(.34, 1.3, .64, 1), width .35s cubic-bezier(.34, 1.3, .64, 1);
   }
-  .seg button {
+  .segmented button {
     position: relative; z-index: 1; border: 0; background: none; color: #9aa3b5; cursor: pointer;
     font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; transition: color .25s;
   }
-  .seg button[aria-checked="true"] { color: #fff; }
-  .seg button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  .segmented button[aria-checked="true"] { color: #fff; }
+  .segmented button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
   .info { color: #6b7487; font-size: 13px; min-height: 1.4em; }
 
-  @media (prefers-reduced-motion: reduce) { .pilula { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
 </style>
 </head>
 <body>
-  <div class="seg" role="radiogroup">
-    <span class="pilula" aria-hidden="true"></span>
+  <div class="segmented" role="radiogroup">
+    <span class="pill" aria-hidden="true"></span>
   </div>
   <p class="info" aria-live="polite"></p>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  const OPCOES = EN ? ["Day", "Week", "Month", "Year"] : ["Dia", "Semana", "Mês", "Ano"];
+  const OPTIONS = EN ? ["Day", "Week", "Month", "Year"] : ["Dia", "Semana", "Mês", "Ano"];
 
-  const seg = document.querySelector(".seg");
-  const pilula = seg.querySelector(".pilula");
+  const group = document.querySelector(".segmented");
+  const pill = group.querySelector(".pill");
   const info = document.querySelector(".info");
-  seg.setAttribute("aria-label", T("Período", "Period"));
+  group.setAttribute("aria-label", T("Período", "Period"));
 
-  const botoes = OPCOES.map((nome, i) => {
+  const buttons = OPTIONS.map((name, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("role", "radio");
-    b.textContent = nome;
-    b.onclick = () => escolher(i);
-    seg.append(b);
+    b.textContent = name;
+    b.onclick = () => select(i);
+    group.append(b);
     return b;
   });
 
-  // PT: mede o botão escolhido e manda a pílula pra lá. / EN: measure the chosen button and move the pill there.
-  function moverPilula(b) {
-    pilula.style.setProperty("--x", b.offsetLeft + "px");
-    pilula.style.setProperty("--w", b.offsetWidth + "px");
+  // mede o botão escolhido e manda a pílula pra lá
+  function movePill(b) {
+    pill.style.setProperty("--x", b.offsetLeft + "px");
+    pill.style.setProperty("--w", b.offsetWidth + "px");
   }
 
-  let atual = 1;
-  function escolher(i, focar) {
-    atual = (i + botoes.length) % botoes.length;
-    botoes.forEach((b, k) => {
-      b.setAttribute("aria-checked", String(k === atual));
-      b.tabIndex = k === atual ? 0 : -1; // só o escolhido recebe Tab / only the chosen one gets Tab
+  let current = 1;
+  function select(i, focus) {
+    current = (i + buttons.length) % buttons.length;
+    buttons.forEach((b, k) => {
+      b.setAttribute("aria-checked", String(k === current));
+      b.tabIndex = k === current ? 0 : -1; // só o escolhido entra no Tab
     });
-    moverPilula(botoes[atual]);
-    if (focar) botoes[atual].focus();
-    info.textContent = T("Mostrando: ", "Showing: ") + OPCOES[atual];
+    movePill(buttons[current]);
+    if (focus) buttons[current].focus();
+    info.textContent = T("Mostrando: ", "Showing: ") + OPTIONS[current];
   }
 
-  // PT: setas trocam a opção, como num grupo de radio. / EN: arrows change the option, like a radio group.
-  seg.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); escolher(atual + 1, true); }
-    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); escolher(atual - 1, true); }
+  // setas trocam a opção, como num grupo de radio
+  group.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select(current + 1, true); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(current - 1, true); }
   });
-  new ResizeObserver(() => moverPilula(botoes[atual])).observe(seg);
-  escolher(atual);
+  new ResizeObserver(() => movePill(buttons[current])).observe(group);
+  select(current);
 </script>
 </body>
 </html>

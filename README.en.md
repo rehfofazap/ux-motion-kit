@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/icone.svg" width="96" alt="UX Motion Kit" />
+<img src="docs/icon.svg" width="96" alt="UX Motion Kit" />
 
 # UX Motion Kit
 
@@ -25,7 +25,7 @@ Switch, loader, swipe, rating and more, each one in a single HTML file. Comes wi
 
 <br><br>
 
-<img src="docs/galeria.png" width="860" alt="UX Motion Kit gallery" />
+<img src="docs/gallery.png" width="860" alt="UX Motion Kit gallery" />
 
 </div>
 
@@ -210,10 +210,10 @@ Swap `cursor` for `windsurf`, `copilot`, `codex`, `gemini`, `kiro`... The full l
 | Folder / file | What's in it |
 |:--|:--|
 | `demos/` | One component per folder, each in an `index.html` that works on its own |
-| `demos/_modelo/` | Starting point for a new component (*modelo* = template) |
+| `demos/_template/` | Starting point for a new component |
 | `demos.js` | The component list, with explanations in PT and EN |
 | `prompt.js` | Builds each component's prompt |
-| `galeria.js` / `galeria.css` | The gallery page (*galeria* = gallery) |
+| `gallery.js` / `gallery.css` | The gallery page |
 | `skills/ui-ux-pro-max/` | The design skill for AI |
 | `tools/` | Local server, check script and PROMPTS.md generator |
 
@@ -221,7 +221,7 @@ Swap `cursor` for `windsurf`, `copilot`, `codex`, `gemini`, `kiro`... The full l
 <summary>&nbsp;<b>Add a component</b></summary>
 <br>
 
-1. Copy `demos/_modelo` using the component's name (e.g. `demos/like-button`)
+1. Copy `demos/_template` using the component's name (e.g. `demos/like-button`)
 2. Build the component in there. The template explains each part
 3. Add it to the list in `demos.js`
 4. Run:
@@ -256,9 +256,9 @@ Yes. Everything here is MIT. Just keep the license notice if you copy whole file
 </details>
 
 <details>
-<summary><b>Why is there Portuguese in the code?</b></summary>
+<summary><b>Why are the comments in Portuguese?</b></summary>
 <br>
-Comments are in PT and EN. On-screen texts switch with <code>?lang=en</code>. The prompt already tells the AI to drop that part and use whatever language you want.
+The code itself (classes, variables, functions) is in English; only the comments are in Portuguese. On-screen texts switch with <code>?lang=en</code>. The prompt tells the AI to write the comments in your project's language.
 </details>
 
 <br>
@@ -266,7 +266,7 @@ Comments are in PT and EN. On-screen texts switch with <code>?lang=en</code>. Th
 ## 🤝 Contributing
 
 Got a component idea or found a bug? Open an [issue](https://github.com/rehfofazap/ux-motion-kit/issues/new/choose).<br>
-Want to send a component? Fork it, create the folder from `_modelo` and open a PR. See [CONTRIBUTING](CONTRIBUTING.md).
+Want to send a component? Fork it, create the folder from `_template` and open a PR. See [CONTRIBUTING](CONTRIBUTING.md).
 
 <br>
 

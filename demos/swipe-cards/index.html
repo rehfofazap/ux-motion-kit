@@ -9,119 +9,118 @@
   body { display: grid; place-items: center; align-content: center; gap: 12px; background: #0a0c10; color: #e8ecf3;
          font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
 
-  /* margin-bottom: espaço pros cards de trás, que ficam mais baixos / room for the cards behind, which sit lower */
-  .pilha { position: relative; width: min(200px, 56vw); height: min(240px, 52vh); margin-bottom: 26px; }
+  /* margin-bottom: espaço pros cards de trás, que ficam mais baixos */
+  .stack { position: relative; width: min(200px, 56vw); height: min(240px, 52vh); margin-bottom: 26px; }
   .card {
     position: absolute; inset: 0; border-radius: 18px; padding: 16px; box-sizing: border-box;
     display: flex; flex-direction: column; justify-content: flex-end;
     box-shadow: 0 12px 30px #0007; touch-action: none; user-select: none; cursor: grab;
-    /* PT: os de trás ficam menores e mais baixos (--n = posição na pilha).
-       EN: cards behind are smaller and lower (--n = position in the stack). */
+    /* os de trás ficam menores e mais baixos (--n = posição na pilha) */
     transform: translateY(calc(var(--n) * 10px)) scale(calc(1 - var(--n) * .05));
     transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .35s;
   }
-  .card.arrastando { transition: none; cursor: grabbing; }
+  .card.dragging { transition: none; cursor: grabbing; }
   .card h2 { margin: 0; font-size: 20px; }
   .card p { margin: 2px 0 0; opacity: .8; font-size: 13px; }
-  /* selos que aparecem conforme arrasta / stamps that appear as you drag */
-  .selo { position: absolute; top: 16px; padding: 3px 10px; border: 3px solid; border-radius: 8px;
-          font-weight: 800; letter-spacing: .05em; opacity: 0; }
-  .selo.sim { left: 16px; color: #4ade80; transform: rotate(-12deg); opacity: var(--sim, 0); }
-  .selo.nao { right: 16px; color: #f87171; transform: rotate(12deg); opacity: var(--nao, 0); }
+  /* selos que aparecem conforme arrasta */
+  .stamp { position: absolute; top: 16px; padding: 3px 10px; border: 3px solid; border-radius: 8px;
+           font-weight: 800; letter-spacing: .05em; opacity: 0; }
+  .stamp.like { left: 16px; color: #4ade80; transform: rotate(-12deg); opacity: var(--like, 0); }
+  .stamp.nope { right: 16px; color: #f87171; transform: rotate(12deg); opacity: var(--nope, 0); }
 
-  .botoes { display: flex; gap: 16px; }
-  .botoes button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #262c38; background: #161a22; color: #e8ecf3;
-                   font-size: 18px; cursor: pointer; transition: transform .15s; }
-  .botoes button:active { transform: scale(.9); }
-  .botoes .b-sim { color: #ff6b8b; } .botoes .b-nao { color: #9aa3b5; }
-  .botoes button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
-  .vazio { position: absolute; inset: 0; display: grid; place-items: center; color: #6b7487; text-align: center; }
-  .vazio button { margin-top: 8px; border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit;
+  .buttons { display: flex; gap: 16px; }
+  .buttons button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #262c38; background: #161a22; color: #e8ecf3;
+                    font-size: 18px; cursor: pointer; transition: transform .15s; }
+  .buttons button:active { transform: scale(.9); }
+  .buttons .btn-like { color: #ff6b8b; } .buttons .btn-nope { color: #9aa3b5; }
+  .buttons button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  .empty { position: absolute; inset: 0; display: grid; place-items: center; color: #6b7487; text-align: center; }
+  .empty button { margin-top: 8px; border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit;
                   padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   @media (prefers-reduced-motion: reduce) { .card { transition: opacity .2s; } }
 </style>
 </head>
 <body>
-  <div class="pilha"></div>
-  <div class="botoes">
-    <button type="button" class="b-nao">✕</button>
-    <button type="button" class="b-sim">♥</button>
+  <div class="stack"></div>
+  <div class="buttons">
+    <button type="button" class="btn-nope">✕</button>
+    <button type="button" class="btn-like">♥</button>
   </div>
-  <p aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+  <p class="sr" aria-live="polite"></p>
 
 <script>
   const EN = new URLSearchParams(location.search).get("lang") === "en";
   const T = (pt, en) => (EN ? en : pt);
-  const ITENS = [
+  const ITEMS = [
     ["Tokyo", "#ff5f8f", "#6b2bff"], ["Lisboa", "#ffb44f", "#ff4f7b"],
     ["Rio", "#22d3ee", "#1f9d55"], ["Oslo", "#7c5cff", "#22d3ee"],
   ];
-  const pilha = document.querySelector(".pilha");
-  const falar = document.querySelector("[aria-live]");
-  document.querySelector(".b-nao").setAttribute("aria-label", T("Passar", "Skip"));
-  document.querySelector(".b-sim").setAttribute("aria-label", T("Curtir", "Like"));
+  const stack = document.querySelector(".stack");
+  const announcer = document.querySelector("[aria-live]");
+  document.querySelector(".btn-nope").setAttribute("aria-label", T("Passar", "Skip"));
+  document.querySelector(".btn-like").setAttribute("aria-label", T("Curtir", "Like"));
 
-  function montar() {
-    pilha.innerHTML = "";
-    // o último do HTML fica em cima / the last one in the HTML sits on top
-    [...ITENS].reverse().forEach(([nome, c1, c2]) => {
-      pilha.insertAdjacentHTML("beforeend", `<article class="card" style="background:linear-gradient(150deg,${c1},${c2})">
-        <span class="selo sim">${T("CURTI", "LIKE")}</span><span class="selo nao">${T("PASSO", "NOPE")}</span>
-        <h2>${nome}</h2><p>${T("Arrasta pro lado", "Drag sideways")}</p></article>`);
+  function build() {
+    stack.innerHTML = "";
+    // o último no HTML fica em cima
+    [...ITEMS].reverse().forEach(([name, c1, c2]) => {
+      stack.insertAdjacentHTML("beforeend", `<article class="card" style="background:linear-gradient(150deg,${c1},${c2})">
+        <span class="stamp like">${T("CURTI", "LIKE")}</span><span class="stamp nope">${T("PASSO", "NOPE")}</span>
+        <h2>${name}</h2><p>${T("Arrasta pro lado", "Drag sideways")}</p></article>`);
     });
-    arrumar();
+    restack();
   }
-  const cards = () => [...pilha.querySelectorAll(".card:not(.foi)")];
-  // PT: atualiza --n de cada card pra pilha se reorganizar. / EN: update each card's --n so the stack re-settles.
-  function arrumar() {
-    const lista = cards().reverse();
-    lista.forEach((c, i) => { c.style.setProperty("--n", i); c.style.zIndex = 10 - i; });
+  const cards = () => [...stack.querySelectorAll(".card:not(.gone)")];
+  // atualiza o --n de cada card pra pilha se reorganizar
+  function restack() {
+    cards().reverse().forEach((card, i) => { card.style.setProperty("--n", i); card.style.zIndex = 10 - i; });
   }
-  // PT: quando o último sai, mostra o "acabou". / EN: when the last one leaves, show "that's all".
-  function talvezVazio() {
-    if (pilha.querySelector(".card")) return;
-    pilha.innerHTML = `<div class="vazio"><div>${T("Acabou!", "That's all!")}<br><button type="button">${T("Recomeçar", "Start over")}</button></div></div>`;
-    pilha.querySelector("button").onclick = montar;
+  // quando o último sai, mostra o "acabou"
+  function showEmptyIfDone() {
+    if (stack.querySelector(".card")) return;
+    stack.innerHTML = `<div class="empty"><div>${T("Acabou!", "That's all!")}<br><button type="button">${T("Recomeçar", "Start over")}</button></div></div>`;
+    stack.querySelector("button").onclick = build;
   }
 
-  // PT: joga o card pra fora da tela, pra esquerda (-1) ou direita (1). / EN: throw the card off screen, left (-1) or right (1).
-  function jogar(card, lado) {
-    card.classList.remove("arrastando");
-    card.classList.add("foi");
-    card.style.transform = `translate(${lado * 150}%, -10%) rotate(${lado * 30}deg)`;
+  // joga o card pra fora da tela, pra esquerda (-1) ou pra direita (1)
+  function fling(card, side) {
+    card.classList.remove("dragging");
+    card.classList.add("gone");
+    card.style.transform = `translate(${side * 150}%, -10%) rotate(${side * 30}deg)`;
     card.style.opacity = "0";
-    falar.textContent = (lado > 0 ? T("Curtiu ", "Liked ") : T("Passou ", "Skipped ")) + card.querySelector("h2").textContent;
-    arrumar();
-    setTimeout(() => { card.remove(); talvezVazio(); }, 350);
+    announcer.textContent = (side > 0 ? T("Curtiu ", "Liked ") : T("Passou ", "Skipped ")) + card.querySelector("h2").textContent;
+    restack();
+    setTimeout(() => { card.remove(); showEmptyIfDone(); }, 350);
   }
 
-  let ativo = null, x0 = 0, dx = 0;
-  pilha.addEventListener("pointerdown", (e) => {
+  let active = null, startX = 0, dx = 0;
+  stack.addEventListener("pointerdown", (e) => {
     const card = e.target.closest(".card");
-    if (!card || card !== cards().at(-1)) return; // só o de cima / only the top one
-    ativo = card; x0 = e.clientX; dx = 0;
-    card.classList.add("arrastando");
+    if (!card || card !== cards().at(-1)) return; // só o de cima
+    active = card; startX = e.clientX; dx = 0;
+    card.classList.add("dragging");
     card.setPointerCapture(e.pointerId);
   });
-  pilha.addEventListener("pointermove", (e) => {
-    if (!ativo) return;
-    dx = e.clientX - x0;
-    // gira proporcional ao quanto arrastou / rotates proportional to the drag
-    ativo.style.transform = `translateX(${dx}px) rotate(${dx / 12}deg)`;
-    ativo.style.setProperty("--sim", Math.max(0, dx / 100));
-    ativo.style.setProperty("--nao", Math.max(0, -dx / 100));
+  stack.addEventListener("pointermove", (e) => {
+    if (!active) return;
+    dx = e.clientX - startX;
+    // gira proporcional ao quanto arrastou
+    active.style.transform = `translateX(${dx}px) rotate(${dx / 12}deg)`;
+    active.style.setProperty("--like", Math.max(0, dx / 100));
+    active.style.setProperty("--nope", Math.max(0, -dx / 100));
   });
-  pilha.addEventListener("pointerup", () => {
-    if (!ativo) return;
-    const card = ativo; ativo = null;
-    if (Math.abs(dx) > 90) jogar(card, Math.sign(dx));
-    else { card.classList.remove("arrastando"); card.style.transform = ""; card.style.setProperty("--sim", 0); card.style.setProperty("--nao", 0); }
+  stack.addEventListener("pointerup", () => {
+    if (!active) return;
+    const card = active; active = null;
+    if (Math.abs(dx) > 90) fling(card, Math.sign(dx));
+    else { card.classList.remove("dragging"); card.style.transform = ""; card.style.setProperty("--like", 0); card.style.setProperty("--nope", 0); }
   });
 
-  document.querySelector(".b-nao").onclick = () => { const c = cards().at(-1); if (c) jogar(c, -1); };
-  document.querySelector(".b-sim").onclick = () => { const c = cards().at(-1); if (c) jogar(c, 1); };
-  montar();
+  document.querySelector(".btn-nope").onclick = () => { const c = cards().at(-1); if (c) fling(c, -1); };
+  document.querySelector(".btn-like").onclick = () => { const c = cards().at(-1); if (c) fling(c, 1); };
+  build();
 </script>
 </body>
 </html>
