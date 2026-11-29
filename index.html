@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Momentos · Galeria de interações</title>
+<!--
+  PT: Página principal da galeria. Lê o catálogo em demos.js e mostra cada demo
+      num card com prévia ao vivo (iframe). Nada aqui precisa de build.
+  EN: Gallery home page. Reads the catalog from demos.js and shows each demo
+      in a card with a live preview (iframe). Nothing here needs a build step.
+-->
+<link rel="stylesheet" href="galeria.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>UI Momentos</h1>
+      <p data-t="subtitulo"></p>
+    </div>
+  </div>
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="pt">PT</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="barra">
+    <label class="busca">
+      <span class="sr" data-t="buscar"></span>
+      <input id="busca" type="search" autocomplete="off">
+    </label>
+    <div id="filtros" class="filtros" role="group"></div>
+  </div>
+
+  <p id="contagem" class="contagem" aria-live="polite"></p>
+  <ul id="grade" class="grade"></ul>
+</main>
+
+<dialog id="detalhe" class="detalhe">
+  <form method="dialog" class="fechar"><button aria-label="Fechar / Close">×</button></form>
+  <div class="detalhe-prev"><iframe id="d-frame" title=""></iframe></div>
+  <div class="detalhe-txt">
+    <p id="d-cat" class="cat"></p>
+    <h2 id="d-titulo"></h2>
+    <p id="d-resumo"></p>
+    <h3 data-t="como"></h3>
+    <ol id="d-como"></ol>
+    <h3 data-t="tecnicas"></h3>
+    <p id="d-tags" class="tags"></p>
+    <div class="acoes">
+      <button type="button" id="d-prompt" class="bt bt-pri" data-t="copiarPrompt"></button>
+      <a id="d-abrir" class="bt" target="_blank" rel="noopener" data-t="abrir"></a>
+      <button type="button" id="d-codigo" class="bt" data-t="verCodigo"></button>
+    </div>
+    <pre id="d-fonte" class="fonte" hidden><code></code></pre>
+  </div>
+</dialog>
+
+<footer class="rodape">
+  <p data-t="rodape"></p>
+</footer>
+
+<script src="demos.js"></script>
+<script src="galeria.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ui-momentos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Galeria de micro-interações explicadas em PT e EN / Micro-interaction gallery explained in PT and EN",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "start": "node tools/servidor.mjs",
+    "test": "node tools/conferir.mjs"
+  }
+}

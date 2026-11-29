@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade Magnética · Magnetic Grid</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #0a0c10; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .dica { position: fixed; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center;
+          color: #6b7487; font: 13px system-ui, sans-serif; pointer-events: none; }
+</style>
+</head>
+<body>
+  <canvas aria-label="Grade de pontos interativa / Interactive dot grid" role="img"></canvas>
+  <p class="dica"></p>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  document.querySelector(".dica").textContent = EN ? "Move the cursor over the grid" : "Passe o cursor sobre a grade";
+
+  // Ajustes / Settings
+  const ESPACO = 26;     // distância entre pontos / spacing between dots
+  const RAIO = 120;      // alcance do "ímã" / magnet reach
+  const FORCA = 28;      // quanto empurra / how hard it pushes
+  const SUAVE = 0.15;    // 0..1, maior = mais rápido / higher = snappier
+
+  const cv = document.querySelector("canvas");
+  const ctx = cv.getContext("2d");
+  let pontos = [];
+  let mouse = { x: -9999, y: -9999 };
+  let L = 0, A = 0;
+
+  // PT: recria a grade quando o tamanho muda. / EN: rebuild the grid when size changes.
+  function montar() {
+    const dpr = window.devicePixelRatio || 1;
+    L = cv.clientWidth; A = cv.clientHeight;
+    cv.width = L * dpr; cv.height = A * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // desenha em pixels CSS / draw in CSS pixels
+    pontos = [];
+    const sobraX = (L % ESPACO) / 2, sobraY = (A % ESPACO) / 2;
+    for (let y = sobraY + ESPACO / 2; y < A; y += ESPACO)
+      for (let x = sobraX + ESPACO / 2; x < L; x += ESPACO)
+        pontos.push({ bx: x, by: y, x, y, r: 1.6 });
+  }
+
+  function desenhar() {
+    ctx.clearRect(0, 0, L, A);
+    for (const p of pontos) {
+      const dx = p.bx - mouse.x, dy = p.by - mouse.y;
+      const d = Math.hypot(dx, dy);
+      // PT: perto do mouse (d < RAIO) o ponto ganha um alvo deslocado.
+      // EN: near the mouse (d < RAIO) the dot gets an offset target.
+      const f = d < RAIO ? 1 - d / RAIO : 0;  // 1 colado, 0 longe / 1 touching, 0 far
+      const ax = p.bx + (d ? dx / d : 0) * f * FORCA;
+      const ay = p.by + (d ? dy / d : 0) * f * FORCA;
+      const ar = 1.6 + f * 3.4;
+      // PT: persegue o alvo aos poucos (interpolação). / EN: chases the target gradually (lerp).
+      p.x += (ax - p.x) * SUAVE;
+      p.y += (ay - p.y) * SUAVE;
+      p.r += (ar - p.r) * SUAVE;
+
+      ctx.fillStyle = `hsl(${250 - f * 60} 90% ${55 + f * 20}%)`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(desenhar);
+  }
+
+  cv.addEventListener("pointermove", (e) => { mouse = { x: e.offsetX, y: e.offsetY }; });
+  cv.addEventListener("pointerleave", () => { mouse = { x: -9999, y: -9999 }; });
+  new ResizeObserver(montar).observe(cv);
+  montar();
+  requestAnimationFrame(desenhar);
+</script>
+</body>
+</html>
