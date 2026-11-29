@@ -75,3 +75,32 @@ ${buildPrompt(d, "en")}
 
 writeFileSync(join(ROOT, "PROMPTS.md"), md);
 console.log(`PROMPTS.md: ${DEMOS.length} componentes`);
+
+// ---- README: lista de componentes, número no badge e na descrição da galeria ----
+const { CATEGORIES } = ctx.window;
+const EMOJI = { Controls: "🎛️", Overlays: "🪟", Visual: "✨", Gestures: "👆", Feedback: "✅", Inputs: "📝", Loaders: "⏳" };
+
+function componentList(lang) {
+  const head = lang === "pt" ? "| Componente | O que faz |" : "| Component | What it does |";
+  return CATEGORIES.map((cat) => {
+    const items = DEMOS.filter((d) => d.category === cat);
+    if (!items.length) return "";
+    const rows = items.map((d) => `| [\`${d.id}\`](demos/${d.id}/index.html) | ${d[lang].summary} |`).join("\n");
+    return `<details>\n<summary>&nbsp;<b>${EMOJI[cat] || "•"} ${cat}</b> <sub>(${items.length})</sub></summary>\n<br>\n\n${head}\n|:--|:--|\n${rows}\n\n</details>\n`;
+  }).filter(Boolean).join("\n");
+}
+
+// o trecho gerado fica entre os marcadores <!-- components:start --> e <!-- components:end -->
+for (const [file, lang] of [["README.md", "pt"], ["README.en.md", "en"]]) {
+  const path = join(ROOT, file);
+  let text = readFileSync(path, "utf8");
+  const start = "<!-- components:start -->", end = "<!-- components:end -->";
+  const a = text.indexOf(start), b = text.indexOf(end);
+  if (a < 0 || b < 0) { console.error(`${file}: faltam os marcadores ${start} / ${end}`); process.exit(1); }
+  text = text.slice(0, a + start.length) + "\n" + componentList(lang) + text.slice(b);
+  text = text.replace(/(COMPONENTES|COMPONENTS)-\d+/, `$1-${DEMOS.length}`);
+  writeFileSync(path, text);
+}
+const indexPath = join(ROOT, "index.html");
+writeFileSync(indexPath, readFileSync(indexPath, "utf8").replace(/\b\d+ (componentes de UI|animated UI components)/g, `${DEMOS.length} $1`));
+console.log(`README: ${CATEGORIES.length} categorias`);

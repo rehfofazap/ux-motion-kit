@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .accordion { width: min(360px, 88vw); border: 1px solid #262c38; border-radius: 14px; background: #161a22; overflow: hidden; }
+  .item + .item { border-top: 1px solid #262c38; }
+  .item h3 { margin: 0; }
+  .trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px;
+             border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .trigger:hover { background: #1b2029; }
+  .trigger:focus-visible { outline: 2px solid #22d3ee; outline-offset: -2px; }
+
+  /* o "+" vira "−": a barra vertical gira 90° e some atrás da horizontal */
+  .icon { position: relative; width: 14px; height: 14px; flex: none; color: #9aa3b5; }
+  .icon::before, .icon::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 1px; background: currentColor;
+                                transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+  .icon::after { transform: rotate(90deg); }
+  .trigger[aria-expanded="true"] .icon::after { transform: rotate(0); }
+
+  /* o truque da altura: grid com uma linha de 0fr → 1fr. Anima sem saber a altura do conteúdo */
+  .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2, .8, .2, 1); }
+  .panel > div { overflow: hidden; }
+  .panel p { margin: 0; padding: 0 16px 16px; color: #9aa3b5; line-height: 1.55;
+             opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .3s; }
+  .item.open .panel { grid-template-rows: 1fr; }
+  .item.open .panel p { opacity: 1; transform: none; transition-delay: .05s; }
+
+  @media (prefers-reduced-motion: reduce) { .panel, .panel p, .icon::before, .icon::after { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="accordion"></div>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const ITEMS = EN ? [
+    ["Is it free?", "Yes. Everything is MIT, you can use it in personal and commercial projects."],
+    ["Does it work with React?", "It does. The CSS stays the same and the JS goes into a useEffect, or the AI prompt adapts it for you."],
+    ["Do I need to install anything?", "No. Each component is a single HTML file with no dependencies."],
+  ] : [
+    ["É de graça?", "É. Tudo é MIT, pode usar em projeto pessoal e comercial."],
+    ["Funciona com React?", "Funciona. O CSS vai igual e o JS entra num useEffect, ou o prompt pra IA adapta pra você."],
+    ["Preciso instalar alguma coisa?", "Não. Cada componente é um arquivo HTML só, sem dependência."],
+  ];
+  const SINGLE = true;   // true = abrir um fecha os outros
+
+  const root = document.querySelector(".accordion");
+  root.innerHTML = ITEMS.map(([q, a], i) => `
+    <div class="item">
+      <h3><button class="trigger" type="button" id="q${i}" aria-expanded="false" aria-controls="a${i}">${q}<span class="icon" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="a${i}" role="region" aria-labelledby="q${i}"><div><p>${a}</p></div></div>
+    </div>`).join("");
+
+  // o conteúdo fechado fica "inert": some do Tab e do leitor de tela, mas continua animando
+  const setOpen = (item, open) => {
+    item.classList.toggle("open", open);
+    item.querySelector(".trigger").setAttribute("aria-expanded", String(open));
+    item.querySelector(".panel").inert = !open;
+  };
+  const items = [...root.querySelectorAll(".item")];
+  // o primeiro já começa aberto, menos em tela baixa (como a prévia do card na galeria), onde não caberia
+  const openFirst = innerHeight > 300;
+  items.forEach((item, i) => setOpen(item, openFirst && i === 0));
+
+  root.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".trigger");
+    if (!trigger) return;
+    const item = trigger.closest(".item");
+    const willOpen = !item.classList.contains("open");
+    if (SINGLE) items.forEach((other) => other !== item && setOpen(other, false));
+    setOpen(item, willOpen);
+  });
+  // setas sobem e descem entre as perguntas
+  root.addEventListener("keydown", (e) => {
+    const triggers = [...root.querySelectorAll(".trigger")];
+    const i = triggers.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); triggers[(i + 1) % triggers.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); triggers[(i - 1 + triggers.length) % triggers.length].focus(); }
+  });
+</script>
+</body>
+</html>

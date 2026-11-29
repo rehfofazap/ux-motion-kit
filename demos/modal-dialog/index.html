@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal Dialog · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; align-content: center; gap: 12px; background: #0a0c10; color: #e8ecf3;
+         font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .btn { border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
+         padding: 10px 16px; border-radius: 10px; cursor: pointer; transition: transform .15s; }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  .btn.danger { background: #e5484d; border-color: #e5484d; color: #fff; }
+  .status { color: #6b7487; font-size: 13px; min-height: 1.3em; margin: 0; }
+
+  /* o <dialog> nativo já cuida do foco, do Esc e de travar a página atrás */
+  dialog {
+    width: min(340px, 88vw); padding: 22px; box-sizing: border-box; border: 1px solid #2c3340; border-radius: 16px;
+    background: #161a22; color: #e8ecf3; box-shadow: 0 24px 60px #000a;
+  }
+  dialog h2 { margin: 0 0 6px; font-size: 18px; }
+  dialog p { margin: 0 0 20px; color: #9aa3b5; line-height: 1.5; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* entrada: cresce um pouco e aparece. Saída: o contrário, mais rápida */
+  dialog[open] { animation: dialog-in .22s cubic-bezier(.2, .9, .3, 1.2); }
+  dialog[open]::backdrop { background: #000b; backdrop-filter: blur(3px); animation: fade-in .22s ease-out; }
+  dialog.closing { animation: dialog-out .15s ease-in forwards; }
+  dialog.closing::backdrop { animation: fade-out .15s ease-in forwards; }
+  @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+  @keyframes dialog-out { to { opacity: 0; transform: translateY(4px) scale(.97); } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+
+  /* clicou fora num modal "sério": ele balança em vez de fechar */
+  dialog.nudge { animation: nudge .3s; }
+  @keyframes nudge { 30% { transform: scale(1.03); } 60% { transform: scale(.99); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open], dialog[open]::backdrop, dialog.closing, dialog.closing::backdrop, dialog.nudge { animation-duration: .01s; }
+  }
+</style>
+</head>
+<body>
+  <button class="btn" type="button" id="open"></button>
+  <p class="status" aria-live="polite"></p>
+
+  <dialog aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <div class="actions">
+      <button class="btn" type="button" data-result="cancel" autofocus></button>
+      <button class="btn danger" type="button" data-result="confirm"></button>
+    </div>
+  </dialog>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+
+  const dialog = document.querySelector("dialog");
+  const openButton = document.querySelector("#open");
+  const status = document.querySelector(".status");
+  openButton.textContent = T("Excluir projeto", "Delete project");
+  document.querySelector("#dialog-title").textContent = T("Excluir este projeto?", "Delete this project?");
+  document.querySelector("#dialog-text").textContent = T("Os arquivos vão pra lixeira e ficam lá por 30 dias.", "Files go to the trash and stay there for 30 days.");
+  document.querySelector("[data-result=cancel]").textContent = T("Cancelar", "Cancel");
+  document.querySelector("[data-result=confirm]").textContent = T("Excluir", "Delete");
+
+  openButton.addEventListener("click", () => { dialog.classList.remove("closing"); dialog.showModal(); });
+
+  // fecha com animação: põe a classe, espera acabar e só então chama close()
+  function closeDialog(result) {
+    if (dialog.classList.contains("closing")) return;
+    dialog.classList.add("closing");
+    dialog.addEventListener("animationend", () => {
+      dialog.classList.remove("closing");
+      dialog.close();   // o navegador devolve o foco pro botão que abriu
+      status.textContent = result === "confirm" ? T("Projeto excluído.", "Project deleted.") : T("Nada foi excluído.", "Nothing was deleted.");
+    }, { once: true });
+  }
+
+  dialog.addEventListener("click", (e) => {
+    const result = e.target.dataset.result;
+    if (result) return closeDialog(result);
+    // clique no fundo escuro: o alvo é o próprio <dialog>, fora da caixa
+    const r = dialog.getBoundingClientRect();
+    const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (outside) { dialog.classList.remove("nudge"); void dialog.offsetWidth; dialog.classList.add("nudge"); }
+  });
+  dialog.addEventListener("animationend", (e) => { if (e.animationName === "nudge") dialog.classList.remove("nudge"); });
+  // Esc: em vez de sumir na hora, usa a mesma animação de saída
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog("cancel"); });
+</script>
+</body>
+</html>

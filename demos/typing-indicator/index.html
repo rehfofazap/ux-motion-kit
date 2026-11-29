@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Indicator · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .chat { width: min(320px, 88vw); height: 230px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+          padding: 14px; box-sizing: border-box; border: 1px solid #262c38; border-radius: 16px; background: #12151c; overflow: hidden; }
+  .bubble { max-width: 78%; padding: 9px 13px; border-radius: 16px; line-height: 1.4; animation: pop-in .3s cubic-bezier(.2, .9, .3, 1.2); }
+  .them { align-self: flex-start; background: #232935; border-bottom-left-radius: 5px; transform-origin: bottom left; }
+  .me { align-self: flex-end; background: #7c5cff; color: #fff; border-bottom-right-radius: 5px; transform-origin: bottom right; }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.85) translateY(6px); } }
+
+  /* os 3 pontinhos: mesma animação com atraso diferente em cada um */
+  .typing { display: flex; gap: 4px; padding: 13px 14px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #9aa3b5; animation: bounce 1.2s ease-in-out infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+  /* o indicador sai encolhendo antes da mensagem entrar */
+  .typing.leaving { animation: pop-out .15s ease-in forwards; }
+  @keyframes pop-out { to { opacity: 0; transform: scale(.8); } }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bubble, .typing.leaving { animation: none; }
+    .typing i { animation: fade 1.2s ease-in-out infinite; }   /* sem pulo: só pisca devagar */
+    @keyframes fade { 50% { opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+  <div class="chat" role="log" aria-live="polite"></div>
+  <p class="sr" aria-live="polite"></p>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  // [quem, texto]. "them" mostra os pontinhos antes; quanto maior a frase, mais tempo "digitando"
+  const SCRIPT = EN
+    ? [["me", "Did the build pass?"], ["them", "Running the tests now"], ["them", "All green ✅ shipping it"], ["me", "🎉"]]
+    : [["me", "O build passou?"], ["them", "Tô rodando os testes agora"], ["them", "Tudo verde ✅ subindo"], ["me", "🎉"]];
+
+  const chat = document.querySelector(".chat");
+  const status = document.querySelector(".sr");
+  chat.setAttribute("aria-label", T("Conversa", "Conversation"));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function add(who, text) {
+    const b = document.createElement("div");
+    b.className = "bubble " + who;
+    b.textContent = text;
+    chat.append(b);
+    // deixa só as últimas mensagens, pra o demo não crescer pra sempre
+    while (chat.children.length > 5) chat.firstElementChild.remove();
+  }
+
+  async function play() {
+    for (;;) {
+      chat.replaceChildren();
+      for (const [who, text] of SCRIPT) {
+        if (who === "them") {
+          const dots = document.createElement("div");
+          dots.className = "bubble them typing";
+          dots.setAttribute("aria-hidden", "true");
+          dots.innerHTML = "<i></i><i></i><i></i>";
+          chat.append(dots);
+          status.textContent = T("Ana está digitando…", "Ana is typing…");   // avisado uma vez, não a cada ponto
+          await sleep(900 + text.length * 35);
+          dots.classList.add("leaving");
+          await sleep(150);
+          dots.remove();
+          status.textContent = "";
+        } else await sleep(700);
+        add(who, text);
+        await sleep(900);
+      }
+      await sleep(2200);
+    }
+  }
+  play();
+</script>
+</body>
+</html>

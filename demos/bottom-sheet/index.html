@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottom Sheet · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .btn { border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
+         padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+  .btn:focus-visible, .option:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+  .backdrop { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .open .backdrop { opacity: calc(.6 * var(--visible, 1)); pointer-events: auto; }
+
+  .sheet {
+    --y: 100%;   /* posição: 0 = aberto, 100% = escondido */
+    position: fixed; left: 50%; bottom: 0; width: min(420px, 100vw); box-sizing: border-box;
+    padding: 8px 18px 22px; border-radius: 20px 20px 0 0; background: #161a22; border: 1px solid #2c3340; border-bottom: 0;
+    transform: translate(-50%, var(--y));
+    /* visibility espera a descida acabar, senão ele some antes de animar */
+    transition: transform .4s cubic-bezier(.32, .72, 0, 1), visibility 0s .4s;
+    visibility: hidden;
+  }
+  .open .sheet { --y: 0px; visibility: visible; transition: transform .4s cubic-bezier(.32, .72, 0, 1), visibility 0s; }
+  .sheet.dragging { transition: none; }   /* arrastando: segue o dedo sem atraso */
+  .sheet:focus { outline: none; }
+
+  /* a "alça" e o título: é por aqui que se arrasta */
+  .grabber { padding: 6px 0 12px; cursor: grab; touch-action: none; }
+  .grabber::before { content: ""; display: block; width: 40px; height: 5px; margin: 0 auto 12px; border-radius: 3px; background: #3a4252; }
+  .sheet.dragging .grabber { cursor: grabbing; }
+  .grabber h2 { margin: 0; font-size: 17px; text-align: center; }
+  .options { display: grid; gap: 6px; }
+  .option { display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 12px; background: #1d222c;
+            color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .option:hover { background: #232935; }
+  .option span { font-size: 18px; }
+  .status { position: fixed; top: 16px; left: 0; right: 0; text-align: center; color: #6b7487; font-size: 13px; margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .sheet, .backdrop { transition-duration: .01s; } }
+</style>
+</head>
+<body>
+  <button class="btn" type="button" id="open"></button>
+  <p class="status" aria-live="polite"></p>
+  <div class="layer">
+    <div class="backdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <div class="grabber"><h2 id="sheet-title"></h2></div>
+      <div class="options"></div>
+    </div>
+  </div>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const OPTIONS = EN ? [["📋", "Copy link"], ["✉️", "Send by email"], ["⬇️", "Download"]] : [["📋", "Copiar link"], ["✉️", "Mandar por e-mail"], ["⬇️", "Baixar"]];
+
+  const layer = document.querySelector(".layer");
+  const sheet = document.querySelector(".sheet");
+  const grabber = document.querySelector(".grabber");
+  const openButton = document.querySelector("#open");
+  const status = document.querySelector(".status");
+  openButton.textContent = T("Compartilhar", "Share");
+  document.querySelector("#sheet-title").textContent = T("Compartilhar", "Share");
+  document.querySelector(".options").innerHTML = OPTIONS.map(([icon, label]) =>
+    `<button class="option" type="button" data-label="${label}"><span aria-hidden="true">${icon}</span>${label}</button>`).join("");
+
+  function open() {
+    layer.classList.add("open");
+    sheet.style.removeProperty("--y");
+    setTimeout(() => sheet.querySelector(".option").focus(), 50);
+  }
+  function close(message) {
+    layer.classList.remove("open");
+    sheet.style.removeProperty("--y");
+    layer.style.removeProperty("--visible");
+    openButton.focus();   // devolve o foco pra quem abriu
+    if (message) status.textContent = message;
+  }
+
+  openButton.addEventListener("click", open);
+  document.querySelector(".backdrop").addEventListener("click", () => close());
+  document.querySelector(".options").addEventListener("click", (e) => {
+    const option = e.target.closest(".option");
+    if (option) close(T("Escolheu: ", "Picked: ") + option.dataset.label);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && layer.classList.contains("open")) close(); });
+  // Tab fica preso dentro do sheet enquanto ele está aberto
+  sheet.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const items = [...sheet.querySelectorAll(".option")];
+    if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
+  });
+
+  // ---- arrastar pra baixo pra fechar ----
+  let startY = 0, lastY = 0, lastTime = 0, velocity = 0, dragging = false;
+  grabber.addEventListener("pointerdown", (e) => {
+    dragging = true; startY = lastY = e.clientY; lastTime = performance.now(); velocity = 0;
+    sheet.classList.add("dragging");
+    grabber.setPointerCapture(e.pointerId);
+  });
+  grabber.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    let dy = e.clientY - startY;
+    if (dy < 0) dy *= 0.2;   // pra cima ele resiste (efeito elástico)
+    const now = performance.now();
+    velocity = (e.clientY - lastY) / Math.max(1, now - lastTime);   // px por ms
+    lastY = e.clientY; lastTime = now;
+    sheet.style.setProperty("--y", dy + "px");
+    layer.style.setProperty("--visible", String(Math.max(0, 1 - dy / sheet.offsetHeight)));
+  });
+  grabber.addEventListener("pointerup", (e) => {
+    if (!dragging) return;
+    dragging = false;
+    sheet.classList.remove("dragging");
+    const dy = e.clientY - startY;
+    // fecha se puxou mais de 1/3 da altura OU se jogou rápido pra baixo
+    if (dy > sheet.offsetHeight / 3 || velocity > 0.5) close();
+    else { sheet.style.removeProperty("--y"); layer.style.removeProperty("--visible"); }
+  });
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@
  * O prompt pra IA é montado no prompt.js.
  */
 
-window.CATEGORIES = ["Controls", "Visual", "Gestures", "Feedback", "Inputs", "Loaders"];
+window.CATEGORIES = ["Controls", "Overlays", "Visual", "Gestures", "Feedback", "Inputs", "Loaders"];
 
 window.DEMOS = [
   {
@@ -553,6 +553,285 @@ window.DEMOS = [
         "Progress is just stroke-dashoffset: calc(100 - var(--p)), with a transition.",
         "The number counts with requestAnimationFrame over the same duration, so both move together.",
         "role=\"progressbar\" with aria-valuenow tells screen readers the value.",
+      ],
+    },
+  },
+  {
+    id: "typing-indicator",
+    title: "Typing Indicator",
+    category: "Loaders",
+    tags: ["keyframes", "animation-delay", "role=log"],
+    level: 1,
+    pt: {
+      summary: "Os três pontinhos de \"digitando…\" num chat que vai trocando mensagens sozinho.",
+      steps: [
+        "Os 3 pontos usam a mesma animação de pulo, cada um com animation-delay um pouco maior.",
+        "Quanto maior a frase, mais tempo os pontos ficam na tela antes da mensagem entrar.",
+        "O indicador sai encolhendo e a bolha nova entra crescendo a partir do canto de onde ela \"sai\".",
+        "O leitor de tela ouve \"digitando\" uma vez só. Com movimento reduzido, os pontos só piscam, sem pular.",
+      ],
+    },
+    en: {
+      summary: "The three \"typing…\" dots in a chat that keeps exchanging messages on its own.",
+      steps: [
+        "All 3 dots share one bounce animation, each with a slightly larger animation-delay.",
+        "The longer the message, the longer the dots stay before the message appears.",
+        "The indicator shrinks out and the new bubble grows in from the corner it \"comes\" from.",
+        "Screen readers hear \"typing\" only once. With reduced motion the dots just fade, no bounce.",
+      ],
+    },
+  },
+
+  // ---------- Overlays ----------
+  {
+    id: "modal-dialog",
+    title: "Modal Dialog",
+    category: "Overlays",
+    tags: ["<dialog>", "showModal", "::backdrop"],
+    level: 1,
+    pt: {
+      summary: "Janela de confirmação que entra crescendo, sai animada e balança se você clicar fora.",
+      steps: [
+        "Usa o <dialog> do navegador com showModal(): ele já prende o foco, fecha no Esc e trava a página de trás.",
+        "A entrada é um keyframe de scale e opacidade. O ::backdrop escurece e desfoca o fundo.",
+        "Pra sair animado, coloca a classe .closing, espera o animationend e só então chama close().",
+        "É uma ação perigosa, então clicar fora não fecha: a caixa balança pra mostrar que precisa escolher.",
+      ],
+    },
+    en: {
+      summary: "A confirmation dialog that grows in, animates out and nudges if you click outside.",
+      steps: [
+        "It's the browser's <dialog> with showModal(): it traps focus, closes on Esc and locks the page behind.",
+        "The entrance is a scale + opacity keyframe. ::backdrop darkens and blurs the background.",
+        "To animate out, it adds .closing, waits for animationend and only then calls close().",
+        "It's a destructive action, so clicking outside doesn't close it: the box nudges to ask for a choice.",
+      ],
+    },
+  },
+  {
+    id: "bottom-sheet",
+    title: "Bottom Sheet",
+    category: "Overlays",
+    tags: ["pointer events", "velocity", "rubber band"],
+    level: 3,
+    pt: {
+      summary: "Painel que sobe de baixo, segue o dedo e fecha se você puxar pra baixo ou jogar rápido.",
+      steps: [
+        "A posição é uma variável --y no transform. Arrastando, a transição desliga pra seguir o dedo sem atraso.",
+        "Puxar pra cima resiste (o movimento é multiplicado por 0.2), igual ao efeito elástico do iPhone.",
+        "Ao soltar, mede a velocidade: fecha se passou de 1/3 da altura ou se foi um movimento rápido pra baixo.",
+        "Tem role=\"dialog\", Esc fecha, o Tab fica preso dentro e o foco volta pro botão que abriu.",
+      ],
+    },
+    en: {
+      summary: "A panel that slides up, follows your finger and closes if you pull it down or flick it.",
+      steps: [
+        "Position is a --y variable in the transform. While dragging, the transition is off so it tracks 1:1.",
+        "Pulling up resists (movement times 0.2), like the iOS rubber band.",
+        "On release it checks velocity: closes past 1/3 of its height or on a fast flick down.",
+        "It has role=\"dialog\", Esc closes it, Tab is trapped inside and focus returns to the opener.",
+      ],
+    },
+  },
+  {
+    id: "tooltip",
+    title: "Tooltip",
+    category: "Overlays",
+    tags: ["role=tooltip", "delay", "transform-origin"],
+    level: 2,
+    pt: {
+      summary: "Tooltips que esperam um pouco no primeiro hover, mas pulam na hora de um botão pro outro.",
+      steps: [
+        "O primeiro tooltip espera 400 ms, pra não piscar quando o mouse só passa por cima.",
+        "Depois que um abriu, os vizinhos aparecem na hora e sem animação. Parece que o tooltip anda junto.",
+        "Ele cresce a partir da ponta que aponta pro botão (transform-origin), não do meio.",
+        "Pelo teclado aparece na hora, Esc esconde, e o botão sem texto usa aria-label e aria-describedby.",
+      ],
+    },
+    en: {
+      summary: "Tooltips that wait a bit on first hover, then jump instantly from one button to the next.",
+      steps: [
+        "The first tooltip waits 400 ms, so it doesn't flash when the mouse just passes by.",
+        "Once one is open, neighbors show instantly with no animation. It feels like the tooltip follows you.",
+        "It scales from the edge pointing at the button (transform-origin), not from the center.",
+        "On keyboard focus it shows right away, Esc hides it, and icon buttons use aria-label and aria-describedby.",
+      ],
+    },
+  },
+  {
+    id: "dropdown-menu",
+    title: "Dropdown Menu",
+    category: "Overlays",
+    tags: ["role=menu", "roving focus", "typeahead"],
+    level: 2,
+    pt: {
+      summary: "Menu de ações que abre crescendo a partir do botão, com teclado completo.",
+      steps: [
+        "O menu cresce de cima pra baixo (transform-origin: top left), saindo do botão que abriu.",
+        "Setas, Home e End andam pelos itens. Digitar uma letra pula pro item que começa com ela.",
+        "Passar o mouse move o foco junto, então mouse e teclado nunca destacam dois itens ao mesmo tempo.",
+        "Esc fecha e devolve o foco pro botão. Clique fora fecha sem roubar o foco.",
+      ],
+    },
+    en: {
+      summary: "An actions menu that grows from its button, with full keyboard support.",
+      steps: [
+        "The menu scales from the top (transform-origin: top left), coming out of the button.",
+        "Arrows, Home and End move through items. Typing a letter jumps to the item starting with it.",
+        "Hovering moves focus too, so mouse and keyboard never highlight two items at once.",
+        "Esc closes and returns focus to the button. Clicking outside closes without stealing focus.",
+      ],
+    },
+  },
+  {
+    id: "command-palette",
+    title: "Command Palette",
+    category: "Overlays",
+    tags: ["Ctrl+K", "combobox", "aria-activedescendant"],
+    level: 3,
+    pt: {
+      summary: "Busca de comandos com Ctrl+K: filtra enquanto digita e o destaque desliza entre as opções.",
+      steps: [
+        "Ctrl+K (ou Cmd+K) abre de qualquer lugar. É um <dialog>, então o resto da página fica travado.",
+        "Filtra ignorando acento e pinta as letras que bateram com a busca.",
+        "O foco fica sempre no input. As setas só mudam o aria-activedescendant, como num combobox.",
+        "O destaque é um elemento só que anda com transform até a opção ativa, em vez de piscar de uma pra outra.",
+      ],
+    },
+    en: {
+      summary: "A Ctrl+K command search: filters as you type and the highlight slides between options.",
+      steps: [
+        "Ctrl+K (or Cmd+K) opens it from anywhere. It's a <dialog>, so the rest of the page is locked.",
+        "It filters ignoring accents and highlights the matching letters.",
+        "Focus stays in the input. Arrows only change aria-activedescendant, like a combobox.",
+        "The highlight is one element that moves with transform to the active option instead of jumping.",
+      ],
+    },
+  },
+
+  // ---------- novos em categorias que já existiam ----------
+  {
+    id: "accordion",
+    title: "Accordion",
+    category: "Controls",
+    tags: ["grid-template-rows", "inert", "aria-expanded"],
+    level: 1,
+    pt: {
+      summary: "Perguntas que abrem e fecham com altura animada, sem saber o tamanho do conteúdo.",
+      steps: [
+        "O truque da altura: o painel é um grid com grid-template-rows de 0fr pra 1fr. Anima sem medir nada.",
+        "O \"+\" vira \"−\" girando a barra vertical até ficar deitada em cima da outra.",
+        "O texto entra com um pequeno atraso e fade, depois que o espaço já começou a abrir.",
+        "Painel fechado fica inert (sai do Tab e do leitor de tela). Botões com aria-expanded e setas pra navegar.",
+      ],
+    },
+    en: {
+      summary: "Questions that open and close with animated height, without knowing the content size.",
+      steps: [
+        "The height trick: the panel is a grid going from grid-template-rows 0fr to 1fr. No measuring.",
+        "The \"+\" becomes \"−\" by rotating the vertical bar until it lies on top of the other.",
+        "The text fades in with a small delay, after the space starts opening.",
+        "Closed panels are inert (out of Tab and screen readers). Buttons have aria-expanded, arrows navigate.",
+      ],
+    },
+  },
+  {
+    id: "number-ticker",
+    title: "Number Ticker",
+    category: "Visual",
+    tags: ["translateY", "tabular-nums", "toLocaleString"],
+    level: 2,
+    pt: {
+      summary: "Número em que cada dígito rola como um contador mecânico, da direita pra esquerda.",
+      steps: [
+        "Cada dígito é uma janela de 1em com a coluna 0 a 9 dentro. Mudar o número é só translateY(-n em).",
+        "Os dígitos que já existem são reaproveitados, então eles rolam em vez de serem recriados.",
+        "O da direita mexe primeiro (transition-delay maior pra esquerda), como um odômetro.",
+        "tabular-nums deixa todo número com a mesma largura, então nada treme. O leitor de tela ouve só o valor final.",
+      ],
+    },
+    en: {
+      summary: "A number where each digit rolls like a mechanical counter, right to left.",
+      steps: [
+        "Each digit is a 1em window with a 0-9 column inside. Changing it is just translateY(-n em).",
+        "Existing digits are reused, so they roll instead of being recreated.",
+        "The rightmost moves first (bigger transition-delay to the left), like an odometer.",
+        "tabular-nums makes every digit the same width, so nothing jitters. Screen readers hear only the final value.",
+      ],
+    },
+  },
+  {
+    id: "marquee",
+    title: "Marquee",
+    category: "Visual",
+    tags: ["infinite loop", "mask-image", "pause"],
+    level: 1,
+    pt: {
+      summary: "Faixa de logos rodando sem parar, em duas linhas pra lados opostos.",
+      steps: [
+        "O conteúdo aparece 2 vezes seguidas. A faixa anda até -50% (uma cópia) e recomeça sem dar pra ver o pulo.",
+        "mask-image com gradiente apaga as bordas, então os logos surgem e somem suave.",
+        "Para no hover e tem botão de pausa, porque animação infinita precisa de um jeito de parar (WCAG 2.2.2).",
+        "A cópia tem aria-hidden pra não ler tudo 2 vezes. Com movimento reduzido vira uma faixa que rola na mão.",
+      ],
+    },
+    en: {
+      summary: "A strip of logos looping forever, in two rows going opposite ways.",
+      steps: [
+        "The content appears twice in a row. The strip moves to -50% (one copy) and restarts with no visible jump.",
+        "A gradient mask-image fades the edges, so logos appear and disappear softly.",
+        "It pauses on hover and has a pause button, since infinite motion needs a way to stop (WCAG 2.2.2).",
+        "The copy is aria-hidden so it isn't read twice. With reduced motion it becomes a scrollable strip.",
+      ],
+    },
+  },
+  {
+    id: "password-strength",
+    title: "Password Strength",
+    category: "Inputs",
+    tags: ["stroke-dashoffset", "aria-live", "show/hide"],
+    level: 2,
+    pt: {
+      summary: "Campo de senha com barra de força, regras que ganham check e olho pra mostrar a senha.",
+      steps: [
+        "A força é quantas regras passaram. As 4 barrinhas acendem uma atrás da outra, com a cor do nível.",
+        "Cada regra cumprida ganha um check que se desenha (stroke-dashoffset indo pra 0).",
+        "O olho mostra e esconde a senha. O risco por cima dele também se desenha, e o botão usa aria-pressed.",
+        "O leitor de tela só ouve quando o nível muda (Fraca, Boa…), e não a cada tecla.",
+      ],
+    },
+    en: {
+      summary: "A password field with a strength bar, rules that get checked and an eye to reveal it.",
+      steps: [
+        "Strength is how many rules pass. The 4 bars light up one after another, in the level's color.",
+        "Each rule met gets a check that draws itself (stroke-dashoffset going to 0).",
+        "The eye shows and hides the password. Its slash also draws itself, and the button uses aria-pressed.",
+        "Screen readers only hear when the level changes (Weak, Good…), not on every key.",
+      ],
+    },
+  },
+  {
+    id: "quantity-stepper",
+    title: "Quantity Stepper",
+    category: "Inputs",
+    tags: ["role=spinbutton", "hold to repeat", "rolling number"],
+    level: 2,
+    pt: {
+      summary: "Botões de − e + com número que rola, segurar pra repetir e um tranco quando bate no limite.",
+      steps: [
+        "O número rola na direção da mudança: subiu, o novo vem de baixo; desceu, vem de cima.",
+        "Segurar o botão repete, e cada repetição vem mais rápido (o intervalo cai 25% até 60 ms).",
+        "No limite, em vez de nada acontecer, o controle dá um tranco pro lado do botão apertado.",
+        "O número é um role=\"spinbutton\" com setas, Home e End. Os botões no limite ficam aria-disabled.",
+      ],
+    },
+    en: {
+      summary: "− and + buttons with a rolling number, hold to repeat and a bump when you hit the limit.",
+      steps: [
+        "The number rolls in the direction of change: up comes from below, down comes from above.",
+        "Holding a button repeats, faster each time (the interval drops 25% down to 60 ms).",
+        "At the limit, instead of nothing happening, the control bumps toward the pressed button.",
+        "The number is a role=\"spinbutton\" with arrows, Home and End. Buttons at the limit are aria-disabled.",
       ],
     },
   },

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { display: grid; place-items: center; align-content: center; gap: 14px; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .label { margin: 0 0 6px; color: #6b7487; text-align: center; }
+
+  /* a máscara apaga as bordas, então os itens surgem e somem suave */
+  .marquee {
+    --speed: 26s;
+    width: 100%; overflow: hidden; display: flex;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  /* o conteúdo aparece 2 vezes seguidas. Anda até -50% (exatamente uma cópia) e recomeça sem dar pra ver o pulo */
+  .track { display: flex; flex: none; gap: 14px; padding-right: 14px; animation: scroll var(--speed) linear infinite; }
+  .marquee.reverse .track { animation-direction: reverse; }
+  .marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  .logo { display: flex; align-items: center; gap: 8px; flex: none; padding: 10px 16px; border: 1px solid #262c38; border-radius: 12px;
+          background: #161a22; color: #c9d1e0; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+  .logo i { width: 18px; height: 18px; border-radius: var(--r); background: var(--c); }
+
+  .pause { margin-top: 6px; border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
+           padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .pause:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  body.paused .track { animation-play-state: paused; }
+
+  /* menos movimento: para tudo e deixa rolar na mão */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; } .track { animation: none; } .track[aria-hidden] { display: none; }
+  }
+</style>
+</head>
+<body>
+  <p class="label"></p>
+  <div class="marquee"></div>
+  <div class="marquee reverse"></div>
+  <button class="pause" type="button" aria-pressed="false"></button>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  // marcas fictícias: [nome, cor, raio da forma]
+  const BRANDS = [["Nimbus", "#7c5cff", "50%"], ["Orbitly", "#22d3ee", "4px"], ["Lumen", "#facc15", "50% 0"], ["Vortex", "#f87171", "50%"],
+                  ["Atlas", "#4ade80", "4px"], ["Pixelate", "#ff6b8b", "0 50%"], ["Quanta", "#a48bff", "50%"]];
+  document.querySelector(".label").textContent = T("Usado por times que você conhece", "Trusted by teams you know");
+
+  const pauseButton = document.querySelector(".pause");
+  const setPauseText = () => (pauseButton.textContent = document.body.classList.contains("paused") ? T("Continuar", "Play") : T("Pausar", "Pause"));
+  setPauseText();
+
+  document.querySelectorAll(".marquee").forEach((m, row) => {
+    const brands = row ? [...BRANDS].reverse() : BRANDS;
+    // cada cópia repete a lista 2x, pra ser mais larga que telas grandes e não abrir buraco no fim
+    const html = [...brands, ...brands].map(([name, color, radius]) => `<span class="logo"><i style="--c:${color};--r:${radius}" aria-hidden="true"></i>${name}</span>`).join("");
+    // a segunda cópia é só visual: aria-hidden pra o leitor de tela não ler tudo duas vezes
+    m.innerHTML = `<div class="track" role="list" aria-label="${T("Clientes", "Customers")}">${html}</div><div class="track" aria-hidden="true">${html}</div>`;
+    m.querySelectorAll(".track:first-child .logo").forEach((l) => l.setAttribute("role", "listitem"));
+  });
+
+  // animação infinita precisa de um jeito de parar (regra WCAG 2.2.2)
+  pauseButton.addEventListener("click", () => {
+    const paused = document.body.classList.toggle("paused");
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    setPauseText();
+  });
+</script>
+</body>
+</html>

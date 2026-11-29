@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Ticker · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; align-content: center; gap: 18px; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .label { color: #9aa3b5; margin: 0; }
+  .ticker { display: flex; font: 700 clamp(36px, 11vw, 56px)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .prefix { color: #6b7487; margin-right: 4px; }
+  .digits { display: flex; transition: color .3s; }
+
+  /* cada dígito é uma janela de 1 número de altura com a coluna 0-9 dentro.
+     Mudar o dígito = mover a coluna com translateY. */
+  .digit { height: 1em; overflow: hidden; }
+  .digit .column { display: flex; flex-direction: column; transform: translateY(calc(var(--n, 0) * -1em));
+                   transition: transform .8s cubic-bezier(.2, .9, .25, 1); transition-delay: var(--delay, 0s); }
+  .digit .column span { height: 1em; }
+  .sep { width: .3em; text-align: center; }
+  /* dígito que aparece ou some quando o número muda de tamanho */
+  .digit.enter { animation: grow .4s ease-out; }
+  @keyframes grow { from { max-width: 0; opacity: 0; } to { max-width: 1em; } }
+
+  .up { color: #4ade80; } .down { color: #f87171; }
+  .controls { display: flex; gap: 8px; }
+  button { border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
+           padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (prefers-reduced-motion: reduce) { .digit .column { transition: none; } .digit.enter { animation: none; } }
+</style>
+</head>
+<body>
+  <p class="label"></p>
+  <div class="ticker" aria-hidden="true"><span class="prefix">$</span><span class="digits"></span></div>
+  <p class="sr" aria-live="polite"></p>
+  <div class="controls">
+    <button type="button" data-delta="137">+137</button>
+    <button type="button" data-delta="random"></button>
+  </div>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const format = (n) => n.toLocaleString(EN ? "en-US" : "pt-BR");
+
+  const digitsBox = document.querySelector(".digits");
+  const label = document.querySelector(".label");
+  const announcer = document.querySelector(".sr");
+  document.querySelector("[data-delta=random]").textContent = T("Aleatório", "Random");
+  label.textContent = T("Receita do mês", "Monthly revenue");
+
+  const COLUMN = '<span class="column">' + [...Array(10).keys()].map((d) => `<span>${d}</span>`).join("") + "</span>";
+  let value = 0;
+
+  function render(next) {
+    const text = format(next);
+    const chars = [...text];
+    // reaproveita os dígitos que já existem (contando da direita), pra eles rolarem em vez de recriar
+    const old = [...digitsBox.children];
+    const fresh = [];
+    chars.forEach((ch, i) => {
+      const fromRight = chars.length - 1 - i;
+      const reuse = old[old.length - 1 - fromRight];
+      const isDigit = /\d/.test(ch);
+      if (reuse && reuse.classList.contains(isDigit ? "digit" : "sep") && (isDigit || reuse.textContent === ch)) { fresh.push(reuse); return; }
+      const el = document.createElement("span");
+      if (isDigit) { el.className = "digit enter"; el.innerHTML = COLUMN; }
+      else { el.className = "sep"; el.textContent = ch; }
+      fresh.push(el);
+    });
+    digitsBox.replaceChildren(...fresh);
+    // os da direita mexem primeiro, como um contador mecânico
+    requestAnimationFrame(() => fresh.forEach((el, i) => {
+      if (!el.classList.contains("digit")) return;
+      el.style.setProperty("--n", chars[i]);
+      el.querySelector(".column").style.setProperty("--delay", (chars.length - 1 - i) * 0.04 + "s");
+    }));
+    digitsBox.className = "digits " + (next > value ? "up" : next < value ? "down" : "");
+    setTimeout(() => (digitsBox.className = "digits"), 900);
+    value = next;
+    announcer.textContent = "$" + text;
+  }
+
+  document.querySelector(".controls").addEventListener("click", (e) => {
+    const d = e.target.dataset.delta;
+    if (!d) return;
+    render(d === "random" ? Math.round(Math.random() * 99999) : value + Number(d));
+  });
+  digitsBox.addEventListener("animationend", (e) => e.target.classList.remove("enter"));
+  render(0);
+  setTimeout(() => render(48210), 400);
+</script>
+</body>
+</html>

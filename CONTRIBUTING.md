@@ -15,7 +15,7 @@ abre uma [issue](https://github.com/rehfofazap/ux-motion-kit/issues/new/choose) 
 
 ```bash
 npm test          # confere se não faltou nada
-npm run prompts   # atualiza o PROMPTS.md
+npm run prompts   # atualiza o PROMPTS.md e a lista do README
 npm start         # abre a galeria em http://127.0.0.1:5173
 ```
 

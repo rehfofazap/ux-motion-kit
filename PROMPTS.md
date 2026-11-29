@@ -26,7 +26,7 @@ Lê os arquivos, adapta pro meu framework e meu jeito de fazer CSS, mantém anim
 tira a troca de idioma (T() e ?lang=) e me fala quais arquivos criou ou mudou.
 ```
 
-IDs: `liquid-switch` · `hold-to-confirm` · `segmented-control` · `theme-toggle` · `magnetic-grid` · `tilt-card` · `spotlight-card` · `text-scramble` · `swipe-to-confirm` · `swipe-cards` · `sortable-list` · `copy-button` · `heart-like` · `toast-stack` · `ripple-button` · `star-rating` · `otp-input` · `floating-input` · `wave-loader` · `skeleton-loader` · `progress-ring`
+IDs: `liquid-switch` · `hold-to-confirm` · `segmented-control` · `theme-toggle` · `accordion` · `modal-dialog` · `bottom-sheet` · `tooltip` · `dropdown-menu` · `command-palette` · `magnetic-grid` · `tilt-card` · `spotlight-card` · `text-scramble` · `number-ticker` · `marquee` · `swipe-to-confirm` · `swipe-cards` · `sortable-list` · `copy-button` · `heart-like` · `toast-stack` · `ripple-button` · `star-rating` · `otp-input` · `floating-input` · `password-strength` · `quantity-stepper` · `wave-loader` · `skeleton-loader` · `progress-ring` · `typing-indicator`
 
 <br>
 
@@ -202,6 +202,264 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/them
 
 <br>
 
+## Accordion
+
+Perguntas que abrem e fecham com altura animada, sem saber o tamanho do conteúdo.<br>
+<sub>Questions that open and close with animated height, without knowing the content size.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Accordion" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/accordion/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Accordion" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/accordion/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Modal Dialog
+
+Janela de confirmação que entra crescendo, sai animada e balança se você clicar fora.<br>
+<sub>A confirmation dialog that grows in, animates out and nudges if you click outside.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Modal Dialog" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/modal-dialog/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Modal Dialog" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/modal-dialog/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Bottom Sheet
+
+Painel que sobe de baixo, segue o dedo e fecha se você puxar pra baixo ou jogar rápido.<br>
+<sub>A panel that slides up, follows your finger and closes if you pull it down or flick it.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Bottom Sheet" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/bottom-sheet/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Bottom Sheet" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/bottom-sheet/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Tooltip
+
+Tooltips que esperam um pouco no primeiro hover, mas pulam na hora de um botão pro outro.<br>
+<sub>Tooltips that wait a bit on first hover, then jump instantly from one button to the next.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Tooltip" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/tooltip/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Tooltip" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/tooltip/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Dropdown Menu
+
+Menu de ações que abre crescendo a partir do botão, com teclado completo.<br>
+<sub>An actions menu that grows from its button, with full keyboard support.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Dropdown Menu" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/dropdown-menu/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Dropdown Menu" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/dropdown-menu/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Command Palette
+
+Busca de comandos com Ctrl+K: filtra enquanto digita e o destaque desliza entre as opções.<br>
+<sub>A Ctrl+K command search: filters as you type and the highlight slides between options.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Command Palette" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/command-palette/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Command Palette" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/command-palette/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
 ## Magnetic Grid
 
 Grid de pontos que foge e cresce perto do cursor.<br>
@@ -362,6 +620,92 @@ Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/t
 Add the "Text Scramble" component to my project.
 
 Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/text-scramble/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Number Ticker
+
+Número em que cada dígito rola como um contador mecânico, da direita pra esquerda.<br>
+<sub>A number where each digit rolls like a mechanical counter, right to left.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Number Ticker" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/number-ticker/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Number Ticker" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/number-ticker/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Marquee
+
+Faixa de logos rodando sem parar, em duas linhas pra lados opostos.<br>
+<sub>A strip of logos looping forever, in two rows going opposite ways.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Marquee" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/marquee/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Marquee" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/marquee/index.html
 
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
@@ -804,6 +1148,92 @@ Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/floa
 
 <br>
 
+## Password Strength
+
+Campo de senha com barra de força, regras que ganham check e olho pra mostrar a senha.<br>
+<sub>A password field with a strength bar, rules that get checked and an eye to reveal it.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Password Strength" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/password-strength/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Password Strength" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/password-strength/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Quantity Stepper
+
+Botões de − e + com número que rola, segurar pra repetir e um tranco quando bate no limite.<br>
+<sub>− and + buttons with a rolling number, hold to repeat and a bump when you hit the limit.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Quantity Stepper" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/quantity-stepper/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Quantity Stepper" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/quantity-stepper/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
 ## Wave Loader
 
 Barras subindo em onda. Dá pra mudar quantidade, velocidade e cor e copiar o HTML pronto.<br>
@@ -921,6 +1351,49 @@ Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/p
 Add the "Progress Ring" component to my project.
 
 Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/progress-ring/index.html
+
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
+3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
+4. Remove the language switch (the T() function and ?lang=), keep the texts in English and the comments in my project's language.
+5. Tell me which files you created or changed.
+```
+
+</details>
+
+<br>
+
+## Typing Indicator
+
+Os três pontinhos de "digitando…" num chat que vai trocando mensagens sozinho.<br>
+<sub>The three "typing…" dots in a chat that keeps exchanging messages on its own.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Typing Indicator" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/typing-indicator/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
+</details>
+
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
+
+```text
+Add the "Typing Indicator" component to my project.
+
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/typing-indicator/index.html
 
 1. Read the whole file.
 2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.

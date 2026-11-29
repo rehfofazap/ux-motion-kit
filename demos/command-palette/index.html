@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Palette · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; align-content: center; gap: 12px; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .btn { display: flex; align-items: center; gap: 10px; border: 1px solid #3a4252; background: #1d222c; color: #9aa3b5;
+         font: inherit; padding: 9px 12px 9px 14px; border-radius: 10px; cursor: pointer; min-width: 220px; }
+  .btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  kbd { margin-left: auto; padding: 2px 6px; border: 1px solid #3a4252; border-radius: 5px; font: 11px ui-monospace, Consolas, monospace; color: #9aa3b5; }
+  .status { color: #6b7487; font-size: 13px; min-height: 1.3em; margin: 0; }
+
+  dialog {
+    width: min(440px, 92vw); margin-top: 10vh; padding: 0; border: 1px solid #2c3340; border-radius: 14px;
+    background: #161a22; color: #e8ecf3; box-shadow: 0 24px 60px #000b; overflow: hidden;
+  }
+  dialog[open] { animation: palette-in .18s cubic-bezier(.2, .9, .3, 1.1); }
+  dialog::backdrop { background: #0008; }
+  @keyframes palette-in { from { opacity: 0; transform: scale(.97); } }
+
+  .search { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #262c38; }
+  .search svg { width: 18px; height: 18px; color: #6b7487; flex: none; }
+  .search input { flex: 1; padding: 14px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; outline: none; }
+
+  /* a lista e o destaque que desliza: um elemento só, movido com transform */
+  .list { position: relative; max-height: 260px; overflow: auto; margin: 0; padding: 6px; list-style: none; }
+  .highlight { position: absolute; left: 6px; right: 6px; top: 0; height: var(--h, 0); border-radius: 8px; background: #262c38;
+               transform: translateY(var(--y, 0)); transition: transform .14s cubic-bezier(.2, .8, .2, 1), height .14s; pointer-events: none; }
+  .list li[role=option] { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+  .list .icon { width: 18px; text-align: center; }
+  .list mark { background: none; color: #a48bff; font-weight: 700; }
+  .list .group { padding: 8px 10px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6b7487; }
+  .empty { padding: 22px; text-align: center; color: #6b7487; }
+
+  @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } .highlight { transition: none; } }
+</style>
+</head>
+<body>
+  <button class="btn" type="button" id="open"><span></span><kbd>Ctrl K</kbd></button>
+  <p class="status" aria-live="polite"></p>
+
+  <dialog aria-label="Command palette">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    </div>
+    <ul class="list" id="results" role="listbox"><li class="highlight" aria-hidden="true"></li></ul>
+  </dialog>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const COMMANDS = [
+    [T("Arquivo", "File"), "📄", T("Novo arquivo", "New file")],
+    [T("Arquivo", "File"), "📂", T("Abrir recente", "Open recent")],
+    [T("Arquivo", "File"), "💾", T("Salvar tudo", "Save all")],
+    [T("Aparência", "Appearance"), "🌙", T("Trocar tema", "Toggle theme")],
+    [T("Aparência", "Appearance"), "🔠", T("Aumentar fonte", "Increase font size")],
+    [T("Equipe", "Team"), "👋", T("Convidar pessoa", "Invite someone")],
+    [T("Equipe", "Team"), "⚙️", T("Configurações", "Settings")],
+  ];
+
+  const dialog = document.querySelector("dialog");
+  const input = dialog.querySelector("input");
+  const list = dialog.querySelector(".list");
+  const highlight = list.querySelector(".highlight");
+  const status = document.querySelector(".status");
+  const openButton = document.querySelector("#open");
+  openButton.querySelector("span").textContent = T("Buscar comando…", "Search commands…");
+  input.placeholder = T("Digite um comando…", "Type a command…");
+  input.setAttribute("aria-label", T("Buscar comando", "Search commands"));
+
+  const normalize = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  let results = [], active = 0;
+
+  // pinta de roxo as letras que bateram com a busca
+  function mark(text, query) {
+    const i = normalize(text).indexOf(normalize(query));
+    if (!query || i < 0) return text;
+    return text.slice(0, i) + "<mark>" + text.slice(i, i + query.length) + "</mark>" + text.slice(i + query.length);
+  }
+
+  function render() {
+    const q = input.value.trim();
+    results = COMMANDS.filter((c) => normalize(c[2]).includes(normalize(q)));
+    list.querySelectorAll("li:not(.highlight)").forEach((li) => li.remove());
+    if (!results.length) {
+      list.insertAdjacentHTML("beforeend", `<li class="empty">${T("Nenhum comando encontrado", "No commands found")}</li>`);
+      highlight.style.setProperty("--h", "0px");
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    let group = "";
+    results.forEach((c, i) => {
+      if (c[0] !== group) { group = c[0]; list.insertAdjacentHTML("beforeend", `<li class="group" role="presentation">${group}</li>`); }
+      list.insertAdjacentHTML("beforeend", `<li role="option" id="opt-${i}" data-i="${i}"><span class="icon" aria-hidden="true">${c[1]}</span><span>${mark(c[2], q)}</span></li>`);
+    });
+    setActive(0);
+  }
+
+  function setActive(i) {
+    active = (i + results.length) % results.length;
+    const li = list.querySelector(`#opt-${active}`);
+    list.querySelectorAll("[role=option]").forEach((o) => o.setAttribute("aria-selected", String(o === li)));
+    input.setAttribute("aria-activedescendant", li.id);
+    highlight.style.setProperty("--y", li.offsetTop + "px");
+    highlight.style.setProperty("--h", li.offsetHeight + "px");
+    li.scrollIntoView({ block: "nearest" });
+  }
+
+  function run(i) {
+    const c = results[i];
+    if (!c) return;
+    dialog.close();
+    status.textContent = T("Rodou: ", "Ran: ") + c[2];
+  }
+
+  function open() {
+    input.value = "";
+    dialog.showModal();
+    render();
+    input.focus();
+  }
+
+  openButton.addEventListener("click", open);
+  // Ctrl+K (ou Cmd+K no Mac) abre de qualquer lugar da página
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dialog.open ? dialog.close() : open(); }
+  });
+  input.addEventListener("input", render);
+  // o foco fica sempre no input; as setas só mudam qual opção está ativa
+  input.addEventListener("keydown", (e) => {
+    if (!results.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    if (e.key === "Enter") { e.preventDefault(); run(active); }
+  });
+  list.addEventListener("pointermove", (e) => { const li = e.target.closest("[role=option]"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i); });
+  list.addEventListener("click", (e) => { const li = e.target.closest("[role=option]"); if (li) run(+li.dataset.i); });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });   // clique fora fecha
+</script>
+</body>
+</html>

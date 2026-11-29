@@ -11,7 +11,7 @@ Switch, loader, swipe, rating e mais, cada um num arquivo HTML só. Vem com a sk
 
 [![Stars](https://img.shields.io/github/stars/rehfofazap/ux-motion-kit?style=for-the-badge&color=FEE75C&label=STARS)](https://github.com/rehfofazap/ux-motion-kit/stargazers)
 &nbsp;
-[![Componentes](https://img.shields.io/badge/COMPONENTES-21-7c5cff?style=for-the-badge)](#-componentes)
+[![Componentes](https://img.shields.io/badge/COMPONENTES-32-7c5cff?style=for-the-badge)](#-componentes)
 &nbsp;
 [![IA](https://img.shields.io/badge/PRONTO_PRA_IA-PROMPTS-22d3ee?style=for-the-badge)](PROMPTS.md)
 &nbsp;
@@ -62,8 +62,9 @@ Uma galeria de componentes de interface com animação. Cada um fica num arquivo
 
 ## 🧩 Componentes
 
+<!-- components:start -->
 <details>
-<summary>&nbsp;<b>🎛️ Controls</b> <sub>(4)</sub></summary>
+<summary>&nbsp;<b>🎛️ Controls</b> <sub>(5)</sub></summary>
 <br>
 
 | Componente | O que faz |
@@ -72,11 +73,26 @@ Uma galeria de componentes de interface com animação. Cada um fica num arquivo
 | [`hold-to-confirm`](demos/hold-to-confirm/index.html) | Pra ação perigosa: só confirma se segurar o botão até a barra encher. |
 | [`segmented-control`](demos/segmented-control/index.html) | Abas em formato de pílula: o fundo desliza até a opção escolhida. |
 | [`theme-toggle`](demos/theme-toggle/index.html) | Botão de tema em que o sol vira lua, e a página toda troca de cor junto. |
+| [`accordion`](demos/accordion/index.html) | Perguntas que abrem e fecham com altura animada, sem saber o tamanho do conteúdo. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>✨ Visual</b> <sub>(4)</sub></summary>
+<summary>&nbsp;<b>🪟 Overlays</b> <sub>(5)</sub></summary>
+<br>
+
+| Componente | O que faz |
+|:--|:--|
+| [`modal-dialog`](demos/modal-dialog/index.html) | Janela de confirmação que entra crescendo, sai animada e balança se você clicar fora. |
+| [`bottom-sheet`](demos/bottom-sheet/index.html) | Painel que sobe de baixo, segue o dedo e fecha se você puxar pra baixo ou jogar rápido. |
+| [`tooltip`](demos/tooltip/index.html) | Tooltips que esperam um pouco no primeiro hover, mas pulam na hora de um botão pro outro. |
+| [`dropdown-menu`](demos/dropdown-menu/index.html) | Menu de ações que abre crescendo a partir do botão, com teclado completo. |
+| [`command-palette`](demos/command-palette/index.html) | Busca de comandos com Ctrl+K: filtra enquanto digita e o destaque desliza entre as opções. |
+
+</details>
+
+<details>
+<summary>&nbsp;<b>✨ Visual</b> <sub>(6)</sub></summary>
 <br>
 
 | Componente | O que faz |
@@ -85,6 +101,8 @@ Uma galeria de componentes de interface com animação. Cada um fica num arquivo
 | [`tilt-card`](demos/tilt-card/index.html) | Card 3D que inclina na direção do mouse, com um brilho que acompanha. |
 | [`spotlight-card`](demos/spotlight-card/index.html) | Cards com uma luz na borda que segue o mouse e passa de um card pro outro. |
 | [`text-scramble`](demos/text-scramble/index.html) | Título que embaralha as letras e vai revelando a próxima frase. |
+| [`number-ticker`](demos/number-ticker/index.html) | Número em que cada dígito rola como um contador mecânico, da direita pra esquerda. |
+| [`marquee`](demos/marquee/index.html) | Faixa de logos rodando sem parar, em duas linhas pra lados opostos. |
 
 </details>
 
@@ -114,7 +132,7 @@ Uma galeria de componentes de interface com animação. Cada um fica num arquivo
 </details>
 
 <details>
-<summary>&nbsp;<b>📝 Inputs</b> <sub>(3)</sub></summary>
+<summary>&nbsp;<b>📝 Inputs</b> <sub>(5)</sub></summary>
 <br>
 
 | Componente | O que faz |
@@ -122,11 +140,13 @@ Uma galeria de componentes de interface com animação. Cada um fica num arquivo
 | [`star-rating`](demos/star-rating/index.html) | Nota de 1 a 5 com preview no hover e faísca quando escolhe. |
 | [`otp-input`](demos/otp-input/index.html) | Campo de código de 6 dígitos que pula sozinho, aceita colar e mostra se acertou. |
 | [`floating-input`](demos/floating-input/index.html) | Input com label que sobe quando você foca, linha que cresce do meio e validação de e-mail. |
+| [`password-strength`](demos/password-strength/index.html) | Campo de senha com barra de força, regras que ganham check e olho pra mostrar a senha. |
+| [`quantity-stepper`](demos/quantity-stepper/index.html) | Botões de − e + com número que rola, segurar pra repetir e um tranco quando bate no limite. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>⏳ Loaders</b> <sub>(3)</sub></summary>
+<summary>&nbsp;<b>⏳ Loaders</b> <sub>(4)</sub></summary>
 <br>
 
 | Componente | O que faz |
@@ -134,8 +154,10 @@ Uma galeria de componentes de interface com animação. Cada um fica num arquivo
 | [`wave-loader`](demos/wave-loader/index.html) | Barras subindo em onda. Dá pra mudar quantidade, velocidade e cor e copiar o HTML pronto. |
 | [`skeleton-loader`](demos/skeleton-loader/index.html) | Esqueleto do card com brilho passando enquanto carrega, e depois o conteúdo entra. |
 | [`progress-ring`](demos/progress-ring/index.html) | Anel de progresso com gradiente e número que conta junto. |
+| [`typing-indicator`](demos/typing-indicator/index.html) | Os três pontinhos de "digitando…" num chat que vai trocando mensagens sozinho. |
 
 </details>
+<!-- components:end -->
 
 <br>
 
@@ -249,7 +271,7 @@ Pra usar no seu projeto:
 
 ```bash
 npm test          # confere se não faltou nada
-npm run prompts   # atualiza o PROMPTS.md
+npm run prompts   # atualiza o PROMPTS.md e a lista do README
 ```
 
 </details>

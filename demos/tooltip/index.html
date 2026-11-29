@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; align-content: center; gap: 16px; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .toolbar { display: flex; gap: 4px; padding: 6px; background: #161a22; border: 1px solid #262c38; border-radius: 12px; }
+  .tool { position: relative; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: #c9d1e0;
+          display: grid; place-items: center; cursor: pointer; }
+  .tool:hover { background: #232935; }
+  .tool:focus-visible { outline: 2px solid #22d3ee; outline-offset: 1px; }
+  .tool svg { width: 20px; height: 20px; }
+
+  /* o tooltip nasce embaixo do botão, crescendo a partir da ponta que aponta pra ele */
+  .tip {
+    position: absolute; top: calc(100% + 8px); left: 50%; z-index: 2; white-space: nowrap; pointer-events: none;
+    padding: 5px 9px; border-radius: 7px; background: #e8ecf3; color: #0a0c10; font-size: 12px; font-weight: 600;
+    opacity: 0; transform: translate(-50%, -4px) scale(.94); transform-origin: top center;
+    transition: opacity .12s, transform .12s;
+  }
+  .tip kbd { margin-left: 6px; font: 11px ui-monospace, Consolas, monospace; color: #6b7487; }
+  .tool.show .tip { opacity: 1; transform: translate(-50%, 0) scale(1); transition-duration: .16s; }
+  /* já tinha outro aberto: troca sem animação, parece que o tooltip "pula" de um botão pro outro */
+  .toolbar.warm .tip { transition: none; }
+
+  .hint { color: #6b7487; font-size: 12px; margin: 30px 0 0; }
+
+  @media (prefers-reduced-motion: reduce) { .tip { transition: opacity .12s; transform: translate(-50%, 0); } }
+</style>
+</head>
+<body>
+  <div class="toolbar" role="toolbar"></div>
+  <p class="hint"></p>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const ICONS = {
+    bold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
+    italic: '<path d="M14 5h-4M14 19h-4M13 5l-2 14"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    share: '<path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',
+  };
+  const TOOLS = [["bold", T("Negrito", "Bold"), "Ctrl B"], ["italic", T("Itálico", "Italic"), "Ctrl I"], ["link", "Link", "Ctrl K"], ["share", T("Compartilhar", "Share"), ""]];
+  const DELAY = 400;     // espera antes do primeiro aparecer
+  const WARM_MS = 300;   // depois de fechar, por quanto tempo o próximo aparece sem esperar
+
+  const toolbar = document.querySelector(".toolbar");
+  toolbar.setAttribute("aria-label", T("Formatação", "Formatting"));
+  document.querySelector(".hint").textContent = T("Passa o mouse devagar, depois corre entre os botões", "Hover slowly, then glide across the buttons");
+  toolbar.innerHTML = TOOLS.map(([id, label, keys], i) => `
+    <button class="tool" type="button" aria-describedby="tip-${i}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]}</svg>
+      <span class="tip" role="tooltip" id="tip-${i}">${label}${keys ? `<kbd>${keys}</kbd>` : ""}</span>
+    </button>`).join("");
+
+  // o botão não tem texto visível, então o nome dele vem do próprio tooltip
+  toolbar.querySelectorAll(".tool").forEach((b, i) => b.setAttribute("aria-label", TOOLS[i][1]));
+
+  let current = null, openTimer = 0, warmTimer = 0, warm = false;
+  function show(button, instant) {
+    clearTimeout(openTimer);
+    const reveal = () => {
+      if (current && current !== button) current.classList.remove("show");
+      toolbar.classList.toggle("warm", warm && !!current);
+      button.classList.add("show");
+      current = button; warm = true;
+      clearTimeout(warmTimer);
+    };
+    if (instant || warm) reveal(); else openTimer = setTimeout(reveal, DELAY);
+  }
+  function hide(button) {
+    clearTimeout(openTimer);
+    if (current !== button) return;
+    button.classList.remove("show");
+    current = null;
+    toolbar.classList.remove("warm");
+    warmTimer = setTimeout(() => (warm = false), WARM_MS);
+  }
+
+  toolbar.querySelectorAll(".tool").forEach((b) => {
+    b.addEventListener("pointerenter", () => show(b));
+    b.addEventListener("pointerleave", () => hide(b));
+    b.addEventListener("focus", () => show(b, true));   // pelo teclado aparece na hora
+    b.addEventListener("blur", () => hide(b));
+    b.addEventListener("pointerdown", () => hide(b));    // clicou: some, pra não atrapalhar
+  });
+  // Esc esconde o tooltip sem tirar o foco do botão
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) hide(current); });
+
+  // setas andam entre os botões da barra
+  toolbar.addEventListener("keydown", (e) => {
+    const tools = [...toolbar.querySelectorAll(".tool")];
+    const i = tools.indexOf(document.activeElement);
+    if (e.key === "ArrowRight") tools[(i + 1) % tools.length].focus();
+    if (e.key === "ArrowLeft") tools[(i - 1 + tools.length) % tools.length].focus();
+  });
+</script>
+</body>
+</html>

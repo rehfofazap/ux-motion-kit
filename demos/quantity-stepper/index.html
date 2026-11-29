@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantity Stepper · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; align-content: center; gap: 12px; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .label { color: #9aa3b5; margin: 0; }
+  .stepper { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #262c38; border-radius: 14px; background: #161a22; }
+  .stepper button { width: 42px; height: 42px; border: 0; border-radius: 10px; background: #1d222c; color: #e8ecf3; font-size: 20px;
+                    cursor: pointer; touch-action: manipulation; user-select: none; transition: transform .1s, opacity .2s; }
+  .stepper button:active:not([aria-disabled="true"]) { transform: scale(.9); }
+  .stepper button[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+  .stepper button:focus-visible, .value:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+  /* o número rola na direção da mudança: subiu, o novo vem de baixo; desceu, vem de cima */
+  .value { position: relative; width: 56px; height: 42px; overflow: hidden; border-radius: 8px;
+           font: 700 20px/42px ui-monospace, Consolas, monospace; text-align: center; font-variant-numeric: tabular-nums; }
+  .value span { position: absolute; inset: 0; transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .22s; }
+  .value .from-below { transform: translateY(70%); opacity: 0; }
+  .value .from-above { transform: translateY(-70%); opacity: 0; }
+
+  /* bateu no limite: balança pro lado do botão apertado */
+  .stepper.bump-left { animation: bump-left .3s; } .stepper.bump-right { animation: bump-right .3s; }
+  @keyframes bump-left { 40% { transform: translateX(-5px); } }
+  @keyframes bump-right { 40% { transform: translateX(5px); } }
+
+  .total { margin: 0; color: #9aa3b5; } .total b { color: #e8ecf3; }
+
+  @media (prefers-reduced-motion: reduce) { .value span { transition: none; } .stepper { animation: none !important; } }
+</style>
+</head>
+<body>
+  <p class="label" id="label"></p>
+  <div class="stepper">
+    <button type="button" data-step="-1">−</button>
+    <div class="value" role="spinbutton" tabindex="0" aria-labelledby="label" aria-valuemin="1" aria-valuemax="10"><span>1</span></div>
+    <button type="button" data-step="1">+</button>
+  </div>
+  <p class="total"></p>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const MIN = 1, MAX = 10, PRICE = 24.9;
+  const money = (n) => n.toLocaleString(EN ? "en-US" : "pt-BR", { style: "currency", currency: EN ? "USD" : "BRL" });
+
+  const stepper = document.querySelector(".stepper");
+  const box = document.querySelector(".value");
+  const [minus, plus] = stepper.querySelectorAll("button");
+  const total = document.querySelector(".total");
+  document.querySelector("#label").textContent = T("Quantidade", "Quantity");
+  minus.setAttribute("aria-label", T("Diminuir", "Decrease"));
+  plus.setAttribute("aria-label", T("Aumentar", "Increase"));
+  let value = 1;
+
+  function render(next, direction) {
+    if (direction) {
+      const old = box.querySelector("span:last-child");
+      const el = document.createElement("span");
+      el.textContent = next;
+      el.className = direction > 0 ? "from-below" : "from-above";
+      box.append(el);
+      requestAnimationFrame(() => {
+        el.className = "";
+        old.className = direction > 0 ? "from-above" : "from-below";
+        setTimeout(() => old.remove(), 220);
+      });
+    }
+    box.setAttribute("aria-valuenow", next);
+    minus.setAttribute("aria-disabled", String(next <= MIN));
+    plus.setAttribute("aria-disabled", String(next >= MAX));
+    total.innerHTML = `${T("Total", "Total")}: <b>${money(next * PRICE)}</b>`;
+  }
+
+  // devolve false quando bateu no limite (pra parar a repetição)
+  function step(dir) {
+    const next = Math.min(MAX, Math.max(MIN, value + dir));
+    if (next === value) {
+      stepper.classList.remove("bump-left", "bump-right"); void stepper.offsetWidth;
+      stepper.classList.add(dir < 0 ? "bump-left" : "bump-right");
+      return false;
+    }
+    render(next, next - value);
+    value = next;
+    return true;
+  }
+
+  // segurar o botão repete, cada vez mais rápido
+  let timer = 0;
+  function startRepeat(dir) {
+    if (!step(dir)) return;
+    let delay = 400;
+    const tick = () => { if (!step(dir)) return; delay = Math.max(60, delay * 0.75); timer = setTimeout(tick, delay); };
+    timer = setTimeout(tick, delay);
+  }
+  const stopRepeat = () => clearTimeout(timer);
+  [minus, plus].forEach((b) => {
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.focus(); startRepeat(+b.dataset.step); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, stopRepeat));
+    // Enter/Espaço no botão (o clique do mouse já foi tratado no pointerdown)
+    b.addEventListener("click", (e) => { if (e.detail === 0) step(+b.dataset.step); });
+  });
+  stepper.addEventListener("animationend", () => stepper.classList.remove("bump-left", "bump-right"));
+  // no número: setas, Home e End, como um spinbutton de verdade
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "Home") { e.preventDefault(); render(MIN, MIN - value); value = MIN; }
+    if (e.key === "End") { e.preventDefault(); render(MAX, MAX - value); value = MAX; }
+  });
+  render(value);
+</script>
+</body>
+</html>

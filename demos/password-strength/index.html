@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Strength · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .wrap { width: min(300px, 86vw); display: grid; gap: 10px; }
+  label { color: #9aa3b5; }
+  .field { position: relative; }
+  .field input { width: 100%; box-sizing: border-box; padding: 12px 44px 12px 14px; font: inherit; color: #e8ecf3;
+                 background: #161a22; border: 1px solid #262c38; border-radius: 10px; outline: none; }
+  .field input:focus { border-color: #7c5cff; box-shadow: 0 0 0 3px #7c5cff33; }
+
+  /* o olho: o risco por cima "se desenha" quando a senha está escondida */
+  .toggle { position: absolute; right: 6px; top: 50%; translate: 0 -50%; width: 34px; height: 34px; border: 0; border-radius: 8px;
+            background: none; color: #9aa3b5; display: grid; place-items: center; cursor: pointer; }
+  .toggle:focus-visible { outline: 2px solid #22d3ee; }
+  .toggle svg { width: 20px; height: 20px; }
+  .toggle .slash { stroke-dasharray: 24; stroke-dashoffset: 0; transition: stroke-dashoffset .25s; }
+  .toggle[aria-pressed="true"] .slash { stroke-dashoffset: 24; }
+
+  /* 4 barrinhas. --score (0 a 4) diz quantas acendem; a cor vem da força */
+  .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .meter i { height: 5px; border-radius: 3px; background: #262c38; overflow: hidden; }
+  .meter i::after { content: ""; display: block; height: 100%; background: var(--color, #262c38);
+                    transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s; }
+  .meter i.on::after { transform: scaleX(1); }
+  .verdict { min-height: 1.3em; font-weight: 600; color: var(--color, #6b7487); transition: color .3s; }
+
+  .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: #6b7487; }
+  .rules li { display: flex; align-items: center; gap: 8px; transition: color .2s; }
+  .rules svg { width: 16px; height: 16px; flex: none; }
+  .rules .check { stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset .3s; }
+  .rules .circle { transition: fill .2s, stroke .2s; }
+  .rules li.ok { color: #c9d1e0; }
+  .rules li.ok .circle { fill: #1f9d55; stroke: #1f9d55; }
+  .rules li.ok .check { stroke-dashoffset: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .meter i::after, .rules .check, .toggle .slash { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <label for="password"></label>
+    <div class="field">
+      <input id="password" type="password" autocomplete="new-password" aria-describedby="verdict rules">
+      <button class="toggle" type="button" aria-pressed="false" aria-controls="password">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/>
+        </svg>
+      </button>
+    </div>
+    <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <ul class="rules" id="rules"></ul>
+  </div>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const RULES = [
+    [T("8 caracteres ou mais", "8 characters or more"), (p) => p.length >= 8],
+    [T("Letra maiúscula e minúscula", "Upper and lower case"), (p) => /[a-z]/.test(p) && /[A-Z]/.test(p)],
+    [T("Um número", "A number"), (p) => /\d/.test(p)],
+    [T("Um símbolo (!@#…)", "A symbol (!@#…)"), (p) => /[^A-Za-z0-9]/.test(p)],
+  ];
+  const LEVELS = [
+    ["", "#262c38"], [T("Fraca", "Weak"), "#f87171"], [T("Razoável", "Fair"), "#fb923c"],
+    [T("Boa", "Good"), "#facc15"], [T("Forte", "Strong"), "#4ade80"],
+  ];
+
+  const input = document.querySelector("#password");
+  const toggle = document.querySelector(".toggle");
+  const bars = [...document.querySelectorAll(".meter i")];
+  const verdict = document.querySelector(".verdict");
+  const rulesList = document.querySelector(".rules");
+  document.querySelector("label").textContent = T("Crie uma senha", "Create a password");
+  toggle.setAttribute("aria-label", T("Mostrar senha", "Show password"));
+  rulesList.innerHTML = RULES.map(([text]) => `<li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="circle" cx="8" cy="8" r="7" fill="none" stroke="#3a4252" stroke-width="1.5"/><path class="check" d="M4.8 8.2l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${text}</li>`).join("");
+  const ruleItems = [...rulesList.children];
+
+  let lastScore = -1;
+  function update() {
+    const p = input.value;
+    const passed = RULES.map(([, test]) => test(p));
+    passed.forEach((ok, i) => ruleItems[i].classList.toggle("ok", ok));
+    // a força é quantas regras passaram (mínimo "Fraca" se tem algo digitado). Senha muito curta nunca passa de "Fraca"
+    let score = p ? Math.max(1, passed.filter(Boolean).length) : 0;
+    if (p && p.length < 6) score = Math.min(score, 1);
+    const [text, color] = LEVELS[score];
+    bars.forEach((b, i) => { b.classList.toggle("on", i < score); b.style.transitionDelay = (i * 40) + "ms"; });
+    document.querySelector(".wrap").style.setProperty("--color", color);
+    // só avisa o leitor de tela quando o nível muda, não a cada tecla
+    if (score !== lastScore) { verdict.textContent = text ? T("Força: ", "Strength: ") + text : ""; lastScore = score; }
+  }
+
+  input.addEventListener("input", update);
+  toggle.addEventListener("click", () => {
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    toggle.setAttribute("aria-pressed", String(show));
+    toggle.setAttribute("aria-label", show ? T("Esconder senha", "Hide password") : T("Mostrar senha", "Show password"));
+    input.focus();
+  });
+  update();
+</script>
+</body>
+</html>
