@@ -46,6 +46,8 @@ main { padding: 16px clamp(16px, 4vw, 48px) 40px; }
   border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit;
 }
 .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* no celular a busca ocupa a linha toda, pra o placeholder não cortar */
+@media (max-width: 600px) { .search { flex: 1 1 100%; } .search input { width: 100%; } }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button {
   border: 1px solid var(--border); background: var(--panel); color: var(--muted);
