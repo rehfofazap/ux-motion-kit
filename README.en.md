@@ -1,68 +1,269 @@
-# UI Momentos
+<div align="center">
 
-[Português](README.md) · English
+<img src="docs/icone.svg" width="96" alt="UX Motion Kit" />
 
-Animated UI components, ready to copy. A button you hold to confirm, a switch that spreads color, stars that throw sparks, that kind of thing.
+# UX Motion Kit
 
-Each one is a single HTML file. Open it and it works.
+Animated UI components, ready to copy or hand to your AI.<br>
+Switch, loader, swipe, rating and more, each one in a single HTML file. Comes with the **UI/UX Pro Max** skill.
 
-## See them
+<br>
 
-Download the repo and open `index.html` in your browser. Done.
+[![Stars](https://img.shields.io/github/stars/rehfofazap/ux-motion-kit?style=for-the-badge&color=FEE75C&label=STARS)](https://github.com/rehfofazap/ux-motion-kit/stargazers)
+&nbsp;
+[![Components](https://img.shields.io/badge/COMPONENTS-7-7c5cff?style=for-the-badge)](#-components)
+&nbsp;
+[![AI](https://img.shields.io/badge/AI_READY-PROMPTS-22d3ee?style=for-the-badge)](PROMPTS.md)
+&nbsp;
+[![License](https://img.shields.io/badge/LICENSE-MIT-a3acbd?style=for-the-badge)](LICENSE)
 
-If you want a server (then the "View code" button works too):
+<br>
 
-```bash
-npm start
-```
+### [🤖 AI prompts](PROMPTS.md) &nbsp;•&nbsp; [🎨 UI/UX Pro Max skill](#-uiux-pro-max-skill) &nbsp;•&nbsp; [🇧🇷 Português](README.md)
 
-and open http://127.0.0.1:5173
+<sub>Plain HTML, CSS and JS • No build • No dependencies • Keyboard and screen reader friendly</sub>
 
-## What's in it
+<br><br>
 
-- `interruptor-liquido`: switch where the color spreads
-- `segure-confirmar`: button that only confirms if you hold it
-- `grade-magnetica`: dots that run away from the mouse
-- `deslizar-confirmar`: drag to the end to confirm
-- `botao-copiar`: copies and shows a check
-- `avaliacao-estrelas`: 1 to 5 rating with sparks
-- `carregador-ondas`: loader you can tweak and copy as HTML
+<img src="docs/galeria.png" width="860" alt="UX Motion Kit gallery" />
 
-They all live in `demos/<name>/index.html`. Folder names are in Portuguese, the gallery shows them in English.
+</div>
 
-## Using it with AI
+<br>
 
-There's a ready prompt for each component in [PROMPTS.md](PROMPTS.md). Copy it, paste it into Claude, ChatGPT, Cursor or whatever you use, and the AI pulls the code from here and fits it into your project (React, Vue, plain HTML, doesn't matter).
+## 📌 What it is
 
-Example:
+A gallery of animated interface components. Each one lives in a single file, so you can open it, copy it into your project, or send the prompt to your AI and let it do that for you.
+
+- 📄 **One file per component**: `demos/<id>/index.html`, open it and it works
+- 🤖 **Ready AI prompt**: the AI reads the code from here and adapts it to your framework
+- 🎨 **UI/UX Pro Max skill included**: styles, palettes, fonts and UX rules for your AI
+- ♿ **Accessible**: keyboard, `aria` and `prefers-reduced-motion` in all of them
+- 🇺🇸 **EN and PT**: the gallery and the components switch language with one button
+
+<br>
+
+## 🧩 Components
+
+<details>
+<summary>&nbsp;<b>🎛️ Controls</b></summary>
+<br>
+
+| Component | What it does |
+|:--|:--|
+| [`liquid-switch`](demos/liquid-switch/index.html) | Switch where the color spreads like ink and the knob stretches |
+| [`hold-to-confirm`](demos/hold-to-confirm/index.html) | Button that only confirms if you hold it until the bar fills |
+
+</details>
+
+<details>
+<summary>&nbsp;<b>✨ Visual</b></summary>
+<br>
+
+| Component | What it does |
+|:--|:--|
+| [`magnetic-grid`](demos/magnetic-grid/index.html) | Dot grid that runs away and grows near the mouse |
+
+</details>
+
+<details>
+<summary>&nbsp;<b>👆 Gestures</b></summary>
+<br>
+
+| Component | What it does |
+|:--|:--|
+| [`swipe-to-confirm`](demos/swipe-to-confirm/index.html) | Drag to the end to confirm. Let go early and it springs back |
+
+</details>
+
+<details>
+<summary>&nbsp;<b>✅ Feedback</b></summary>
+<br>
+
+| Component | What it does |
+|:--|:--|
+| [`copy-button`](demos/copy-button/index.html) | Copies the text, the icon turns into a check and a tooltip pops up |
+
+</details>
+
+<details>
+<summary>&nbsp;<b>📝 Inputs</b></summary>
+<br>
+
+| Component | What it does |
+|:--|:--|
+| [`star-rating`](demos/star-rating/index.html) | 1 to 5 rating with hover preview and sparks when you pick |
+
+</details>
+
+<details>
+<summary>&nbsp;<b>⏳ Loaders</b></summary>
+<br>
+
+| Component | What it does |
+|:--|:--|
+| [`wave-loader`](demos/wave-loader/index.html) | Bars in a wave. Tweak count, speed and color and copy the HTML |
+
+</details>
+
+<br>
+
+## 🤖 Using it with AI
+
+Every component has a ready prompt in **[PROMPTS.md](PROMPTS.md)**. Copy it, paste it into Claude, ChatGPT, Cursor or Copilot, and the AI pulls the code from here and fits it into your project, whether it's React, Vue, Svelte or plain HTML.
 
 ```text
-I want to add the "Copy Button" component to my project.
+Add the "Copy Button" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/botao-copiar/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/copy-button/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
 
-You can also do it from the gallery: open a component and click **Copy prompt**.
+> [!TIP]
+> You can also do it from the gallery: open a component with **View details** and click **Copy prompt**.
 
-## Copy by hand
+<br>
 
-Open the component's `index.html` and copy three parts: the `<style>`, the markup inside `<body>` and the `<script>`. The comments in the code explain what each part does.
+## 🎨 UI/UX Pro Max skill
 
-## Add a component
+The [`skills/ui-ux-pro-max`](skills/ui-ux-pro-max) folder ships the **[UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** skill. With it, your AI checks a design knowledge base before building a screen:
 
-1. Copy `demos/_modelo` under a new name.
-2. Build your component in there.
-3. Add it to the list in `demos.js`.
-4. Run `npm test` to check nothing is missing and `npm run prompts` to update PROMPTS.md.
+- 🎨 **80 UI styles** and **194 palettes** matched to product types
+- 🔤 **74 font pairings** and **141 UX rules** (contrast, touch, animation, forms…)
+- 📊 **25 chart types** and tips for **23 stacks** (React, Next, Vue, Tailwind, Flutter…)
 
-## License
+<details>
+<summary>&nbsp;<b>Install in Claude Code</b></summary>
+<br>
 
-MIT. Use it however you like.
+Copy the folder into Claude's skills:
 
-The idea came from [ui-moments](https://github.com/guanmo-ai/ui-moments). The code here was written from scratch.
+```bash
+# this project only
+cp -r skills/ui-ux-pro-max .claude/skills/
+
+# or every project
+cp -r skills/ui-ux-pro-max ~/.claude/skills/
+```
+
+On Windows (PowerShell):
+
+```powershell
+Copy-Item -Recurse skills\ui-ux-pro-max "$HOME\.claude\skills\"
+```
+
+Needs **Python 3** (no extra packages). Then just ask for UI work as usual, like *"build a landing page for a barbershop"*, and Claude uses the skill on its own.
+
+</details>
+
+<details>
+<summary>&nbsp;<b>Install in Cursor, Windsurf, Copilot and others</b></summary>
+<br>
+
+The skill authors have an installer that puts it in the right place for each AI:
+
+```bash
+npx ui-ux-pro-max-cli init --ai cursor
+```
+
+Swap `cursor` for `windsurf`, `copilot`, `codex`, `gemini`, `kiro`... The full list is in [their repository](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
+
+</details>
+
+<sub>The skill is by <a href="https://github.com/nextlevelbuilder">Next Level Builder</a>, under the MIT license (<a href="skills/ui-ux-pro-max/LICENSE">LICENSE</a>). It's included unchanged.</sub>
+
+<br>
+
+## 🚀 Getting started
+
+1. Download the repo (**Code → Download ZIP**) or clone it with `git clone https://github.com/rehfofazap/ux-motion-kit`
+2. Open `index.html` in your browser
+3. Pick a component and click **View details**
+4. Copy the prompt for your AI, or copy the code by hand
+
+> [!NOTE]
+> When you open the file directly, only the **View code** button doesn't work. For that, run `npm start` and open http://127.0.0.1:5173
+
+<br>
+
+## 🔧 How it's built
+
+| Folder / file | What's in it |
+|:--|:--|
+| `demos/` | One component per folder, each in an `index.html` that works on its own |
+| `demos/_modelo/` | Starting point for a new component (*modelo* = template) |
+| `demos.js` | The component list, with explanations in PT and EN |
+| `prompt.js` | Builds each component's prompt |
+| `galeria.js` / `galeria.css` | The gallery page (*galeria* = gallery) |
+| `skills/ui-ux-pro-max/` | The design skill for AI |
+| `tools/` | Local server, check script and PROMPTS.md generator |
+
+<details>
+<summary>&nbsp;<b>Add a component</b></summary>
+<br>
+
+1. Copy `demos/_modelo` using the component's name (e.g. `demos/like-button`)
+2. Build the component in there. The template explains each part
+3. Add it to the list in `demos.js`
+4. Run:
+
+```bash
+npm test          # checks nothing is missing
+npm run prompts   # updates PROMPTS.md
+```
+
+</details>
+
+<br>
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does it work with React, Vue or Svelte?</b></summary>
+<br>
+Yes. The CSS stays the same, the HTML becomes the component and the JS goes into <code>useEffect</code> or <code>onMounted</code>. The fastest way is the prompt: the AI does that adaptation for you.
+</details>
+
+<details>
+<summary><b>Do I need to install anything?</b></summary>
+<br>
+Not for the components. Just open the file. Node is only for <code>npm start</code> and the maintenance commands, and Python only for the UI/UX Pro Max skill.
+</details>
+
+<details>
+<summary><b>Can I use it in a commercial project?</b></summary>
+<br>
+Yes. Everything here is MIT. Just keep the license notice if you copy whole files.
+</details>
+
+<details>
+<summary><b>Why is there Portuguese in the code?</b></summary>
+<br>
+Comments are in PT and EN. On-screen texts switch with <code>?lang=en</code>. The prompt already tells the AI to drop that part and use whatever language you want.
+</details>
+
+<br>
+
+## 🤝 Contributing
+
+Got a component idea or found a bug? Open an [issue](https://github.com/rehfofazap/ux-motion-kit/issues/new/choose).<br>
+Want to send a component? Fork it, create the folder from `_modelo` and open a PR. See [CONTRIBUTING](CONTRIBUTING.md).
+
+<br>
+
+---
+
+<div align="center">
+
+<sub>Made with 💜 by <a href="https://github.com/rehfofazap">@rehfofazap</a></sub>
+
+<sub>UI/UX Pro Max skill by <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">Next Level Builder</a> • Gallery idea inspired by <a href="https://github.com/guanmo-ai/ui-moments">ui-moments</a></sub>
+
+<sub>If it helped, leave a ⭐</sub>
+
+</div>

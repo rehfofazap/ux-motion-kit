@@ -1,261 +1,332 @@
-# Prompts pra IA · AI prompts
+<div align="center">
 
-Copie o prompt do componente que você quer e cole no seu assistente (Claude, ChatGPT, Cursor, Copilot…).
-A IA lê o código direto do GitHub e adapta pro seu projeto.
+# 🤖 Prompts
 
-Copy the prompt for the component you want and paste it into your assistant (Claude, ChatGPT, Cursor, Copilot…).
-The AI reads the code straight from GitHub and adapts it to your project.
+Copia o prompt do componente, cola na sua IA (Claude, ChatGPT, Cursor, Copilot…) e pronto.<br>
+Ela lê o código daqui e encaixa no seu projeto.
 
-> Se a sua IA não abre links, cole o arquivo `demos/<nome>/index.html` junto com o prompt.
-> If your AI can't open links, paste the `demos/<name>/index.html` file along with the prompt.
+<sub>Copy the prompt, paste it into your AI and you're done. It reads the code from here and fits it into your project.</sub>
 
-## Vários de uma vez · Several at once
+</div>
 
-```text
-Quero adicionar estes componentes no meu projeto: <NOMES>.
-O código de cada um está em https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/<nome>/index.html
-Leia os arquivos, adapte pro meu framework e meu jeito de fazer CSS, mantenha animação e acessibilidade,
-tire a troca de idioma (T() e ?lang=) e me diga quais arquivos criou ou mudou.
-```
+<br>
 
-Nomes / names: `interruptor-liquido`, `segure-confirmar`, `grade-magnetica`, `deslizar-confirmar`, `botao-copiar`, `avaliacao-estrelas`, `carregador-ondas`
+> [!TIP]
+> Sua IA não abre link? Cola o arquivo `demos/<id>/index.html` junto com o prompt.<br>
+> Your AI can't open links? Paste the `demos/<id>/index.html` file along with the prompt.
 
----
+<br>
 
-## Interruptor Líquido · Liquid Switch
-
-Um switch em que a cor se espalha como tinta e a bolinha estica no caminho.
-
-<details><summary>Português</summary>
+## 📦 Vários de uma vez · Several at once
 
 ```text
-Quero adicionar o componente "Interruptor Líquido" no meu projeto.
-
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/interruptor-liquido/index.html
-
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+Adiciona estes componentes no meu projeto: <IDS>.
+O código de cada um fica em https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/<id>/index.html
+Lê os arquivos, adapta pro meu framework e meu jeito de fazer CSS, mantém animação e acessibilidade,
+tira a troca de idioma (T() e ?lang=) e me fala quais arquivos criou ou mudou.
 ```
+
+IDs: `liquid-switch` · `hold-to-confirm` · `magnetic-grid` · `swipe-to-confirm` · `copy-button` · `star-rating` · `wave-loader`
+
+<br>
+
+## Liquid Switch
+
+Switch em que a cor se espalha como tinta e o knob estica no caminho.<br>
+<sub>A switch where the color spreads like ink and the knob stretches on the way.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
+
+```text
+Adiciona o componente "Liquid Switch" no meu projeto.
+
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/liquid-switch/index.html
+
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
+```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Liquid Switch" component to my project.
+Add the "Liquid Switch" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/interruptor-liquido/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/liquid-switch/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
 
-## Segure para Confirmar · Hold to Confirm
+<br>
 
-Para ações perigosas: só confirma se você segurar o botão até a barra encher.
+## Hold to Confirm
 
-<details><summary>Português</summary>
+Pra ação perigosa: só confirma se segurar o botão até a barra encher.<br>
+<sub>For dangerous actions: it only confirms if you hold the button until the bar fills.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 ```text
-Quero adicionar o componente "Segure para Confirmar" no meu projeto.
+Adiciona o componente "Hold to Confirm" no meu projeto.
 
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/segure-confirmar/index.html
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/hold-to-confirm/index.html
 
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
 ```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Hold to Confirm" component to my project.
+Add the "Hold to Confirm" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/segure-confirmar/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/hold-to-confirm/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
 
-## Grade Magnética · Magnetic Grid
+<br>
 
-Uma grade de pontos que foge e cresce perto do cursor, como um campo magnético.
+## Magnetic Grid
 
-<details><summary>Português</summary>
+Grid de pontos que foge e cresce perto do cursor.<br>
+<sub>A dot grid that runs away and grows near the cursor.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 ```text
-Quero adicionar o componente "Grade Magnética" no meu projeto.
+Adiciona o componente "Magnetic Grid" no meu projeto.
 
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/grade-magnetica/index.html
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/magnetic-grid/index.html
 
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
 ```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Magnetic Grid" component to my project.
+Add the "Magnetic Grid" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/grade-magnetica/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/magnetic-grid/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
 
-## Deslizar para Confirmar · Swipe to Confirm
+<br>
 
-Arraste a alça até o fim para confirmar. Se soltar antes, ela volta como uma mola.
+## Swipe to Confirm
 
-<details><summary>Português</summary>
+Arrasta o handle até o fim pra confirmar. Soltou antes, ele volta tipo mola.<br>
+<sub>Drag the handle to the end to confirm. Let go early and it springs back.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 ```text
-Quero adicionar o componente "Deslizar para Confirmar" no meu projeto.
+Adiciona o componente "Swipe to Confirm" no meu projeto.
 
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/deslizar-confirmar/index.html
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/swipe-to-confirm/index.html
 
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
 ```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Swipe to Confirm" component to my project.
+Add the "Swipe to Confirm" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/deslizar-confirmar/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/swipe-to-confirm/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
 
-## Botão Copiar · Copy Button
+<br>
 
-Copia o texto e mostra na hora que deu certo: o ícone vira um check e um aviso sobe.
+## Copy Button
 
-<details><summary>Português</summary>
+Copia o texto e mostra na hora que deu certo: o ícone vira check e sobe um tooltip.<br>
+<sub>Copies the text and shows it worked right away: the icon turns into a check and a tooltip pops up.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 ```text
-Quero adicionar o componente "Botão Copiar" no meu projeto.
+Adiciona o componente "Copy Button" no meu projeto.
 
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/botao-copiar/index.html
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/copy-button/index.html
 
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
 ```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Copy Button" component to my project.
+Add the "Copy Button" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/botao-copiar/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/copy-button/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
 
-## Avaliação com Estrelas · Star Rating
+<br>
 
-Notas de 1 a 5 com prévia ao passar o mouse e uma explosão de faíscas ao escolher.
+## Star Rating
 
-<details><summary>Português</summary>
+Nota de 1 a 5 com preview no hover e faísca quando escolhe.<br>
+<sub>1 to 5 rating with a hover preview and sparks when you pick.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 ```text
-Quero adicionar o componente "Avaliação com Estrelas" no meu projeto.
+Adiciona o componente "Star Rating" no meu projeto.
 
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/avaliacao-estrelas/index.html
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/star-rating/index.html
 
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
 ```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Star Rating" component to my project.
+Add the "Star Rating" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/avaliacao-estrelas/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/star-rating/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
 
-## Carregador de Ondas · Wave Loader
+<br>
 
-Barras que sobem em onda. Dá para ajustar quantidade, velocidade e cor, e copiar o HTML pronto.
+## Wave Loader
 
-<details><summary>Português</summary>
+Barras subindo em onda. Dá pra mudar quantidade, velocidade e cor e copiar o HTML pronto.<br>
+<sub>Bars rising in a wave. Change count, speed and color, then copy the ready HTML.</sub>
+
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 ```text
-Quero adicionar o componente "Carregador de Ondas" no meu projeto.
+Adiciona o componente "Wave Loader" no meu projeto.
 
-Código original: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/carregador-ondas/index.html
+Código: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/wave-loader/index.html
 
-1. Leia esse arquivo inteiro.
-2. Adapte pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma organização de pastas que eu já uso.
-3. Mantenha o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
-4. Tire a troca de idioma (a função T() e o ?lang=) e deixe os textos em português.
-5. Me diga quais arquivos você criou ou mudou.
+1. Lê o arquivo inteiro.
+2. Adapta pro meu projeto: mesmo framework, mesmo jeito de fazer CSS e mesma estrutura de pastas que eu já uso.
+3. Mantém o funcionamento, a animação e a acessibilidade (teclado, aria, prefers-reduced-motion).
+4. Tira a troca de idioma (a função T() e o ?lang=) e deixa os textos em português.
+5. Me fala quais arquivos você criou ou mudou.
 ```
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 ```text
-I want to add the "Wave Loader" component to my project.
+Add the "Wave Loader" component to my project.
 
-Original code: https://raw.githubusercontent.com/rehfofazap/ui-momentos/main/demos/carregador-ondas/index.html
+Code: https://raw.githubusercontent.com/rehfofazap/ux-motion-kit/main/demos/wave-loader/index.html
 
-1. Read that whole file.
-2. Adapt it to my project: same framework, same styling approach and same file layout I already use.
+1. Read the whole file.
+2. Adapt it to my project: same framework, same styling approach and same folder structure I already use.
 3. Keep the behavior, the animation and the accessibility (keyboard, aria, prefers-reduced-motion).
-4. Remove the language switching (the T() function and ?lang=) and keep the texts in English.
+4. Remove the language switch (the T() function and ?lang=) and keep the texts in English.
 5. Tell me which files you created or changed.
 ```
+
 </details>
+
+<br>

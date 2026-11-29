@@ -10,52 +10,69 @@ vm.runInNewContext(readFileSync(join(RAIZ, "demos.js"), "utf8"), ctx);
 vm.runInNewContext(readFileSync(join(RAIZ, "prompt.js"), "utf8"), ctx);
 const { DEMOS, promptIntegrar, RAW } = ctx.window;
 
-let md = `# Prompts pra IA · AI prompts
+let md = `<div align="center">
 
-Copie o prompt do componente que você quer e cole no seu assistente (Claude, ChatGPT, Cursor, Copilot…).
-A IA lê o código direto do GitHub e adapta pro seu projeto.
+# 🤖 Prompts
 
-Copy the prompt for the component you want and paste it into your assistant (Claude, ChatGPT, Cursor, Copilot…).
-The AI reads the code straight from GitHub and adapts it to your project.
+Copia o prompt do componente, cola na sua IA (Claude, ChatGPT, Cursor, Copilot…) e pronto.<br>
+Ela lê o código daqui e encaixa no seu projeto.
 
-> Se a sua IA não abre links, cole o arquivo \`demos/<nome>/index.html\` junto com o prompt.
-> If your AI can't open links, paste the \`demos/<name>/index.html\` file along with the prompt.
+<sub>Copy the prompt, paste it into your AI and you're done. It reads the code from here and fits it into your project.</sub>
 
-## Vários de uma vez · Several at once
+</div>
+
+<br>
+
+> [!TIP]
+> Sua IA não abre link? Cola o arquivo \`demos/<id>/index.html\` junto com o prompt.<br>
+> Your AI can't open links? Paste the \`demos/<id>/index.html\` file along with the prompt.
+
+<br>
+
+## 📦 Vários de uma vez · Several at once
 
 \`\`\`text
-Quero adicionar estes componentes no meu projeto: <NOMES>.
-O código de cada um está em ${RAW}<nome>/index.html
-Leia os arquivos, adapte pro meu framework e meu jeito de fazer CSS, mantenha animação e acessibilidade,
-tire a troca de idioma (T() e ?lang=) e me diga quais arquivos criou ou mudou.
+Adiciona estes componentes no meu projeto: <IDS>.
+O código de cada um fica em ${RAW}<id>/index.html
+Lê os arquivos, adapta pro meu framework e meu jeito de fazer CSS, mantém animação e acessibilidade,
+tira a troca de idioma (T() e ?lang=) e me fala quais arquivos criou ou mudou.
 \`\`\`
 
-Nomes / names: ${DEMOS.map((d) => "`" + d.id + "`").join(", ")}
+IDs: ${DEMOS.map((d) => "`" + d.id + "`").join(" · ")}
 
----
+<br>
 `;
 
 for (const d of DEMOS) {
   md += `
-## ${d.pt.titulo} · ${d.en.titulo}
+## ${d.titulo}
 
-${d.pt.resumo}
+${d.pt.resumo}<br>
+<sub>${d.en.resumo}</sub>
 
-<details><summary>Português</summary>
+<details>
+<summary>&nbsp;<b>🇧🇷 Português</b></summary>
+<br>
 
 \`\`\`text
 ${promptIntegrar(d, "pt")}
 \`\`\`
+
 </details>
 
-<details><summary>English</summary>
+<details>
+<summary>&nbsp;<b>🇺🇸 English</b></summary>
+<br>
 
 \`\`\`text
 ${promptIntegrar(d, "en")}
 \`\`\`
+
 </details>
+
+<br>
 `;
 }
 
 writeFileSync(join(RAIZ, "PROMPTS.md"), md);
-console.log(`PROMPTS.md: ${DEMOS.length} demos`);
+console.log(`PROMPTS.md: ${DEMOS.length} componentes`);

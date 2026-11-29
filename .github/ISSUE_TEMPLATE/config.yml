@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 falha de segurança
+    url: https://github.com/rehfofazap/ux-motion-kit/security/advisories/new
+    about: manda por aqui (privado), não abre issue pública
+  - name: 🎨 skill ui-ux-pro-max
+    url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues
+    about: problema na skill vai pro repositório deles

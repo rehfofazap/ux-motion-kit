@@ -1,0 +1,27 @@
+name: 🐞 algo deu errado
+description: componente quebrado, animação travando, prompt que não funcionou...
+labels: [bug]
+body:
+  - type: input
+    id: componente
+    attributes:
+      label: qual componente?
+      placeholder: "swipe-to-confirm"
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: o que aconteceu?
+      placeholder: no celular, quando arrasto até o fim ele volta em vez de confirmar...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: o que era pra acontecer?
+  - type: input
+    id: navegador
+    attributes:
+      label: navegador e sistema
+      placeholder: "chrome no android / safari no iphone / firefox no windows"

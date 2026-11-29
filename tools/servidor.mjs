@@ -25,4 +25,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404 · não encontrado / not found");
   }
-}).listen(PORTA, "127.0.0.1", () => console.log(`UI Momentos → http://127.0.0.1:${PORTA}`));
+}).listen(PORTA, "127.0.0.1", () => console.log(`UX Motion Kit →http://127.0.0.1:${PORTA}`));

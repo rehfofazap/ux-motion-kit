@@ -13,9 +13,9 @@
   // Textos da interface / UI strings
   const UI = {
     pt: {
-      subtitulo: "Galeria de micro-interações e movimento, explicada passo a passo.",
+      subtitulo: "Componentes de UI com animação, prontos pra copiar ou mandar pra IA.",
       buscar: "Buscar demos",
-      buscaPh: "Buscar… (ex.: canvas, arrastar)",
+      buscaPh: "Buscar… (ex.: canvas, drag, loader)",
       todos: "Todos",
       contagem: (n) => `${n} ${n === 1 ? "demo" : "demos"}`,
       nada: "Nada encontrado. Tente outra palavra.",
@@ -29,10 +29,10 @@
       esconderCodigo: "Esconder código",
       semFetch: "Para ver o código aqui, rode um servidor local (veja o README). Ou abra o arquivo direto na pasta demos/.",
       niveis: ["", "Simples", "Médio", "Avançado"],
-      rodape: 'Código sob licença MIT. Inspirado no <a href="https://github.com/guanmo-ai/ui-moments" target="_blank" rel="noopener">ui-moments</a> (MIT), com demos próprios.',
+      rodape: 'Feito por <a href="https://github.com/rehfofazap" target="_blank" rel="noopener">@rehfofazap</a> · MIT · <a href="https://github.com/rehfofazap/ux-motion-kit" target="_blank" rel="noopener">GitHub</a>',
     },
     en: {
-      subtitulo: "A gallery of micro-interactions and motion, explained step by step.",
+      subtitulo: "Animated UI components, ready to copy or hand to your AI.",
       buscar: "Search demos",
       buscaPh: "Search… (e.g. canvas, drag)",
       todos: "All",
@@ -48,7 +48,7 @@
       esconderCodigo: "Hide code",
       semFetch: "To see the code here, run a local server (see the README). Or open the file directly in the demos/ folder.",
       niveis: ["", "Easy", "Medium", "Advanced"],
-      rodape: 'Code under the MIT license. Inspired by <a href="https://github.com/guanmo-ai/ui-moments" target="_blank" rel="noopener">ui-moments</a> (MIT), with original demos.',
+      rodape: 'Made by <a href="https://github.com/rehfofazap" target="_blank" rel="noopener">@rehfofazap</a> · MIT · <a href="https://github.com/rehfofazap/ux-motion-kit" target="_blank" rel="noopener">GitHub</a>',
     },
   };
 
@@ -76,7 +76,7 @@
   function desenharFiltros() {
     const caixa = $("#filtros");
     caixa.innerHTML = "";
-    const cats = [["todos", t("todos")], ...Object.entries(CATEGORIAS).map(([k, v]) => [k, v[estado.lang]])];
+    const cats = [["todos", t("todos")], ...CATEGORIAS.map((c) => [c, c])];
     for (const [k, nome] of cats) {
       const b = document.createElement("button");
       b.type = "button";
@@ -95,7 +95,7 @@
       if (estado.cat !== "todos" && d.categoria !== estado.cat) return false;
       if (!q) return true;
       const txt = d[estado.lang];
-      return normal([txt.titulo, txt.resumo, ...d.tags].join(" ")).includes(q);
+      return normal([d.titulo, txt.resumo, ...d.tags].join(" ")).includes(q);
     });
   }
 
@@ -109,10 +109,10 @@
       const li = document.createElement("li");
       li.className = "card";
       li.innerHTML = `
-        <iframe loading="lazy" tabindex="-1" title="${txt.titulo}" src="${urlDemo(d)}"></iframe>
+        <iframe loading="lazy" tabindex="-1" title="${d.titulo}" src="${urlDemo(d)}"></iframe>
         <div class="card-txt">
-          <p class="cat">${CATEGORIAS[d.categoria][estado.lang]}</p>
-          <h2>${txt.titulo}</h2>
+          <p class="cat">${d.categoria}</p>
+          <h2>${d.titulo}</h2>
           <p>${txt.resumo}</p>
           <div class="linha">
             <span class="nivel">${"●".repeat(d.nivel)}${"○".repeat(3 - d.nivel)} ${t("niveis")[d.nivel]}</span>
@@ -129,9 +129,9 @@
     atual = d;
     const txt = d[estado.lang];
     $("#d-frame").src = urlDemo(d);
-    $("#d-frame").title = txt.titulo;
-    $("#d-cat").textContent = CATEGORIAS[d.categoria][estado.lang];
-    $("#d-titulo").textContent = txt.titulo;
+    $("#d-frame").title = d.titulo;
+    $("#d-cat").textContent = d.categoria;
+    $("#d-titulo").textContent = d.titulo;
     $("#d-resumo").textContent = txt.resumo;
     $("#d-como").innerHTML = txt.como.map((p) => `<li>${p}</li>`).join("");
     $("#d-tags").innerHTML = d.tags.map((x) => `<span>${x}</span>`).join("");

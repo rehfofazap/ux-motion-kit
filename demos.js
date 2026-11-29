@@ -1,215 +1,196 @@
 /*
- * demos.js — O CATÁLOGO da galeria / The gallery CATALOG
+ * demos.js: a lista de componentes da galeria / the gallery's component list
  *
- * PT: Cada objeto abaixo é um card da galeria. Para adicionar um demo novo:
- *     1) copie a pasta demos/_modelo para demos/<seu-id>
- *     2) adicione um objeto aqui com o mesmo "id"
- *     Os textos ficam em "pt" e "en"; a galeria escolhe pelo idioma ativo.
+ * Pra adicionar um / to add one:
+ *   1. copie demos/_modelo pra demos/<id>   (copy demos/_modelo to demos/<id>)
+ *   2. coloque ele aqui com o mesmo id      (add it here with the same id)
  *
- * EN: Each object below is one gallery card. To add a new demo:
- *     1) copy demos/_modelo to demos/<your-id>
- *     2) add an object here with the same "id"
- *     Texts live in "pt" and "en"; the gallery picks the active language.
+ * Campos / fields:
+ *   id         nome da pasta em demos/ / folder name in demos/
+ *   titulo     nome do componente (em inglês, como todo mundo chama) / component name
+ *   categoria  uma das CATEGORIAS / one of CATEGORIAS
+ *   tags       técnicas usadas / techniques used
+ *   nivel      1 fácil · 2 médio · 3 difícil / 1 easy · 2 medium · 3 hard
+ *   pt / en    { resumo, como: [passos] }
  *
- * Campos / Fields:
- *   id         pasta em demos/ / folder inside demos/
- *   categoria  uma das chaves de CATEGORIAS / one of the CATEGORIAS keys
- *   tags       conceitos usados (não traduzidos) / techniques used (not translated)
- *   nivel      1 = simples, 2 = médio, 3 = avançado / 1 = easy, 2 = medium, 3 = advanced
- *   pt / en    { titulo, resumo, como: [passos] }
- *
- * O prompt pra IA é gerado sozinho (prompt.js). / The AI prompt is generated automatically (prompt.js).
+ * O prompt pra IA é montado sozinho no prompt.js. / The AI prompt is built in prompt.js.
  */
 
-window.CATEGORIAS = {
-  controles:    { pt: "Controles",        en: "Controls" },
-  visual:       { pt: "Visual",           en: "Visual" },
-  gestos:       { pt: "Gestos e física",  en: "Gestures & physics" },
-  feedback:     { pt: "Feedback de ação", en: "Action feedback" },
-  formularios:  { pt: "Formulários",      en: "Form inputs" },
-  carregadores: { pt: "Carregadores",     en: "Loaders" },
-};
+window.CATEGORIAS = ["Controls", "Visual", "Gestures", "Feedback", "Inputs", "Loaders"];
 
 window.DEMOS = [
   {
-    id: "interruptor-liquido",
-    categoria: "controles",
+    id: "liquid-switch",
+    titulo: "Liquid Switch",
+    categoria: "Controls",
     tags: ["clip-path", "keyframes", "role=switch"],
     nivel: 1,
     pt: {
-      titulo: "Interruptor Líquido",
-      resumo: "Um switch em que a cor se espalha como tinta e a bolinha estica no caminho.",
+      resumo: "Switch em que a cor se espalha como tinta e o knob estica no caminho.",
       como: [
-        "O botão usa role=\"switch\" e aria-checked, então leitores de tela entendem que é um liga/desliga.",
-        "A cor de fundo é um ::before com clip-path: circle(). Ligado, o círculo cresce de 0 até cobrir tudo.",
-        "A bolinha anda com transform e, ao mesmo tempo, roda uma animação que alarga e volta (efeito de 'esticar').",
-        "Com prefers-reduced-motion, tudo vira troca instantânea.",
+        "É um button com role=\"switch\" e aria-checked, então o leitor de tela entende que é liga/desliga.",
+        "A cor de fundo é um ::before com clip-path: circle(). Ligou, o círculo cresce até cobrir tudo.",
+        "O knob anda com transform e roda um keyframe que alarga e volta. É daí que vem o efeito de esticar.",
+        "Com prefers-reduced-motion ligado, troca na hora, sem animação.",
       ],
     },
     en: {
-      titulo: "Liquid Switch",
-      resumo: "A switch where the color spreads like ink and the knob stretches along the way.",
+      resumo: "A switch where the color spreads like ink and the knob stretches on the way.",
       como: [
-        "The button uses role=\"switch\" and aria-checked, so screen readers announce it as an on/off control.",
-        "The background color is a ::before with clip-path: circle(). When on, the circle grows from 0 to cover everything.",
-        "The knob moves with transform while a keyframe animation widens and shrinks it (the 'stretch').",
-        "With prefers-reduced-motion everything becomes an instant swap.",
+        "It's a button with role=\"switch\" and aria-checked, so screen readers know it's on/off.",
+        "The background is a ::before with clip-path: circle(). When on, the circle grows to cover everything.",
+        "The knob moves with transform and runs a keyframe that widens it and back. That's the stretch.",
+        "With prefers-reduced-motion it just swaps, no animation.",
       ],
     },
   },
   {
-    id: "segure-confirmar",
-    categoria: "controles",
-    tags: ["pointer events", "requestAnimationFrame", "teclado"],
+    id: "hold-to-confirm",
+    titulo: "Hold to Confirm",
+    categoria: "Controls",
+    tags: ["pointer events", "requestAnimationFrame", "keyboard"],
     nivel: 2,
     pt: {
-      titulo: "Segure para Confirmar",
-      resumo: "Para ações perigosas: só confirma se você segurar o botão até a barra encher.",
+      resumo: "Pra ação perigosa: só confirma se segurar o botão até a barra encher.",
       como: [
-        "pointerdown começa a encher e pointerup/pointerleave cancela. Funciona com mouse, toque e caneta.",
-        "O progresso é calculado com requestAnimationFrame pelo tempo real, então não depende do FPS.",
-        "Soltar antes do fim faz a barra voltar suavemente, sem pular.",
-        "No teclado, segurar Espaço ou Enter faz o mesmo. Ao completar, o texto muda e o aria-live avisa.",
+        "pointerdown começa a encher, pointerup cancela. Funciona com mouse, toque e caneta.",
+        "O progresso é contado pelo tempo real dentro do requestAnimationFrame, então não muda com o FPS.",
+        "Soltou antes? A barra volta suave em vez de pular.",
+        "No teclado é só segurar Espaço ou Enter. Quando completa, o aria-live avisa.",
       ],
     },
     en: {
-      titulo: "Hold to Confirm",
       resumo: "For dangerous actions: it only confirms if you hold the button until the bar fills.",
       como: [
-        "pointerdown starts filling and pointerup/pointerleave cancels. Works with mouse, touch and pen.",
-        "Progress is computed with requestAnimationFrame from real elapsed time, so it does not depend on FPS.",
-        "Releasing early makes the bar drain back smoothly instead of jumping.",
-        "Holding Space or Enter does the same on the keyboard. On completion the label changes and aria-live announces it.",
+        "pointerdown starts filling, pointerup cancels. Works with mouse, touch and pen.",
+        "Progress is counted from real time inside requestAnimationFrame, so FPS doesn't change it.",
+        "Let go early and the bar drains back smoothly instead of jumping.",
+        "On the keyboard just hold Space or Enter. When it completes, aria-live announces it.",
       ],
     },
   },
   {
-    id: "grade-magnetica",
-    categoria: "visual",
-    tags: ["canvas", "devicePixelRatio", "interpolação"],
+    id: "magnetic-grid",
+    titulo: "Magnetic Grid",
+    categoria: "Visual",
+    tags: ["canvas", "lerp", "devicePixelRatio"],
     nivel: 2,
     pt: {
-      titulo: "Grade Magnética",
-      resumo: "Uma grade de pontos que foge e cresce perto do cursor, como um campo magnético.",
+      resumo: "Grid de pontos que foge e cresce perto do cursor.",
       como: [
-        "Tudo é desenhado num <canvas>, mais leve que centenas de divs.",
-        "Cada ponto tem uma posição de repouso. Perto do cursor ele é empurrado na direção oposta, com força maior quanto mais perto.",
-        "A posição atual persegue a posição-alvo com interpolação (x += (alvo - x) * 0.15), o que dá o movimento macio.",
-        "O canvas usa devicePixelRatio para ficar nítido em telas de alta densidade.",
+        "Tudo é desenhado num <canvas>, bem mais leve que centenas de divs.",
+        "Cada ponto tem uma posição de descanso. Perto do cursor ele é empurrado pro lado contrário, mais forte quanto mais perto.",
+        "A posição vai atrás do alvo com lerp (x += (alvo - x) * 0.15), o que deixa o movimento macio.",
+        "O canvas usa o devicePixelRatio pra ficar nítido em tela de alta resolução.",
       ],
     },
     en: {
-      titulo: "Magnetic Grid",
-      resumo: "A grid of dots that flees and grows near the cursor, like a magnetic field.",
+      resumo: "A dot grid that runs away and grows near the cursor.",
       como: [
-        "Everything is drawn on a <canvas>, lighter than hundreds of divs.",
-        "Each dot has a rest position. Near the cursor it is pushed the opposite way, harder the closer it is.",
-        "The current position chases the target with interpolation (x += (target - x) * 0.15), which makes the motion smooth.",
-        "The canvas uses devicePixelRatio to stay sharp on high-density screens.",
+        "Everything is drawn on a <canvas>, much lighter than hundreds of divs.",
+        "Each dot has a rest position. Near the cursor it's pushed the other way, harder the closer it is.",
+        "The position chases the target with lerp (x += (target - x) * 0.15), which makes the motion smooth.",
+        "The canvas uses devicePixelRatio to stay sharp on high-res screens.",
       ],
     },
   },
   {
-    id: "deslizar-confirmar",
-    categoria: "gestos",
-    tags: ["setPointerCapture", "arrastar", "mola"],
+    id: "swipe-to-confirm",
+    titulo: "Swipe to Confirm",
+    categoria: "Gestures",
+    tags: ["setPointerCapture", "drag", "spring"],
     nivel: 2,
     pt: {
-      titulo: "Deslizar para Confirmar",
-      resumo: "Arraste a alça até o fim para confirmar. Se soltar antes, ela volta como uma mola.",
+      resumo: "Arrasta o handle até o fim pra confirmar. Soltou antes, ele volta tipo mola.",
       como: [
-        "setPointerCapture garante que o arraste continua mesmo se o dedo sair da trilha.",
-        "A posição da alça é limitada entre 0 e o fim da trilha, e o texto vai sumindo conforme você arrasta.",
-        "Passou de 90%? Confirma. Senão, uma transição com cubic-bezier de 'overshoot' leva de volta (efeito mola).",
-        "Alternativa de teclado: focar e apertar Enter confirma, porque nem todo mundo consegue arrastar.",
+        "setPointerCapture faz o drag continuar mesmo se o dedo sair da barra.",
+        "O handle fica preso entre o começo e o fim do track, e o texto some conforme você arrasta.",
+        "Passou de 90%? Confirma. Se não, volta com um cubic-bezier que passa do ponto, dando o efeito de mola.",
+        "Pelo teclado, Enter confirma, porque nem todo mundo consegue arrastar.",
       ],
     },
     en: {
-      titulo: "Swipe to Confirm",
       resumo: "Drag the handle to the end to confirm. Let go early and it springs back.",
       como: [
-        "setPointerCapture keeps the drag going even if the finger leaves the track.",
-        "The handle position is clamped between 0 and the end of the track, and the label fades as you drag.",
-        "Past 90%? Confirm. Otherwise an 'overshoot' cubic-bezier transition brings it back (spring feel).",
-        "Keyboard fallback: focus it and press Enter to confirm, because not everyone can drag.",
+        "setPointerCapture keeps the drag going even if the finger leaves the bar.",
+        "The handle is clamped between the start and end of the track, and the label fades as you drag.",
+        "Past 90%? Confirm. Otherwise it goes back with an overshooting cubic-bezier, which gives the spring.",
+        "From the keyboard, Enter confirms, because not everyone can drag.",
       ],
     },
   },
   {
-    id: "botao-copiar",
-    categoria: "feedback",
+    id: "copy-button",
+    titulo: "Copy Button",
+    categoria: "Feedback",
     tags: ["Clipboard API", "SVG", "aria-live"],
     nivel: 1,
     pt: {
-      titulo: "Botão Copiar",
-      resumo: "Copia o texto e mostra na hora que deu certo: o ícone vira um check e um aviso sobe.",
+      resumo: "Copia o texto e mostra na hora que deu certo: o ícone vira check e sobe um tooltip.",
       como: [
-        "navigator.clipboard.writeText copia. Se não estiver disponível (http sem segurança), cai num plano B com textarea.",
-        "Os dois ícones (copiar e check) ficam empilhados, e a classe .ok troca qual aparece, com escala e opacidade.",
-        "O aviso 'Copiado!' sobe e some com uma transição curta.",
-        "Um aria-live='polite' fala o resultado para quem usa leitor de tela. Depois de 1,6 s tudo volta ao normal.",
+        "navigator.clipboard.writeText copia. Se não der (site sem https), usa um textarea escondido.",
+        "Os dois ícones ficam no mesmo lugar e a classe .ok troca qual aparece, com scale e opacity.",
+        "O tooltip \"Copiado!\" sobe e some, e o risco do check é desenhado com stroke-dashoffset.",
+        "Um aria-live avisa quem usa leitor de tela. Depois de 1,6 s volta ao normal.",
       ],
     },
     en: {
-      titulo: "Copy Button",
-      resumo: "Copies the text and shows it worked right away: the icon turns into a check and a tooltip rises.",
+      resumo: "Copies the text and shows it worked right away: the icon turns into a check and a tooltip pops up.",
       como: [
-        "navigator.clipboard.writeText does the copy. If it is unavailable (insecure http), it falls back to a textarea.",
-        "Both icons (copy and check) are stacked, and the .ok class swaps which one shows, with scale and opacity.",
-        "The 'Copied!' tooltip rises and fades with a short transition.",
-        "An aria-live='polite' region tells screen-reader users the result. After 1.6 s everything resets.",
+        "navigator.clipboard.writeText does the copy. If it can't (no https), it falls back to a hidden textarea.",
+        "Both icons sit in the same spot and the .ok class swaps which one shows, with scale and opacity.",
+        "The \"Copied!\" tooltip rises and fades, and the check stroke is drawn with stroke-dashoffset.",
+        "An aria-live region tells screen reader users. After 1.6 s it resets.",
       ],
     },
   },
   {
-    id: "avaliacao-estrelas",
-    categoria: "formularios",
-    tags: ["radio", "fieldset", "partículas"],
+    id: "star-rating",
+    titulo: "Star Rating",
+    categoria: "Inputs",
+    tags: ["radio", "fieldset", "particles"],
     nivel: 2,
     pt: {
-      titulo: "Avaliação com Estrelas",
-      resumo: "Notas de 1 a 5 com prévia ao passar o mouse e uma explosão de faíscas ao escolher.",
+      resumo: "Nota de 1 a 5 com preview no hover e faísca quando escolhe.",
       como: [
-        "Por baixo são inputs type=radio de verdade, então funciona em formulários e com setas do teclado sem JS extra.",
-        "Passar o mouse acende as estrelas até aquela posição (classe .previa). Sair volta para a nota escolhida.",
-        "Ao escolher, a estrela dá um 'pulo' e cria 8 faíscas (spans) que voam em círculo e se apagam sozinhas.",
-        "O texto ao lado diz a nota em palavras (Ruim … Incrível).",
+        "Por baixo são input type=radio de verdade, então funciona em form e com as setas do teclado sem JS a mais.",
+        "No hover acendem as estrelas até ali. Tirou o mouse, volta pra nota escolhida.",
+        "Ao escolher, a estrela pula e solta 8 faíscas que voam em círculo e se apagam sozinhas.",
+        "Do lado aparece a nota em palavra (Ruim … Incrível).",
       ],
     },
     en: {
-      titulo: "Star Rating",
-      resumo: "Ratings from 1 to 5 with a hover preview and a burst of sparks when you pick.",
+      resumo: "1 to 5 rating with a hover preview and sparks when you pick.",
       como: [
-        "Underneath are real type=radio inputs, so it works in forms and with arrow keys without extra JS.",
-        "Hovering lights the stars up to that position (.previa class). Leaving restores the chosen rating.",
-        "On pick, the star 'jumps' and spawns 8 sparks (spans) that fly in a circle and remove themselves.",
-        "The label next to it says the rating in words (Bad … Amazing).",
+        "Underneath are real input type=radio, so it works in forms and with arrow keys with no extra JS.",
+        "On hover the stars light up to that point. Move away and it goes back to the chosen rating.",
+        "When you pick, the star jumps and throws 8 sparks in a circle that remove themselves.",
+        "The rating shows up as a word next to it (Bad … Amazing).",
       ],
     },
   },
   {
-    id: "carregador-ondas",
-    categoria: "carregadores",
-    tags: ["CSS custom properties", "animation-delay", "exportar"],
+    id: "wave-loader",
+    titulo: "Wave Loader",
+    categoria: "Loaders",
+    tags: ["CSS variables", "animation-delay", "export"],
     nivel: 1,
     pt: {
-      titulo: "Carregador de Ondas",
-      resumo: "Barras que sobem em onda. Dá para ajustar quantidade, velocidade e cor, e copiar o HTML pronto.",
+      resumo: "Barras subindo em onda. Dá pra mudar quantidade, velocidade e cor e copiar o HTML pronto.",
       como: [
-        "Cada barra usa a mesma animação, mas com animation-delay diferente (índice × atraso). É isso que cria a onda.",
-        "Quantidade, velocidade e cor são variáveis CSS (--n, --vel, --cor), então os controles só mudam as variáveis.",
-        "O botão 'Copiar HTML' monta um trecho independente com o CSS já com seus valores.",
-        "role='status' e um texto escondido dizem 'Carregando' para leitores de tela.",
+        "Toda barra usa o mesmo keyframe, só que com animation-delay diferente. É isso que forma a onda.",
+        "Quantidade, velocidade e cor são variáveis CSS (--vel, --cor), então os controles só mexem nelas.",
+        "O botão \"Copiar HTML\" gera um trecho que funciona sozinho, já com os seus valores.",
+        "role=\"status\" com um texto escondido avisa \"Carregando\" pro leitor de tela.",
       ],
     },
     en: {
-      titulo: "Wave Loader",
-      resumo: "Bars rising in a wave. Tune count, speed and color, then copy ready-made HTML.",
+      resumo: "Bars rising in a wave. Change count, speed and color, then copy the ready HTML.",
       como: [
-        "Every bar runs the same animation with a different animation-delay (index × step). That is what makes the wave.",
-        "Count, speed and color are CSS variables (--n, --vel, --cor), so the controls only change variables.",
-        "The 'Copy HTML' button builds a standalone snippet with the CSS already set to your values.",
-        "role='status' plus visually hidden text says 'Loading' to screen readers.",
+        "Every bar uses the same keyframe with a different animation-delay. That's what makes the wave.",
+        "Count, speed and color are CSS variables (--vel, --cor), so the controls only touch those.",
+        "The \"Copy HTML\" button builds a standalone snippet with your values already in.",
+        "role=\"status\" with hidden text says \"Loading\" to screen readers.",
       ],
     },
   },

@@ -1,0 +1,15 @@
+name: 💡 ideia de componente
+description: um componente novo, uma animação, uma melhoria...
+labels: [ideia]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: qual a ideia?
+      description: se tiver um exemplo (link, gif, print), coloca aqui
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: onde você usaria?

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Switch · UX Motion Kit</title>
+<style>
+  /* Base do palco (igual em todos os demos) / Stage base (same in every demo) */
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; gap: 18px; background: #0a0c10; color: #e8ecf3;
+         font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* PT: o botão inteiro. --cor é a cor ligada. / EN: the whole button. --cor is the "on" color. */
+  .sw {
+    --cor: #7c5cff;
+    position: relative; width: 92px; height: 50px; padding: 0;
+    border: 0; border-radius: 999px; background: #262c38; cursor: pointer;
+    overflow: hidden; isolation: isolate;
+  }
+  .sw:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+
+  /* PT: a "tinta". Começa como círculo de raio 0 no lugar da bolinha.
+     EN: the "ink". Starts as a 0-radius circle where the knob is. */
+  .sw::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cor);
+    clip-path: circle(0 at 25px 50%);
+    transition: clip-path .5s cubic-bezier(.6, 0, .2, 1);
+  }
+  .sw[aria-checked="true"]::before { clip-path: circle(120% at 25px 50%); }
+
+  /* PT: a bolinha anda com transform (barato para a GPU).
+     EN: the knob moves with transform (cheap for the GPU). */
+  .bola {
+    position: absolute; top: 7px; left: 7px; width: 36px; height: 36px; border-radius: 999px;
+    background: #fff; box-shadow: 0 2px 8px #0006;
+    transition: transform .45s cubic-bezier(.6, 0, .2, 1);
+  }
+  .sw[aria-checked="true"] .bola { transform: translateX(42px); }
+
+  /* PT: o "esticar": alarga no meio do caminho e volta.
+     EN: the "stretch": widens mid-way and comes back. */
+  .sw.mexendo .bola { animation: esticar .45s cubic-bezier(.6, 0, .2, 1); }
+  @keyframes esticar { 50% { width: 50px; } }
+  .sw.mexendo[aria-checked="true"] .bola { animation-name: esticar-dir; }
+  /* indo para a direita, cresce para a esquerda para não passar do fim
+     moving right, it grows to the left so it does not overshoot the end */
+  @keyframes esticar-dir { 50% { width: 50px; margin-left: -14px; } }
+
+  .rotulo { color: #9aa3b5; min-height: 1.5em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sw::before, .bola { transition: none; }
+    .sw.mexendo .bola { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <button class="sw" role="switch" aria-checked="false" aria-labelledby="rot">
+    <span class="bola" aria-hidden="true"></span>
+  </button>
+  <span class="rotulo" id="rot"></span>
+
+<script>
+  // PT: ?lang=en vem da galeria. / EN: ?lang=en comes from the gallery.
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+
+  const sw = document.querySelector(".sw");
+  const rot = document.querySelector("#rot");
+  const atualizar = () => {
+    rot.textContent = sw.getAttribute("aria-checked") === "true"
+      ? T("Modo escuro: ligado", "Dark mode: on")
+      : T("Modo escuro: desligado", "Dark mode: off");
+  };
+
+  sw.addEventListener("click", () => {
+    const ligado = sw.getAttribute("aria-checked") === "true";
+    sw.setAttribute("aria-checked", String(!ligado));
+    // PT: tira e põe a classe para a animação rodar de novo a cada clique.
+    // EN: remove and re-add the class so the animation restarts every click.
+    sw.classList.remove("mexendo");
+    void sw.offsetWidth; // força o navegador a recalcular / forces a reflow
+    sw.classList.add("mexendo");
+    atualizar();
+  });
+  sw.addEventListener("animationend", () => sw.classList.remove("mexendo"));
+  atualizar();
+</script>
+</body>
+</html>

@@ -29,12 +29,7 @@ body {
 .marca { display: flex; align-items: center; gap: 14px; }
 .marca h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
 .marca p { margin: 2px 0 0; color: var(--suave); }
-.logo {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: conic-gradient(from 210deg, var(--acento), var(--acento2), var(--acento));
-  animation: girar 8s linear infinite;
-}
-@keyframes girar { to { filter: hue-rotate(360deg); } }
+.logo { width: 40px; height: 40px; display: block; }
 
 .idioma { display: flex; border: 1px solid var(--borda); border-radius: 999px; padding: 3px; }
 .idioma button {
