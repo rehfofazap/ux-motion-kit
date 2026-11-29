@@ -142,10 +142,11 @@
     if (!dlg.open) dlg.showModal();
   }
 
-  // Copiar prompt: texto para pedir esse componente a uma IA / text to ask an AI for this component
+  // Copiar prompt: manda a IA ler o código no GitHub e integrar no projeto (prompt.js)
+  // Copy prompt: tells the AI to read the code on GitHub and integrate it (prompt.js)
   $("#d-prompt").onclick = async (e) => {
     const b = e.currentTarget;
-    const txt = atual[estado.lang].prompt;
+    const txt = promptIntegrar(atual, estado.lang);
     try { await navigator.clipboard.writeText(txt); } catch {
       const ta = Object.assign(document.createElement("textarea"), { value: txt });
       document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();

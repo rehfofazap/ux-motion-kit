@@ -8,6 +8,7 @@
   "engines": { "node": ">=20.11" },
   "scripts": {
     "start": "node tools/servidor.mjs",
-    "test": "node tools/conferir.mjs"
+    "test": "node tools/conferir.mjs",
+    "prompts": "node tools/gerar-prompts.mjs"
   }
 }

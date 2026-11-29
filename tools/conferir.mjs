@@ -19,7 +19,7 @@ for (const d of DEMOS) {
   if (!existsSync(join(RAIZ, "demos", d.id, "index.html"))) erros.push(`${d.id}: falta / missing demos/${d.id}/index.html`);
   if (![1, 2, 3].includes(d.nivel)) erros.push(`${d.id}: nivel deve ser 1, 2 ou 3 / nivel must be 1, 2 or 3`);
   for (const l of ["pt", "en"])
-    for (const campo of ["titulo", "resumo", "como", "prompt"])
+    for (const campo of ["titulo", "resumo", "como"])
       if (!d[l]?.[campo]?.length) erros.push(`${d.id}: falta / missing ${l}.${campo}`);
 }
 // pastas sem cadastro / folders not registered

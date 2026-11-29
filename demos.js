@@ -16,7 +16,9 @@
  *   categoria  uma das chaves de CATEGORIAS / one of the CATEGORIAS keys
  *   tags       conceitos usados (não traduzidos) / techniques used (not translated)
  *   nivel      1 = simples, 2 = médio, 3 = avançado / 1 = easy, 2 = medium, 3 = advanced
- *   pt / en    { titulo, resumo, como: [passos], prompt }
+ *   pt / en    { titulo, resumo, como: [passos] }
+ *
+ * O prompt pra IA é gerado sozinho (prompt.js). / The AI prompt is generated automatically (prompt.js).
  */
 
 window.CATEGORIAS = {
@@ -43,7 +45,6 @@ window.DEMOS = [
         "A bolinha anda com transform e, ao mesmo tempo, roda uma animação que alarga e volta (efeito de 'esticar').",
         "Com prefers-reduced-motion, tudo vira troca instantânea.",
       ],
-      prompt: "Crie um interruptor (switch) acessível em HTML/CSS/JS puro: role=switch com aria-checked; ao ligar, a cor de fundo se espalha a partir da bolinha usando clip-path circle(); a bolinha se move com transform e estica no meio do caminho com @keyframes; respeite prefers-reduced-motion.",
     },
     en: {
       titulo: "Liquid Switch",
@@ -54,7 +55,6 @@ window.DEMOS = [
         "The knob moves with transform while a keyframe animation widens and shrinks it (the 'stretch').",
         "With prefers-reduced-motion everything becomes an instant swap.",
       ],
-      prompt: "Build an accessible toggle switch in plain HTML/CSS/JS: role=switch with aria-checked; when turned on, the background color spreads from the knob using clip-path circle(); the knob moves with transform and stretches mid-way with @keyframes; respect prefers-reduced-motion.",
     },
   },
   {
@@ -71,7 +71,6 @@ window.DEMOS = [
         "Soltar antes do fim faz a barra voltar suavemente, sem pular.",
         "No teclado, segurar Espaço ou Enter faz o mesmo. Ao completar, o texto muda e o aria-live avisa.",
       ],
-      prompt: "Crie um botão 'segure para confirmar' em HTML/CSS/JS puro: ao pressionar (pointer events ou Espaço/Enter segurado) uma barra enche em 1,2 s medidos com requestAnimationFrame; soltar antes volta a barra suavemente; ao completar mostra estado de sucesso e anuncia via aria-live.",
     },
     en: {
       titulo: "Hold to Confirm",
@@ -82,7 +81,6 @@ window.DEMOS = [
         "Releasing early makes the bar drain back smoothly instead of jumping.",
         "Holding Space or Enter does the same on the keyboard. On completion the label changes and aria-live announces it.",
       ],
-      prompt: "Build a 'hold to confirm' button in plain HTML/CSS/JS: pressing (pointer events or held Space/Enter) fills a bar over 1.2 s measured with requestAnimationFrame; releasing early drains it smoothly; on completion show a success state and announce it via aria-live.",
     },
   },
   {
@@ -99,7 +97,6 @@ window.DEMOS = [
         "A posição atual persegue a posição-alvo com interpolação (x += (alvo - x) * 0.15), o que dá o movimento macio.",
         "O canvas usa devicePixelRatio para ficar nítido em telas de alta densidade.",
       ],
-      prompt: "Crie uma grade de pontos em <canvas> que reage ao cursor: cada ponto é empurrado para longe do ponteiro com força inversa à distância e cresce perto dele; use interpolação linear para suavizar, ajuste ao devicePixelRatio e redimensione com ResizeObserver.",
     },
     en: {
       titulo: "Magnetic Grid",
@@ -110,7 +107,6 @@ window.DEMOS = [
         "The current position chases the target with interpolation (x += (target - x) * 0.15), which makes the motion smooth.",
         "The canvas uses devicePixelRatio to stay sharp on high-density screens.",
       ],
-      prompt: "Build a dot grid on <canvas> that reacts to the cursor: each dot is pushed away from the pointer with force inversely proportional to distance and grows near it; use linear interpolation for smoothing, scale for devicePixelRatio and resize with ResizeObserver.",
     },
   },
   {
@@ -127,7 +123,6 @@ window.DEMOS = [
         "Passou de 90%? Confirma. Senão, uma transição com cubic-bezier de 'overshoot' leva de volta (efeito mola).",
         "Alternativa de teclado: focar e apertar Enter confirma, porque nem todo mundo consegue arrastar.",
       ],
-      prompt: "Crie um controle 'deslize para confirmar' em HTML/CSS/JS puro: alça arrastável com pointer events e setPointerCapture, limitada à trilha; o texto some conforme o progresso; acima de 90% confirma, abaixo volta com transição tipo mola (cubic-bezier com overshoot); Enter confirma pelo teclado.",
     },
     en: {
       titulo: "Swipe to Confirm",
@@ -138,7 +133,6 @@ window.DEMOS = [
         "Past 90%? Confirm. Otherwise an 'overshoot' cubic-bezier transition brings it back (spring feel).",
         "Keyboard fallback: focus it and press Enter to confirm, because not everyone can drag.",
       ],
-      prompt: "Build a 'swipe to confirm' control in plain HTML/CSS/JS: a draggable handle using pointer events and setPointerCapture, clamped to the track; the label fades with progress; above 90% it confirms, below it springs back with an overshoot cubic-bezier transition; Enter confirms from the keyboard.",
     },
   },
   {
@@ -155,7 +149,6 @@ window.DEMOS = [
         "O aviso 'Copiado!' sobe e some com uma transição curta.",
         "Um aria-live='polite' fala o resultado para quem usa leitor de tela. Depois de 1,6 s tudo volta ao normal.",
       ],
-      prompt: "Crie um botão de copiar em HTML/CSS/JS puro: usa navigator.clipboard.writeText com plano B via textarea + execCommand; troca o ícone SVG de copiar por um check com escala/opacidade; mostra um aviso 'Copiado!' que sobe e some; anuncia via aria-live; volta ao estado inicial após 1,6 s.",
     },
     en: {
       titulo: "Copy Button",
@@ -166,7 +159,6 @@ window.DEMOS = [
         "The 'Copied!' tooltip rises and fades with a short transition.",
         "An aria-live='polite' region tells screen-reader users the result. After 1.6 s everything resets.",
       ],
-      prompt: "Build a copy button in plain HTML/CSS/JS: use navigator.clipboard.writeText with a textarea + execCommand fallback; swap the copy SVG icon for a check with scale/opacity; show a 'Copied!' tooltip that rises and fades; announce via aria-live; reset after 1.6 s.",
     },
   },
   {
@@ -183,7 +175,6 @@ window.DEMOS = [
         "Ao escolher, a estrela dá um 'pulo' e cria 8 faíscas (spans) que voam em círculo e se apagam sozinhas.",
         "O texto ao lado diz a nota em palavras (Ruim … Incrível).",
       ],
-      prompt: "Crie uma avaliação de 1 a 5 estrelas em HTML/CSS/JS puro baseada em input type=radio dentro de fieldset (funciona com teclado e formulários); prévia ao passar o mouse; ao escolher, a estrela pula e solta 8 faíscas em círculo que se removem no animationend; mostre a nota em palavras.",
     },
     en: {
       titulo: "Star Rating",
@@ -194,7 +185,6 @@ window.DEMOS = [
         "On pick, the star 'jumps' and spawns 8 sparks (spans) that fly in a circle and remove themselves.",
         "The label next to it says the rating in words (Bad … Amazing).",
       ],
-      prompt: "Build a 1–5 star rating in plain HTML/CSS/JS based on input type=radio inside a fieldset (keyboard and form friendly); hover preview; on pick the star jumps and emits 8 sparks in a circle that remove themselves on animationend; show the rating in words.",
     },
   },
   {
@@ -211,7 +201,6 @@ window.DEMOS = [
         "O botão 'Copiar HTML' monta um trecho independente com o CSS já com seus valores.",
         "role='status' e um texto escondido dizem 'Carregando' para leitores de tela.",
       ],
-      prompt: "Crie um loader de barras em onda em HTML/CSS puro: cada barra com a mesma @keyframes e animation-delay proporcional ao índice; quantidade, velocidade e cor controladas por variáveis CSS; painel com inputs range/color e botão que exporta um trecho HTML+CSS independente; role=status com texto para leitor de tela.",
     },
     en: {
       titulo: "Wave Loader",
@@ -222,7 +211,6 @@ window.DEMOS = [
         "The 'Copy HTML' button builds a standalone snippet with the CSS already set to your values.",
         "role='status' plus visually hidden text says 'Loading' to screen readers.",
       ],
-      prompt: "Build a wave bar loader in plain HTML/CSS: every bar shares one @keyframes with animation-delay proportional to its index; count, speed and color driven by CSS variables; a panel with range/color inputs and a button that exports a standalone HTML+CSS snippet; role=status with screen-reader text.",
     },
   },
 ];
