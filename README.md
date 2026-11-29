@@ -19,13 +19,30 @@ Switch, loader, swipe, rating e mais, cada um num arquivo HTML só. Vem com a sk
 
 <br>
 
-### [🤖 Prompts pra IA](PROMPTS.md) &nbsp;•&nbsp; [🎨 Skill UI/UX Pro Max](#-skill-uiux-pro-max) &nbsp;•&nbsp; [🇺🇸 English](README.en.md)
+### [🌐 Ver ao vivo](https://rehfofazap.github.io/ux-motion-kit/) &nbsp;•&nbsp; [🤖 Prompts pra IA](PROMPTS.md) &nbsp;•&nbsp; [🎨 Skill UI/UX Pro Max](#-skill-uiux-pro-max) &nbsp;•&nbsp; [🇺🇸 English](README.en.md)
 
 <sub>HTML, CSS e JS puro • Sem build • Sem dependência • Teclado e leitor de tela</sub>
 
 <br><br>
 
-<img src="docs/gallery.png" width="860" alt="Galeria do UX Motion Kit" />
+<a href="https://rehfofazap.github.io/ux-motion-kit/"><img src="docs/gallery.png" width="860" alt="Galeria do UX Motion Kit" /></a>
+
+<br><br>
+
+<table>
+<tr>
+<td><a href="https://rehfofazap.github.io/ux-motion-kit/demos/liquid-switch/"><img src="docs/gifs/liquid-switch.gif" width="270" alt="Liquid Switch" /></a><br><sub><b>Liquid Switch</b></sub></td>
+<td><a href="https://rehfofazap.github.io/ux-motion-kit/demos/swipe-cards/"><img src="docs/gifs/swipe-cards.gif" width="270" alt="Swipe Cards" /></a><br><sub><b>Swipe Cards</b></sub></td>
+<td><a href="https://rehfofazap.github.io/ux-motion-kit/demos/magnetic-grid/"><img src="docs/gifs/magnetic-grid.gif" width="270" alt="Magnetic Grid" /></a><br><sub><b>Magnetic Grid</b></sub></td>
+</tr>
+<tr>
+<td><a href="https://rehfofazap.github.io/ux-motion-kit/demos/heart-like/"><img src="docs/gifs/heart-like.gif" width="270" alt="Heart Like" /></a><br><sub><b>Heart Like</b></sub></td>
+<td><a href="https://rehfofazap.github.io/ux-motion-kit/demos/hold-to-confirm/"><img src="docs/gifs/hold-to-confirm.gif" width="270" alt="Hold to Confirm" /></a><br><sub><b>Hold to Confirm</b></sub></td>
+<td><a href="https://rehfofazap.github.io/ux-motion-kit/demos/swipe-to-confirm/"><img src="docs/gifs/swipe-to-confirm.gif" width="270" alt="Swipe to Confirm" /></a><br><sub><b>Swipe to Confirm</b></sub></td>
+</tr>
+</table>
+
+<sub>Clica num GIF pra abrir o componente funcionando.</sub>
 
 </div>
 
@@ -194,6 +211,10 @@ Troca `cursor` por `windsurf`, `copilot`, `codex`, `gemini`, `kiro`... A lista c
 <br>
 
 ## 🚀 Começando
+
+Só quer ver? Abre **https://rehfofazap.github.io/ux-motion-kit/**, que funciona no PC e no celular, sem baixar nada.
+
+Pra usar no seu projeto:
 
 1. Baixa o repositório (**Code → Download ZIP**) ou clona com `git clone https://github.com/rehfofazap/ux-motion-kit`
 2. Abre o `index.html` no navegador
