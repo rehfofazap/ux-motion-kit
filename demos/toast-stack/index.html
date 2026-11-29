@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast Stack · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 90px; }
+  .botoes button { border: 1px solid #3a4252; background: #1d222c; color: #e8ecf3; font: inherit; font-weight: 600;
+                   padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+  .botoes button:focus-visible, .toast button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+  /* PT: a pilha fica no canto. Fechada, os toasts se sobrepõem; no hover/foco, abrem em lista.
+     EN: the stack sits in the corner. Collapsed, toasts overlap; on hover/focus they fan out. */
+  .pilha { position: fixed; right: 12px; bottom: 12px; width: min(280px, calc(100vw - 24px)); height: 64px; }
+  .toast {
+    --i: 0;  /* 0 = o mais novo / the newest */
+    position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 10px;
+    padding: 12px; border-radius: 12px; background: #1b2029; border: 1px solid #2c3340; box-shadow: 0 8px 24px #0008;
+    transform: translateY(calc(var(--i) * -10px)) scale(calc(1 - var(--i) * .05));
+    opacity: calc(1 - var(--i) * .25);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .35s;
+    overflow: hidden;
+  }
+  .pilha:hover .toast, .pilha:focus-within .toast { transform: translateY(calc(var(--i) * -112%)); opacity: 1; }
+  .toast.entrando { transform: translateY(120%); opacity: 0; }
+  .toast.saindo { transform: translateX(110%) !important; opacity: 0 !important; }
+  .toast .ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #0a0c10; flex: none; }
+  .toast p { margin: 0; flex: 1; }
+  .toast button { border: 0; background: none; color: #9aa3b5; font-size: 16px; cursor: pointer; border-radius: 6px; }
+  /* barra de tempo / time bar */
+  .toast .tempo { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; transform-origin: left;
+                  animation: tempo var(--dur) linear forwards; }
+  .pilha:hover .tempo, .pilha:focus-within .tempo { animation-play-state: paused; }
+  @keyframes tempo { to { transform: scaleX(0); } }
+
+  @media (prefers-reduced-motion: reduce) { .toast { transition: opacity .2s; } }
+</style>
+</head>
+<body>
+  <div class="botoes"></div>
+  <section class="pilha" role="region" aria-live="polite"></section>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const TIPOS = {
+    ok:   { cor: "#4ade80", ic: "✓", rot: T("Sucesso", "Success"), msg: T("Arquivo salvo.", "File saved.") },
+    erro: { cor: "#f87171", ic: "!", rot: T("Erro", "Error"),     msg: T("Não deu pra conectar.", "Couldn't connect.") },
+    info: { cor: "#22d3ee", ic: "i", rot: T("Info", "Info"),      msg: T("Nova versão disponível.", "New version available.") },
+  };
+  const DURACAO = 4000, MAX = 3;
+  const pilha = document.querySelector(".pilha");
+  pilha.setAttribute("aria-label", T("Notificações", "Notifications"));
+  const botoes = document.querySelector(".botoes");
+  for (const [k, t] of Object.entries(TIPOS)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = t.rot; b.onclick = () => mostrar(k);
+    botoes.append(b);
+  }
+
+  // PT: o mais novo tem --i 0; os de trás 1, 2... / EN: newest has --i 0; older ones 1, 2...
+  const ativos = () => [...pilha.querySelectorAll(".toast:not(.saindo)")];
+  const arrumar = () => ativos().reverse().forEach((t, i) => t.style.setProperty("--i", i));
+
+  function fechar(t) {
+    if (t.classList.contains("saindo")) return;
+    clearTimeout(t.timer);
+    t.classList.add("saindo");
+    arrumar();
+    setTimeout(() => t.remove(), 350);
+  }
+
+  function mostrar(tipo) {
+    const d = TIPOS[tipo];
+    const t = document.createElement("div");
+    t.className = "toast entrando";
+    t.style.color = d.cor;
+    t.style.setProperty("--dur", DURACAO + "ms");
+    t.innerHTML = `<span class="ic" style="background:${d.cor}" aria-hidden="true">${d.ic}</span>
+      <p style="color:#e8ecf3"><b>${d.rot}:</b> ${d.msg}</p>
+      <button type="button" aria-label="${T("Fechar", "Close")}">×</button><span class="tempo"></span>`;
+    t.querySelector("button").onclick = () => fechar(t);
+    pilha.append(t);
+    if (ativos().length > MAX) fechar(ativos()[0]); // tira o mais velho / drop the oldest
+    arrumar();
+    requestAnimationFrame(() => requestAnimationFrame(() => t.classList.remove("entrando")));
+    // PT: fecha sozinho quando a barra acaba (pausa no hover). / EN: auto-closes when the bar ends (pauses on hover).
+    t.querySelector(".tempo").addEventListener("animationend", () => fechar(t));
+  }
+  // um aviso logo de cara, pra prévia não ficar vazia / one toast right away so the preview isn't empty
+  setTimeout(() => mostrar("ok"), 500);
+</script>
+</body>
+</html>

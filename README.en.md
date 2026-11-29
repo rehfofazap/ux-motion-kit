@@ -11,7 +11,7 @@ Switch, loader, swipe, rating and more, each one in a single HTML file. Comes wi
 
 [![Stars](https://img.shields.io/github/stars/rehfofazap/ux-motion-kit?style=for-the-badge&color=FEE75C&label=STARS)](https://github.com/rehfofazap/ux-motion-kit/stargazers)
 &nbsp;
-[![Components](https://img.shields.io/badge/COMPONENTS-7-7c5cff?style=for-the-badge)](#-components)
+[![Components](https://img.shields.io/badge/COMPONENTS-21-7c5cff?style=for-the-badge)](#-components)
 &nbsp;
 [![AI](https://img.shields.io/badge/AI_READY-PROMPTS-22d3ee?style=for-the-badge)](PROMPTS.md)
 &nbsp;
@@ -46,63 +46,77 @@ A gallery of animated interface components. Each one lives in a single file, so 
 ## 🧩 Components
 
 <details>
-<summary>&nbsp;<b>🎛️ Controls</b></summary>
+<summary>&nbsp;<b>🎛️ Controls</b> <sub>(4)</sub></summary>
 <br>
 
 | Component | What it does |
 |:--|:--|
-| [`liquid-switch`](demos/liquid-switch/index.html) | Switch where the color spreads like ink and the knob stretches |
-| [`hold-to-confirm`](demos/hold-to-confirm/index.html) | Button that only confirms if you hold it until the bar fills |
+| [`liquid-switch`](demos/liquid-switch/index.html) | A switch where the color spreads like ink and the knob stretches on the way. |
+| [`hold-to-confirm`](demos/hold-to-confirm/index.html) | For dangerous actions: it only confirms if you hold the button until the bar fills. |
+| [`segmented-control`](demos/segmented-control/index.html) | Pill-shaped tabs: the background slides to the chosen option. |
+| [`theme-toggle`](demos/theme-toggle/index.html) | A theme button where the sun turns into a moon and the whole page changes color with it. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>✨ Visual</b></summary>
+<summary>&nbsp;<b>✨ Visual</b> <sub>(4)</sub></summary>
 <br>
 
 | Component | What it does |
 |:--|:--|
-| [`magnetic-grid`](demos/magnetic-grid/index.html) | Dot grid that runs away and grows near the mouse |
+| [`magnetic-grid`](demos/magnetic-grid/index.html) | A dot grid that runs away and grows near the cursor. |
+| [`tilt-card`](demos/tilt-card/index.html) | A 3D card that tilts toward the mouse, with a glare that follows. |
+| [`spotlight-card`](demos/spotlight-card/index.html) | Cards with a light on the border that follows the mouse and flows from one card to the next. |
+| [`text-scramble`](demos/text-scramble/index.html) | A heading that scrambles its letters while revealing the next phrase. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>👆 Gestures</b></summary>
+<summary>&nbsp;<b>👆 Gestures</b> <sub>(3)</sub></summary>
 <br>
 
 | Component | What it does |
 |:--|:--|
-| [`swipe-to-confirm`](demos/swipe-to-confirm/index.html) | Drag to the end to confirm. Let go early and it springs back |
+| [`swipe-to-confirm`](demos/swipe-to-confirm/index.html) | Drag the handle to the end to confirm. Let go early and it springs back. |
+| [`swipe-cards`](demos/swipe-cards/index.html) | A stack of cards to drag sideways: right likes, left skips. |
+| [`sortable-list`](demos/sortable-list/index.html) | A list you reorder by dragging, with the other items smoothly making room. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>✅ Feedback</b></summary>
+<summary>&nbsp;<b>✅ Feedback</b> <sub>(4)</sub></summary>
 <br>
 
 | Component | What it does |
 |:--|:--|
-| [`copy-button`](demos/copy-button/index.html) | Copies the text, the icon turns into a check and a tooltip pops up |
+| [`copy-button`](demos/copy-button/index.html) | Copies the text and shows it worked right away: the icon turns into a check and a tooltip pops up. |
+| [`heart-like`](demos/heart-like/index.html) | A like button with a popping heart, an expanding ring, confetti and a rolling counter. |
+| [`toast-stack`](demos/toast-stack/index.html) | Stacked notifications in the corner that fan out into a list on hover. |
+| [`ripple-button`](demos/ripple-button/index.html) | A button with a ripple that starts exactly where you clicked. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>📝 Inputs</b></summary>
+<summary>&nbsp;<b>📝 Inputs</b> <sub>(3)</sub></summary>
 <br>
 
 | Component | What it does |
 |:--|:--|
-| [`star-rating`](demos/star-rating/index.html) | 1 to 5 rating with hover preview and sparks when you pick |
+| [`star-rating`](demos/star-rating/index.html) | 1 to 5 rating with a hover preview and sparks when you pick. |
+| [`otp-input`](demos/otp-input/index.html) | A 6-digit code field that auto-advances, accepts paste and shows if you got it right. |
+| [`floating-input`](demos/floating-input/index.html) | An input whose label floats up on focus, with an underline growing from the center and email validation. |
 
 </details>
 
 <details>
-<summary>&nbsp;<b>⏳ Loaders</b></summary>
+<summary>&nbsp;<b>⏳ Loaders</b> <sub>(3)</sub></summary>
 <br>
 
 | Component | What it does |
 |:--|:--|
-| [`wave-loader`](demos/wave-loader/index.html) | Bars in a wave. Tweak count, speed and color and copy the HTML |
+| [`wave-loader`](demos/wave-loader/index.html) | Bars rising in a wave. Change count, speed and color, then copy the ready HTML. |
+| [`skeleton-loader`](demos/skeleton-loader/index.html) | A card skeleton with a shimmer while loading, then the content fades in. |
+| [`progress-ring`](demos/progress-ring/index.html) | A progress ring with a gradient and a number that counts along. |
 
 </details>
 

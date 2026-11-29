@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight Card · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .grade { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 10px; padding: 12px; }
+  @media (max-width: 420px) { .grade { grid-template-columns: repeat(2, minmax(0, 130px)); } .card:nth-child(3) { display: none; } }
+
+  /* PT: truque da borda: o card tem 1px de padding e o fundo é um gradiente que segue o mouse.
+         O miolo tapa o centro, então o brilho só aparece na borda (e um pouco dentro).
+     EN: border trick: the card has 1px padding and its background is a gradient that follows the mouse.
+         The inner box covers the middle, so the glow shows on the border (and a bit inside). */
+  .card {
+    --x: -999px; --y: -999px;
+    position: relative; padding: 1px; border-radius: 14px;
+    background: radial-gradient(220px circle at var(--x) var(--y), #7c5cff, #22d3ee55 40%, #262c38 70%);
+  }
+  .miolo {
+    height: 100%; box-sizing: border-box; border-radius: 13px; padding: 16px 14px;
+    background: radial-gradient(260px circle at var(--x) var(--y), #7c5cff1f, transparent 60%), #12151c;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { margin: 0; color: #9aa3b5; font-size: 13px; line-height: 1.45; }
+  .ic { font-size: 20px; display: block; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <div class="grade"></div>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const ITENS = EN
+    ? [["⚡", "Fast", "Loads in under a second."], ["🔒", "Secure", "Encrypted end to end."], ["🧩", "Modular", "Use only what you need."]]
+    : [["⚡", "Rápido", "Carrega em menos de um segundo."], ["🔒", "Seguro", "Criptografado de ponta a ponta."], ["🧩", "Modular", "Usa só o que precisar."]];
+
+  const grade = document.querySelector(".grade");
+  for (const [ic, t, d] of ITENS)
+    grade.insertAdjacentHTML("beforeend",
+      `<article class="card"><div class="miolo"><span class="ic" aria-hidden="true">${ic}</span><h3>${t}</h3><p>${d}</p></div></article>`);
+  const cards = [...grade.querySelectorAll(".card")];
+
+  // PT: um listener só na grade; cada card recebe a posição do mouse relativa a ele.
+  //     Por isso o brilho "passa" de um card pro outro.
+  // EN: one listener on the grid; each card gets the mouse position relative to itself.
+  //     That's why the glow "flows" from one card to the next.
+  document.addEventListener("pointermove", (e) => {
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--x", e.clientX - r.left + "px");
+      c.style.setProperty("--y", e.clientY - r.top + "px");
+    }
+  });
+  document.addEventListener("pointerleave", () => cards.forEach((c) => {
+    c.style.setProperty("--x", "-999px"); c.style.setProperty("--y", "-999px");
+  }));
+</script>
+</body>
+</html>

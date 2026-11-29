@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt Card · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #0a0c10; color: #e8ecf3;
+         font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; perspective: 800px; }
+
+  .card {
+    --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;  /* o JS muda só isso / JS only changes these */
+    position: relative; width: min(240px, 70vw); aspect-ratio: 3 / 4; max-height: 82vh;
+    border-radius: 18px; padding: 18px; box-sizing: border-box; overflow: hidden;
+    background: linear-gradient(145deg, #2b1f5c, #0f3b4a);
+    border: 1px solid #ffffff22; box-shadow: 0 20px 40px #0008;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .card.mexendo { transition: transform .08s linear; }
+
+  /* PT: o brilho segue o mouse. / EN: the glare follows the mouse. */
+  .card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--gx) var(--gy), #ffffff40, transparent 55%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .card.mexendo::after { opacity: 1; }
+
+  /* PT: o selo "flutua" acima do card (translateZ). / EN: the badge "floats" above the card (translateZ). */
+  .selo { position: absolute; top: 18px; right: 18px; transform: translateZ(40px);
+          padding: 4px 10px; border-radius: 999px; background: #ffffff22; font-size: 12px; font-weight: 600; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; transform: translateZ(30px); }
+  .card p { margin: 0; color: #c9d1e0; font-size: 13px; transform: translateZ(20px); }
+
+  @media (prefers-reduced-motion: reduce) { .card { transform: none !important; } }
+</style>
+</head>
+<body>
+  <article class="card">
+    <span class="selo">PRO</span>
+    <h2></h2>
+    <p></p>
+  </article>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const card = document.querySelector(".card");
+  card.querySelector("h2").textContent = T("Plano Pro", "Pro plan");
+  card.querySelector("p").textContent = T("Passa o mouse e mexe o card", "Hover and move the card");
+
+  const MAX = 14; // inclinação máxima em graus / max tilt in degrees
+
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;   // 0 a 1 da esquerda pra direita / 0..1 left to right
+    const py = (e.clientY - r.top) / r.height;   // 0 a 1 de cima pra baixo / 0..1 top to bottom
+    card.classList.add("mexendo");
+    card.style.setProperty("--ry", (px - 0.5) * 2 * MAX + "deg");
+    card.style.setProperty("--rx", (0.5 - py) * 2 * MAX + "deg");
+    card.style.setProperty("--gx", px * 100 + "%");
+    card.style.setProperty("--gy", py * 100 + "%");
+  });
+  // PT: saiu, volta reto devagar. / EN: on leave, ease back flat.
+  card.addEventListener("pointerleave", () => {
+    card.classList.remove("mexendo");
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+  });
+</script>
+</body>
+</html>

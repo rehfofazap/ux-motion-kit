@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortable List · UX Motion Kit</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; align-content: center; gap: 8px; background: #0a0c10; color: #e8ecf3;
+         font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  ul { list-style: none; margin: 0; padding: 0; width: min(260px, 80vw); display: grid; gap: 6px; }
+  li {
+    position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    background: #161a22; border: 1px solid #262c38; border-radius: 10px; user-select: none;
+  }
+  li:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+  .alca { color: #6b7487; cursor: grab; touch-action: none; font-size: 16px; line-height: 1; padding: 2px; }
+  /* PT: o item arrastado fica por cima e "levantado". / EN: the dragged item sits on top, "lifted". */
+  li.arrastando { z-index: 2; background: #1f2430; border-color: #7c5cff; box-shadow: 0 10px 24px #0008; scale: 1.03; }
+  li.arrastando .alca { cursor: grabbing; }
+  li.pegou { border-color: #22d3ee; }
+  .dica { color: #6b7487; font-size: 12px; margin: 0; }
+  .bolinha { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+</style>
+</head>
+<body>
+  <ul></ul>
+  <p class="dica"></p>
+  <p aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<script>
+  const EN = new URLSearchParams(location.search).get("lang") === "en";
+  const T = (pt, en) => (EN ? en : pt);
+  const ITENS = EN
+    ? [["Design review", "#7c5cff"], ["Fix login bug", "#f87171"], ["Write docs", "#22d3ee"], ["Deploy", "#4ade80"]]
+    : [["Revisar design", "#7c5cff"], ["Corrigir bug do login", "#f87171"], ["Escrever docs", "#22d3ee"], ["Deploy", "#4ade80"]];
+  const lista = document.querySelector("ul");
+  const falar = document.querySelector("[aria-live]");
+  document.querySelector(".dica").textContent = T("Arrasta pela ⠿ · teclado: Espaço + setas", "Drag by ⠿ · keyboard: Space + arrows");
+  lista.setAttribute("aria-label", T("Tarefas", "Tasks"));
+
+  for (const [nome, cor] of ITENS)
+    lista.insertAdjacentHTML("beforeend",
+      `<li tabindex="0"><span class="alca" aria-hidden="true">⠿</span><span class="bolinha" style="background:${cor}"></span><span class="nome">${nome}</span></li>`);
+
+  // PT: FLIP. Guarda onde os itens estavam, mexe no DOM e anima da posição antiga pra nova.
+  // EN: FLIP. Record where items were, change the DOM, then animate from the old to the new position.
+  function flip(mudar, ignorar) {
+    const itens = [...lista.children];
+    const antes = new Map(itens.map((li) => [li, li.getBoundingClientRect().top]));
+    mudar();
+    for (const li of itens) {
+      if (li === ignorar) continue;
+      const delta = antes.get(li) - li.getBoundingClientRect().top;
+      if (!delta) continue;
+      li.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }],
+                 { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200, easing: "ease-out" });
+    }
+  }
+  const nome = (li) => li.querySelector(".nome").textContent;
+  const posicao = (li) => [...lista.children].indexOf(li) + 1;
+
+  // ---- arrastar com mouse/toque / drag with mouse/touch ----
+  let arrastado = null, y0 = 0;
+  lista.addEventListener("pointerdown", (e) => {
+    if (!e.target.classList.contains("alca")) return;
+    arrastado = e.target.closest("li");
+    y0 = e.clientY;
+    arrastado.classList.add("arrastando");
+    arrastado.setPointerCapture(e.pointerId);
+  });
+  lista.addEventListener("pointermove", (e) => {
+    if (!arrastado) return;
+    let dy = e.clientY - y0;
+    const meio = arrastado.offsetTop + arrastado.offsetHeight / 2 + dy;
+    const prox = arrastado.nextElementSibling, ant = arrastado.previousElementSibling;
+    // PT: passou do meio do vizinho? Troca de lugar e corrige o y0 pra ele não pular.
+    // EN: crossed the neighbor's middle? Swap and fix y0 so it doesn't jump.
+    if (prox && meio > prox.offsetTop + prox.offsetHeight / 2) {
+      const topo = arrastado.offsetTop;
+      flip(() => lista.insertBefore(prox, arrastado), arrastado);
+      y0 += arrastado.offsetTop - topo; dy = e.clientY - y0;
+    } else if (ant && meio < ant.offsetTop + ant.offsetHeight / 2) {
+      const topo = arrastado.offsetTop;
+      flip(() => lista.insertBefore(arrastado, ant), arrastado);
+      y0 += arrastado.offsetTop - topo; dy = e.clientY - y0;
+    }
+    arrastado.style.transform = `translateY(${dy}px)`;
+  });
+  lista.addEventListener("pointerup", () => {
+    if (!arrastado) return;
+    const li = arrastado; arrastado = null;
+    li.animate([{ transform: li.style.transform }, { transform: "none" }], { duration: 150, easing: "ease-out" });
+    li.style.transform = "";
+    li.classList.remove("arrastando");
+    falar.textContent = `${nome(li)}: ${T("posição", "position")} ${posicao(li)}`;
+  });
+
+  // ---- teclado: Espaço pega/solta, setas movem / keyboard: Space grabs/drops, arrows move ----
+  lista.addEventListener("keydown", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+    if (e.key === " ") {
+      e.preventDefault();
+      li.classList.toggle("pegou");
+      falar.textContent = li.classList.contains("pegou")
+        ? `${nome(li)} ${T("pego. Use as setas.", "grabbed. Use the arrows.")}`
+        : `${nome(li)} ${T("solto na posição", "dropped at position")} ${posicao(li)}`;
+      return;
+    }
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    const alvo = e.key === "ArrowUp" ? li.previousElementSibling : li.nextElementSibling;
+    if (!li.classList.contains("pegou")) { alvo?.focus(); return; } // sem pegar, só navega / not grabbed: just navigate
+    if (!alvo) return;
+    movendo = true; // mover no DOM tira o foco; não queremos soltar o item por isso / moving in the DOM blurs; don't drop because of it
+    flip(() => (e.key === "ArrowUp" ? lista.insertBefore(li, alvo) : lista.insertBefore(alvo, li)));
+    li.focus();
+    movendo = false;
+    falar.textContent = `${T("Posição", "Position")} ${posicao(li)}`;
+  });
+  let movendo = false;
+  lista.addEventListener("focusout", (e) => { if (!movendo) e.target.classList?.remove("pegou"); });
+</script>
+</body>
+</html>
